@@ -1,0 +1,12 @@
+'use strict';
+(function(){
+ const root=document.querySelector('#activity-list');let all=[],active='All';
+ function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
+ function safeAsset(p){return typeof p==='string'&&/^media\/[a-zA-Z0-9][a-zA-Z0-9._-]*\.(jpg|jpeg|png|webp|gif|pdf)$/i.test(p)?p:null;}
+ function render(){root.replaceChildren();const selected=all.filter(x=>active==='All'||x.category===active);if(!selected.length){root.append(el('div','activity-empty','No published activities in this category yet.'));return;}
+ for(const item of selected){const card=el('article','activity-card');const files=Array.isArray(item.files)?item.files.filter(f=>safeAsset(f.path)):[];const image=files.find(f=>/\.(jpg|jpeg|png|webp|gif)$/i.test(f.path));if(image){const cover=el('a');cover.href=image.path;cover.target='_blank';cover.rel='noopener';const img=el('img','activity-cover');img.src=image.path;img.alt=item.title||'Activity photo';img.loading='lazy';cover.append(img);card.append(cover);}
+ const body=el('div','activity-body');body.append(el('div','activity-meta',[item.category,item.date,item.organization,item.location].filter(Boolean).join(' • ')),el('h3','',item.title||'Activity'));if(item.description)body.append(el('p','',item.description));if(files.length){const links=el('div','activity-links');files.forEach((file,i)=>{const a=el('a','',/\.pdf$/i.test(file.path)?'View PDF '+(i+1):'Photo '+(i+1));a.href=file.path;a.target='_blank';a.rel='noopener';links.append(a);});body.append(links);}card.append(body);root.append(card);}
+ }
+ document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.category;document.querySelectorAll('[data-category]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
+ fetch('content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{all=(Array.isArray(data.items)?data.items:[]).filter(i=>i&&typeof i.title==='string').sort((a,b)=>String(b.date||b.created||'').localeCompare(String(a.date||a.created||'')));const photo=safeAsset(data.profilePhoto);if(photo&&!/\.pdf$/i.test(photo)){const mono=document.querySelector('.monogram');const img=el('img');img.src=photo;img.alt='Mahesh Pokhrel';mono.classList.add('has-photo');mono.setAttribute('aria-label','Mahesh Pokhrel portrait');mono.replaceChildren(img);}render();}).catch(()=>{root.replaceChildren(el('div','activity-empty','Activities could not be loaded. Please try again later.'));});
+})();
