@@ -1,14 +1,40 @@
 {
   "profilePhoto": null,
   "heroPhotos": [
-    {"path":"media/lalitpur-training-composite.webp","caption":"Lalitpur City Hall training · AI-composited image"},
-    {"path":"media/lalitpur-training-original.webp","caption":"Property tax training · Lalitpur Metropolitan City"},
-    {"path":"media/municipal-workshop.webp","caption":"Municipal software workshop"},
-    {"path":"media/changunarayan-training.webp","caption":"Training session · Changunarayan Municipality"},
-    {"path":"media/deployment-training.webp","caption":"Deployment staff refresher training"}
+    {
+      "path": "media/lalitpur-training-composite.webp",
+      "caption": "Lalitpur City Hall training · AI-composited image"
+    },
+    {
+      "path": "media/lalitpur-training-original.webp",
+      "caption": "Property tax training · Lalitpur Metropolitan City"
+    },
+    {
+      "path": "media/municipal-workshop.webp",
+      "caption": "Municipal software workshop"
+    },
+    {
+      "path": "media/changunarayan-training.webp",
+      "caption": "Training session · Changunarayan Municipality"
+    },
+    {
+      "path": "media/deployment-training.webp",
+      "caption": "Deployment staff refresher training"
+    }
   ],
-  "social": {"whatsapp":"9779851240569","facebook":"","linkedin":"","email":""},
+  "social": {
+    "whatsapp": "9779851240569",
+    "facebook": "https://www.facebook.com/mahesh.pokhrel2/",
+    "linkedin": "",
+    "email": ""
+  },
   "items": [
-    {"id":"municipal-property-tax-tools","category":"Project & Research","title":"Municipal property tax tools","description":"Ongoing work focused on property valuation, land tax calculations and fiscal-year-based service fee assessments.\n\n• Property and structure valuation\n• Land revenue calculations\n• Municipal service fee comparison\n• Excel-based workflows and web applications","files":[]}
+    {
+      "id": "municipal-property-tax-tools",
+      "category": "Project & Research",
+      "title": "Municipal property tax tools",
+      "description": "Ongoing work focused on property valuation, land tax calculations and fiscal-year-based service fee assessments.\n\n• Property and structure valuation\n• Land revenue calculations\n• Municipal service fee comparison\n• Excel-based workflows and web applications",
+      "files": []
+    }
   ]
 }
