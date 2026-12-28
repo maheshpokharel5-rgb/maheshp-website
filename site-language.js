@@ -11,7 +11,7 @@ window.SITE_LANGUAGE={
     },
     "aboutRoles": {
       "title": "Professional roles",
-      "description": "Trainer\nLocal Government Revenue Consultant\nProperty Tax & Revenue Researcher\nFiscal Policy Analyst\nDigital Governance & Software Specialist"
+      "description": "Trainer\nLocal Government Revenue Consultant\nProperty Tax & Revenue Researcher\nFiscal Policy Analyst\nDigital Governance & Software Consultant"
     },
     "focus": {
       "title": "Areas of Focus",
@@ -65,7 +65,7 @@ window.SITE_LANGUAGE={
     },
     "aboutRoles": {
       "title": "व्यावसायिक भूमिकाहरू",
-      "description": "प्रशिक्षक\nस्थानीय तहका राजस्व परामर्शदाता\nसम्पत्ति कर तथा राजस्व अनुसन्धानकर्ता\nवित्तीय नीति विश्लेषक\nडिजिटल सुशासन तथा सफ्टवेयर विशेषज्ञ"
+      "description": "प्रशिक्षक\nस्थानीय तहका राजस्व परामर्शदाता\nसम्पत्ति कर तथा राजस्व अनुसन्धानकर्ता\nवित्तीय नीति विश्लेषक\nडिजिटल सुशासन तथा सफ्टवेयर परामर्शदाता"
     },
     "focus": {
       "title": "मुख्य कार्यक्षेत्रहरू",
