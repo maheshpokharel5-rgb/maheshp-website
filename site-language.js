@@ -3,15 +3,15 @@ window.SITE_LANGUAGE={
   "en": {
     "hero": {
       "title": "Mahesh\nPokhrel.",
-      "description": "Exploring technology, municipal revenue and practical digital solutions for local government."
+      "description": "Property tax, municipal revenue, fiscal policy and practical digital solutions for local governments in Nepal."
     },
     "about": {
       "title": "About me",
-      "description": "I am Mahesh Pokhrel, based in Nepal. My interests include digital governance, revenue management and designing practical tools to support local-level administration.\n\nThis website brings together my areas of interest, ongoing projects and ideas for making public-service workflows simpler and more accessible."
+      "description": "I have over 12 years of professional experience in local government taxation, revenue management, fiscal policy, information technology, and digital system development. I have provided revenue management consultancy, research, policy analysis, and technical support to Kathmandu Metropolitan City, Lalitpur Metropolitan City, and various other local governments across Nepal.\n\nMy core areas of expertise include the study, analysis, and improvement of local taxation and revenue-related laws, regulations, procedures, and policies; property tax and land tax assessment, tax rate determination and review; revenue enhancement strategies; and technology-driven revenue administration."
     },
     "aboutRoles": {
       "title": "Professional roles",
-      "description": "Trainer\nLocal Government Revenue Consultant\nTax & Revenue Researcher\nFiscal Policy Analyst\nDigital Governance & Software Specialist"
+      "description": "Trainer\nLocal Government Revenue Consultant\nProperty Tax & Revenue Researcher\nFiscal Policy Analyst\nDigital Governance & Software Specialist"
     },
     "focus": {
       "title": "Areas of Focus",
@@ -23,7 +23,7 @@ window.SITE_LANGUAGE={
     },
     "focus2": {
       "title": "Tax & Non-Tax Rate Analysis",
-      "description": "Comparative study of municipal taxes, service fees, valuation methods and rate recommendations."
+      "description": "Property tax and land tax assessment, property valuation, municipal service fees, comparative rate studies and recommendations."
     },
     "focus3": {
       "title": "Local Government Revenue Policy & Reform",
@@ -57,15 +57,15 @@ window.SITE_LANGUAGE={
   "ne": {
     "hero": {
       "title": "महेश\nपोख्रेल",
-      "description": "स्थानीय तहको राजस्व, सूचना प्रविधि र व्यावहारिक डिजिटल समाधानसम्बन्धी अध्ययन तथा कार्य।"
+      "description": "सम्पत्ति कर, भूमिकर, स्थानीय तहको राजस्व परामर्श, राजस्व नीति तथा व्यावहारिक डिजिटल समाधान।"
     },
     "about": {
       "title": "मेरो परिचय",
-      "description": "म महेश पोख्रेल, नेपालमा आधारित छु। डिजिटल सुशासन, राजस्व व्यवस्थापन तथा स्थानीय तहको प्रशासनलाई सहज बनाउने व्यावहारिक सूचना प्रविधिका उपकरणहरूमा मेरो रुचि छ।\n\nयस वेबसाइटमा मेरा मुख्य कार्यक्षेत्र, चालु परियोजना र सार्वजनिक सेवा प्रवाहलाई सरल तथा पहुँचयोग्य बनाउने विचारहरू समेटिएका छन्।"
+      "description": "विगत १२ वर्षदेखि स्थानीय तहको कर तथा राजस्व व्यवस्थापन, राजस्व नीति, सूचना प्रविधि तथा डिजिटल प्रणाली विकासको क्षेत्रमा सक्रिय रहँदै आएको छु। काठमाडौं महानगरपालिका, ललितपुर महानगरपालिकालगायत विभिन्न स्थानीय तहमा राजस्व व्यवस्थापनसम्बन्धी परामर्श, अध्ययन, अनुसन्धान तथा प्राविधिक सहयोग प्रदान गर्दै आएको छु।\n\nस्थानीय तहका कर तथा राजस्वसम्बन्धी ऐन, नियमावली, कार्यविधि तथा नीतिहरूको अध्ययन, विश्लेषण एवं सुधार, सम्पत्ति कर तथा भूमिकर मूल्याङ्कन, करका दर निर्धारण तथा पुनरावलोकन, राजस्व अभिवृद्धि र सूचना प्रविधिमा आधारित राजस्व प्रशासन मेरो प्रमुख विशेषज्ञताका क्षेत्रहरू हुन्।"
     },
     "aboutRoles": {
       "title": "व्यावसायिक भूमिकाहरू",
-      "description": "प्रशिक्षक\nस्थानीय तहका राजस्व परामर्शदाता\nकर तथा राजस्व अनुसन्धानकर्ता\nवित्तीय नीति विश्लेषक\nडिजिटल सुशासन तथा सफ्टवेयर विशेषज्ञ"
+      "description": "प्रशिक्षक\nस्थानीय तहका राजस्व परामर्शदाता\nसम्पत्ति कर तथा राजस्व अनुसन्धानकर्ता\nवित्तीय नीति विश्लेषक\nडिजिटल सुशासन तथा सफ्टवेयर विशेषज्ञ"
     },
     "focus": {
       "title": "मुख्य कार्यक्षेत्रहरू",
@@ -77,7 +77,7 @@ window.SITE_LANGUAGE={
     },
     "focus2": {
       "title": "कर तथा गैरकर राजस्व दरहरूको अध्ययन",
-      "description": "स्थानीय कर, सेवा शुल्क, मूल्याङ्कन विधि र दर निर्धारणको तुलनात्मक अध्ययन तथा सिफारिस।"
+      "description": "सम्पत्ति कर, भूमिकर, सम्पत्ति मूल्याङ्कन, सेवा शुल्क, करका दरहरूको तुलनात्मक अध्ययन तथा दर निर्धारणसम्बन्धी सिफारिस।"
     },
     "focus3": {
       "title": "स्थानीय तहको राजस्व नीति तथा सुधार",
@@ -158,7 +158,8 @@ window.SITE_LANGUAGE={
     "Play slideshow": "स्लाइड चलाउनुहोस्",
     "Previous photo": "अघिल्लो फोटो",
     "Next photo": "अर्को फोटो",
-    "Mahesh Pokhrel": "महेश पोख्रेल"
+    "Mahesh Pokhrel": "महेश पोख्रेल",
+    "Property tax · Local government revenue consultancy": "सम्पत्ति कर · स्थानीय तहको राजस्व परामर्श"
   },
   "captions": {
     "media/lalitpur-training-composite.webp": "ललितपुर नगर सभाहलमा तालिम",

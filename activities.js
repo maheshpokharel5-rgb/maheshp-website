@@ -1,8 +1,8 @@
 'use strict';
 (function(){
  const BASE='https://maheshp-admin-api.maheshpokharel5.workers.dev';
- const root=document.querySelector('#activity-list'),projects=document.querySelector('#projects-list'),acts=document.querySelector('#acts-list');let all=[],active='All',siteData=null,language='en',refreshCarouselLanguage=()=>{};
- const COPY=window.SITE_LANGUAGE;try{if(localStorage.getItem('mahesh-site-language')==='ne')language='ne';}catch{}
+ const root=document.querySelector('#activity-list'),projects=document.querySelector('#projects-list'),acts=document.querySelector('#acts-list');let all=[],active='All',siteData=null,language=document.documentElement.lang==='ne'?'ne':'en',refreshCarouselLanguage=()=>{};
+ const COPY=window.SITE_LANGUAGE;
  const tr=s=>language==='ne'?(COPY.ui[s]||s):s;
  const caption=s=>language==='ne'?(s.captionNe||COPY.captions[s.path]||tr(s.caption)||tr('Professional activity')):(s.caption||'Professional activity');
  const localized=item=>{if(language!=='ne')return item;const out={...item},preset=COPY.itemDefaults?.[item.id];for(const k of ['title','description','organization','location']){if(typeof item.ne?.[k]==='string'&&item.ne[k].trim())out[k]=item.ne[k];else if(preset&&((k==='title'&&item.title===preset.sourceTitle)||(k==='description'&&item.description===preset.sourceDescription)))out[k]=preset[k];}return out;};
@@ -33,12 +33,12 @@
  function applyLanguage(){
  document.documentElement.lang=language;
  document.querySelectorAll('[data-i18n]').forEach(n=>{n.textContent=tr(n.dataset.i18n);});
- document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===language)));
+ document.querySelectorAll('[data-language]').forEach(b=>{if(b.dataset.language===language)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  document.querySelectorAll('[data-category]').forEach(b=>{b.setAttribute('aria-label',tr(b.dataset.category));});
  displaySections(siteData||{});
  if(siteData){social(siteData);render();refreshCarouselLanguage();}
  }
- document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{language=b.dataset.language==='ne'?'ne':'en';try{localStorage.setItem('mahesh-site-language',language);}catch{}applyLanguage();}));
+ document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{if(location.hash)b.hash=location.hash;}));
  function carousel(data){
  const settings=data.heroSettings||{},hero=document.querySelector('.hero');
  const bounded=(v,min,max,fallback)=>Number.isFinite(Number(v))&&v!==''?Math.max(min,Math.min(max,Number(v))):fallback;
