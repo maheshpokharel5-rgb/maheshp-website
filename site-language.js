@@ -9,6 +9,10 @@ window.SITE_LANGUAGE={
       "title": "About me",
       "description": "I am Mahesh Pokhrel, based in Nepal. My interests include digital governance, revenue management and designing practical tools to support local-level administration.\n\nThis website brings together my areas of interest, ongoing projects and ideas for making public-service workflows simpler and more accessible."
     },
+    "aboutRoles": {
+      "title": "Professional roles",
+      "description": "Trainer\nLocal Government Revenue Consultant\nTax & Revenue Researcher\nFiscal Policy Analyst\nDigital Governance & Software Specialist"
+    },
     "focus": {
       "title": "Areas of Focus",
       "description": "Revenue research, policy reform and practical solutions for local governments."
@@ -58,6 +62,10 @@ window.SITE_LANGUAGE={
     "about": {
       "title": "मेरो परिचय",
       "description": "म महेश पोख्रेल, नेपालमा आधारित छु। डिजिटल सुशासन, राजस्व व्यवस्थापन तथा स्थानीय तहको प्रशासनलाई सहज बनाउने व्यावहारिक सूचना प्रविधिका उपकरणहरूमा मेरो रुचि छ।\n\nयस वेबसाइटमा मेरा मुख्य कार्यक्षेत्र, चालु परियोजना र सार्वजनिक सेवा प्रवाहलाई सरल तथा पहुँचयोग्य बनाउने विचारहरू समेटिएका छन्।"
+    },
+    "aboutRoles": {
+      "title": "व्यावसायिक भूमिकाहरू",
+      "description": "प्रशिक्षक\nस्थानीय तहका राजस्व परामर्शदाता\nकर तथा राजस्व अनुसन्धानकर्ता\nवित्तीय नीति विश्लेषक\nडिजिटल सुशासन तथा सफ्टवेयर विशेषज्ञ"
     },
     "focus": {
       "title": "मुख्य कार्यक्षेत्रहरू",

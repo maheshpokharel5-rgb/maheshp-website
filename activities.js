@@ -26,6 +26,7 @@
   const entry=s[key]||{},d=defaults[key],title=document.getElementById(key+'-heading');if(title)title.textContent=typeof entry.title==='string'&&entry.title.trim()&&entry.title.length<=100?entry.title:d.title;
   const description=typeof entry.description==='string'&&entry.description.trim()&&entry.description.length<=(key==='about'?5000:600)?entry.description:d.description;
   if(key==='about'){const body=document.getElementById('about-copy');if(body)body.replaceChildren(...description.split(/\n\s*\n/).filter(p=>p.trim()).map(p=>el('p','',p.trim())));}
+  else if(key==='aboutRoles'){const list=document.getElementById('aboutRoles-list');if(list)list.replaceChildren(...description.split(/\r?\n/).map(role=>role.trim()).filter(Boolean).map(role=>el('li','',role)));}
   else {const intro=document.getElementById(key+'-intro');if(intro)intro.textContent=description;}
  }
  }
