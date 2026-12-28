@@ -36,5 +36,11 @@
       "description": "Ongoing work focused on property valuation, land tax calculations and fiscal-year-based service fee assessments.\n\n• Property and structure valuation\n• Land revenue calculations\n• Municipal service fee comparison\n• Excel-based workflows and web applications",
       "files": []
     }
-  ]
+  ],
+  "heroSettings": {
+    "widthPercent": 78,
+    "heightPx": 640,
+    "intervalSeconds": 2,
+    "fit": "cover"
+  }
 }

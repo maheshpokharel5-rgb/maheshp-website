@@ -12,12 +12,18 @@
  function render(){renderList(root,all.filter(x=>!isProject(x)&&(active==='All'||x.category===active)),'No published activities in this category yet.');renderList(projects,all.filter(isProject),'No published projects yet.');}
  document.querySelectorAll('[data-category]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.category;document.querySelectorAll('[data-category]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();}));
  function carousel(data){
+ const settings=data.heroSettings||{},hero=document.querySelector('.hero');
+ const bounded=(v,min,max,fallback)=>Number.isFinite(Number(v))&&v!==''?Math.max(min,Math.min(max,Number(v))):fallback;
+ const interval=bounded(settings.intervalSeconds,1,30,2)*1000;
+ hero.style.setProperty('--hero-photo-width',bounded(settings.widthPercent,55,100,78)+'%');
+ hero.style.setProperty('--hero-height',bounded(settings.heightPx,380,950,640)+'px');
+ hero.style.setProperty('--hero-fit',settings.fit==='contain'?'contain':'cover');
  const img=document.querySelector('#hero-photo'),cap=document.querySelector('#hero-caption'),dots=document.querySelector('#slide-dots'),pause=document.querySelector('#slide-pause'),prev=document.querySelector('#prev-slide'),next=document.querySelector('#next-slide');
  let slides=(Array.isArray(data.heroPhotos)?data.heroPhotos:[]).filter(x=>x&&imageAsset(x.path));
  if(imageAsset(data.profilePhoto)&&!slides.some(x=>x.path===data.profilePhoto))slides.push({path:data.profilePhoto,caption:'Mahesh Pokhrel'});
- if(!slides.length)slides=[{path:img.getAttribute('src'),caption:cap.textContent}];let index=0,timer=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!slides.length)slides=[{path:img.getAttribute('src'),caption:cap.textContent}];slides.forEach(s=>{const preload=new Image();preload.src=s.path;});let index=0,timer=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
  function show(i){index=(i+slides.length)%slides.length;img.src=slides[index].path;img.alt=slides[index].caption||'Professional activity photograph';cap.textContent=slides[index].caption||'Professional activity';dots.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(j===index)));}
- function schedule(){clearInterval(timer);timer=null;if(playing&&slides.length>1&&!document.hidden)timer=setInterval(()=>show(index+1),5000);pause.textContent=playing?'Ⅱ':'▶';pause.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');}
+ function schedule(){clearInterval(timer);timer=null;if(playing&&slides.length>1&&!document.hidden)timer=setInterval(()=>show(index+1),interval);pause.textContent=playing?'Ⅱ':'▶';pause.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');}
  slides.forEach((s,i)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','Photo '+(i+1)+': '+(s.caption||'Professional activity'));b.addEventListener('click',()=>{show(i);schedule();});dots.append(b);});
  prev.onclick=()=>{show(index-1);schedule();};next.onclick=()=>{show(index+1);schedule();};pause.onclick=()=>{playing=!playing;schedule();};document.addEventListener('visibilitychange',schedule);[prev,next,pause].forEach(b=>b.hidden=slides.length<2);dots.hidden=slides.length<2;show(0);schedule();
  }
@@ -25,3 +31,4 @@
  function social(data){const box=document.querySelector('#social-links'),c=data.social||{};const links=[['Facebook','f',safeHttps(c.facebook,['facebook.com','fb.com'])],['WhatsApp','WA',/^\+?[0-9]{8,15}$/.test(String(c.whatsapp||''))?'https://wa.me/'+String(c.whatsapp).replace(/^\+/,''):null],['Email','@',/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(c.email||''))?'mailto:'+c.email:null],['LinkedIn','in',safeHttps(c.linkedin,['linkedin.com'])],['GitHub','GH','https://github.com/maheshpokharel5-rgb']];box.replaceChildren();for(const [label,icon,href] of links){if(!href)continue;const a=el('a');a.href=href;if(!href.startsWith('mailto:')){a.target='_blank';a.rel='noopener noreferrer';}const mark=el('span','social-icon',icon);mark.setAttribute('aria-hidden','true');a.append(mark,document.createTextNode(label));box.append(a);}}
  fetch('content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(data=>{all=(Array.isArray(data.items)?data.items:[]).filter(i=>i&&typeof i.title==='string').sort((a,b)=>String(b.date||b.created||'').localeCompare(String(a.date||a.created||'')));carousel(data);social(data);render();}).catch(()=>{root.replaceChildren(el('div','activity-empty','Activities could not be loaded. Please try again later.'));projects.replaceChildren(el('div','activity-empty','Projects could not be loaded. Please try again later.'));});
 })();
+
