@@ -1,0 +1,170 @@
+'use strict';
+window.SITE_LANGUAGE={
+  "en": {
+    "hero": {
+      "title": "Mahesh\nPokhrel.",
+      "description": "Exploring technology, municipal revenue and practical digital solutions for local government."
+    },
+    "about": {
+      "title": "About me",
+      "description": "I am Mahesh Pokhrel, based in Nepal. My interests include digital governance, revenue management and designing practical tools to support local-level administration.\n\nThis website brings together my areas of interest, ongoing projects and ideas for making public-service workflows simpler and more accessible."
+    },
+    "focus": {
+      "title": "Areas of Focus",
+      "description": "Revenue research, policy reform and practical solutions for local governments."
+    },
+    "focus1": {
+      "title": "Local Revenue Growth & Mobilization",
+      "description": "Revenue potential, tax-base expansion and sustainable collection strategies for local governments."
+    },
+    "focus2": {
+      "title": "Tax & Non-Tax Rate Analysis",
+      "description": "Comparative study of municipal taxes, service fees, valuation methods and rate recommendations."
+    },
+    "focus3": {
+      "title": "Local Government Revenue Policy & Reform",
+      "description": "Review of local fiscal laws, policy gaps and practical solutions to implementation challenges."
+    },
+    "focus4": {
+      "title": "Municipal Software Training & Capacity Building",
+      "description": "Practical software guidance, digital revenue management, billing and staff capacity development."
+    },
+    "focus5": {
+      "title": "Local Government Revenue Advisory Services",
+      "description": "Technical advice on revenue planning, administration, assessment and improvement."
+    },
+    "projects": {
+      "title": "Projects & research",
+      "description": "Current work on revenue administration, technology and local government service delivery."
+    },
+    "activities": {
+      "title": "Activities & achievements",
+      "description": "Training, programs, photographs and appreciation letters from my professional journey."
+    },
+    "acts": {
+      "title": "Important Acts & Regulations",
+      "description": "Key legal documents, fiscal legislation, rules and directives relevant to local government and revenue administration."
+    },
+    "contact": {
+      "title": "Connect with me",
+      "description": "Get in touch for professional collaboration, municipal revenue research, technology and training."
+    }
+  },
+  "ne": {
+    "hero": {
+      "title": "महेश\nपोख्रेल",
+      "description": "स्थानीय तहको राजस्व, सूचना प्रविधि र व्यावहारिक डिजिटल समाधानसम्बन्धी अध्ययन तथा कार्य।"
+    },
+    "about": {
+      "title": "मेरो परिचय",
+      "description": "म महेश पोख्रेल, नेपालमा आधारित छु। डिजिटल सुशासन, राजस्व व्यवस्थापन तथा स्थानीय तहको प्रशासनलाई सहज बनाउने व्यावहारिक सूचना प्रविधिका उपकरणहरूमा मेरो रुचि छ।\n\nयस वेबसाइटमा मेरा मुख्य कार्यक्षेत्र, चालु परियोजना र सार्वजनिक सेवा प्रवाहलाई सरल तथा पहुँचयोग्य बनाउने विचारहरू समेटिएका छन्।"
+    },
+    "focus": {
+      "title": "मुख्य कार्यक्षेत्रहरू",
+      "description": "स्थानीय तहका लागि राजस्व अध्ययन, नीतिगत सुधार तथा व्यावहारिक समाधान।"
+    },
+    "focus1": {
+      "title": "स्थानीय राजस्व वृद्धि तथा परिचालन",
+      "description": "राजस्व सम्भावनाको अध्ययन, करको दायरा विस्तार र दिगो राजस्व सङ्कलनका उपायहरू।"
+    },
+    "focus2": {
+      "title": "कर तथा गैरकर राजस्व दरहरूको अध्ययन",
+      "description": "स्थानीय कर, सेवा शुल्क, मूल्याङ्कन विधि र दर निर्धारणको तुलनात्मक अध्ययन तथा सिफारिस।"
+    },
+    "focus3": {
+      "title": "स्थानीय तहको राजस्व नीति तथा सुधार",
+      "description": "स्थानीय आर्थिक कानुन, नीतिगत समस्या तथा कार्यान्वयनका चुनौतीहरूको अध्ययन र समाधान।"
+    },
+    "focus4": {
+      "title": "स्थानीय तहको सफ्टवेयर तालिम तथा क्षमता विकास",
+      "description": "राजस्व सफ्टवेयर, डिजिटल व्यवस्थापन, बिलिङ तथा कर्मचारीको क्षमता विकासका लागि व्यावहारिक तालिम।"
+    },
+    "focus5": {
+      "title": "स्थानीय तहको राजस्व परामर्श सेवा",
+      "description": "राजस्व योजना, प्रशासन, मूल्याङ्कन तथा सुधारसम्बन्धी परामर्श र प्राविधिक सहयोग।"
+    },
+    "projects": {
+      "title": "परियोजना तथा अनुसन्धान",
+      "description": "राजस्व प्रशासन, प्रविधि तथा स्थानीय तहको सेवा प्रवाहसम्बन्धी चालु कार्यहरू।"
+    },
+    "activities": {
+      "title": "गतिविधि तथा उपलब्धिहरू",
+      "description": "मेरो व्यावसायिक यात्राका तालिम, कार्यक्रम, फोटो तथा प्रशंसापत्रहरू।"
+    },
+    "acts": {
+      "title": "महत्त्वपूर्ण ऐन तथा नियमावली",
+      "description": "स्थानीय तह र राजस्व प्रशासनसँग सम्बन्धित महत्त्वपूर्ण ऐन, कानुन, नियमावली तथा निर्देशिकाहरू।"
+    },
+    "contact": {
+      "title": "सम्पर्क गर्नुहोस्",
+      "description": "व्यावसायिक सहकार्य, स्थानीय राजस्व अध्ययन, प्रविधि तथा तालिमका लागि सम्पर्क गर्नुहोस्।"
+    }
+  },
+  "ui": {
+    "About": "परिचय",
+    "Focus areas": "कार्यक्षेत्र",
+    "Projects": "परियोजना",
+    "Activities": "गतिविधि",
+    "Acts & regulations": "ऐन तथा नियमावली",
+    "Contact": "सम्पर्क",
+    "Nepal · Personal portfolio": "नेपाल · व्यक्तिगत वेबसाइट",
+    "Explore my work": "मेरो काम हेर्नुहोस्",
+    "View more": "थप हेर्नुहोस्",
+    "View less": "कम हेर्नुहोस्",
+    "All": "सबै",
+    "Training": "तालिम",
+    "Program": "कार्यक्रम",
+    "Programs": "कार्यक्रम",
+    "Photo": "फोटो",
+    "Photo gallery": "फोटो ग्यालरी",
+    "Appreciation Letter": "प्रशंसापत्र",
+    "Appreciation letters": "प्रशंसापत्रहरू",
+    "Project & Research": "परियोजना तथा अनुसन्धान",
+    "Act & Regulation": "ऐन तथा नियमावली",
+    "Admin": "प्रशासक",
+    "Back to top ↑": "माथि जानुहोस् ↑",
+    "Facebook": "फेसबुक",
+    "WhatsApp": "व्हाट्सएप",
+    "Email": "इमेल",
+    "LinkedIn": "लिङ्क्डइन",
+    "GitHub": "GitHub",
+    "No published activities in this category yet.": "यस वर्गमा हाल कुनै गतिविधि प्रकाशित भएको छैन।",
+    "No published projects yet.": "हाल कुनै परियोजना प्रकाशित भएको छैन।",
+    "No legal documents published yet.": "हाल कुनै कानुनी दस्तावेज प्रकाशित भएको छैन।",
+    "Loading projects…": "परियोजना लोड हुँदै छ…",
+    "Loading activities…": "गतिविधि लोड हुँदै छ…",
+    "Loading documents…": "दस्तावेज लोड हुँदै छ…",
+    "Activities could not be loaded. Please try again later.": "गतिविधि लोड हुन सकेन। पछि पुनः प्रयास गर्नुहोस्।",
+    "Projects could not be loaded. Please try again later.": "परियोजना लोड हुन सकेन। पछि पुनः प्रयास गर्नुहोस्।",
+    "Documents could not be loaded. Please try again later.": "दस्तावेज लोड हुन सकेन। पछि पुनः प्रयास गर्नुहोस्।",
+    "Open linked document": "लिंक गरिएको दस्तावेज खोल्नुहोस्",
+    "Open linked file": "लिंक गरिएको फाइल खोल्नुहोस्",
+    "View letter (PDF)": "प्रशंसापत्र हेर्नुहोस् (PDF)",
+    "View document (PDF)": "दस्तावेज हेर्नुहोस् (PDF)",
+    "View PDF": "PDF हेर्नुहोस्",
+    "Activity": "गतिविधि",
+    "Activity photo": "गतिविधिको फोटो",
+    "Professional activity": "व्यावसायिक गतिविधि",
+    "Professional activity photograph": "व्यावसायिक गतिविधिको फोटो",
+    "Pause slideshow": "स्लाइड रोक्नुहोस्",
+    "Play slideshow": "स्लाइड चलाउनुहोस्",
+    "Previous photo": "अघिल्लो फोटो",
+    "Next photo": "अर्को फोटो",
+    "Mahesh Pokhrel": "महेश पोख्रेल"
+  },
+  "captions": {
+    "media/lalitpur-training-composite.webp": "ललितपुर नगर सभाहलमा तालिम",
+    "media/lalitpur-training-original.webp": "सम्पत्ति कर तालिम · ललितपुर महानगरपालिका",
+    "media/municipal-workshop.webp": "नगरपालिका सफ्टवेयर कार्यशाला",
+    "media/changunarayan-training.webp": "तालिम · चाँगुनारायण नगरपालिका",
+    "media/deployment-training.webp": "कर्मचारी पुनर्ताजगी तालिम"
+  },
+  "itemDefaults": {
+    "municipal-property-tax-tools": {
+      "sourceTitle": "Municipal property tax tools",
+      "sourceDescription": "Ongoing work focused on property valuation, land tax calculations and fiscal-year-based service fee assessments.\n\n• Property and structure valuation\n• Land revenue calculations\n• Municipal service fee comparison\n• Excel-based workflows and web applications",
+      "title": "स्थानीय तहको सम्पत्ति कर गणना उपकरण",
+      "description": "सम्पत्ति मूल्याङ्कन, भूमिकर गणना तथा आर्थिक वर्षअनुसार सेवा शुल्क निर्धारणसम्बन्धी चालु कार्य।\n\n• सम्पत्ति तथा संरचना मूल्याङ्कन\n• भूमिकर गणना\n• स्थानीय तहको सेवा शुल्क तुलना\n• Excel आधारित कार्यप्रवाह तथा वेब एप्लिकेसन"
+    }
+  }
+};
