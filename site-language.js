@@ -13,6 +13,38 @@ window.SITE_LANGUAGE={
       "title": "Professional roles",
       "description": "Trainer\nLocal Government Revenue Consultant\nProperty Tax & Revenue Researcher\nFiscal Policy Analyst\nDigital Governance & Software Consultant"
     },
+    "taxConsult": {
+      "title": "Property Tax & Revenue Consultancy",
+      "description": "Independent tax and revenue advice for property owners, taxpayers, businesses and local governments, including Kathmandu Metropolitan City, Lalitpur Metropolitan City and other municipalities in Nepal."
+    },
+    "taxPublic": {
+      "title": "For citizens and businesses",
+      "description": "Understand how your municipal tax amount is calculated and get an independent review before paying."
+    },
+    "taxProperty": {
+      "title": "Property Tax Assessment",
+      "description": "Study land and building valuation, applicable property tax rates and the estimated amount payable."
+    },
+    "taxLand": {
+      "title": "Land Tax & Valuation",
+      "description": "Review municipal land tax (malpot), land categories and property valuation methods."
+    },
+    "taxReview": {
+      "title": "Tax Bill Review",
+      "description": "Check the calculation of tax bills, arrears, previously paid amounts, service fees and penalties."
+    },
+    "taxGeneral": {
+      "title": "Tax & Revenue Advice",
+      "description": "Consult on municipal business tax, service charges and local revenue-related issues."
+    },
+    "taxLocal": {
+      "title": "For local governments",
+      "description": "Revenue enhancement and mobilization studies\nTax and non-tax rate analysis and recommendations\nFiscal legislation and revenue policy review\nProperty tax and revenue administration advisory\nMunicipal software training and capacity building"
+    },
+    "taxContact": {
+      "title": "Request Tax Consultation",
+      "description": "Consultation provides an independent estimate and review. The relevant local government makes the final official tax assessment."
+    },
     "focus": {
       "title": "Areas of Focus",
       "description": "Revenue research, policy reform and practical solutions for local governments."
@@ -66,6 +98,38 @@ window.SITE_LANGUAGE={
     "aboutRoles": {
       "title": "व्यावसायिक भूमिकाहरू",
       "description": "प्रशिक्षक\nस्थानीय तहका राजस्व परामर्शदाता\nसम्पत्ति कर तथा राजस्व अनुसन्धानकर्ता\nवित्तीय नीति विश्लेषक\nडिजिटल सुशासन तथा सफ्टवेयर परामर्शदाता"
+    },
+    "taxConsult": {
+      "title": "सम्पत्ति कर तथा राजस्व परामर्श सेवा",
+      "description": "काठमाडौं महानगरपालिका, ललितपुर महानगरपालिकालगायत नेपालका विभिन्न स्थानीय तहका घरजग्गाधनी, करदाता, व्यवसायी तथा स्थानीय सरकारका लागि स्वतन्त्र कर तथा राजस्व परामर्श सेवा।"
+    },
+    "taxPublic": {
+      "title": "सर्वसाधारण करदाता तथा व्यवसायीका लागि",
+      "description": "स्थानीय तहमा तिर्नुपर्ने कर रकम कसरी गणना हुन्छ बुझ्नुहोस् र कर तिर्नुअघि रकमको स्वतन्त्र परीक्षण गराउनुहोस्।"
+    },
+    "taxProperty": {
+      "title": "सम्पत्ति कर गणना तथा अध्ययन",
+      "description": "जग्गा तथा संरचना मूल्याङ्कन, सम्पत्ति करका दर र तिर्नुपर्ने अनुमानित कर रकमको अध्ययन।"
+    },
+    "taxLand": {
+      "title": "भूमिकर तथा जग्गा मूल्याङ्कन",
+      "description": "स्थानीय तहको भूमिकर (मालपोत), जग्गाको वर्गीकरण तथा मूल्याङ्कन विधिको समीक्षा।"
+    },
+    "taxReview": {
+      "title": "कर रकम परीक्षण तथा पुनरावलोकन",
+      "description": "करको बिल, बक्यौता, पहिले तिरेको रकम, सेवा शुल्क तथा जरिवानाको गणना परीक्षण।"
+    },
+    "taxGeneral": {
+      "title": "कर तथा राजस्व परामर्श",
+      "description": "व्यवसाय कर, सेवा शुल्क तथा स्थानीय तहका अन्य राजस्वसम्बन्धी विषयमा परामर्श।"
+    },
+    "taxLocal": {
+      "title": "स्थानीय तहका लागि",
+      "description": "राजस्व अभिवृद्धि तथा परिचालनको अध्ययन\nकर तथा गैरकर राजस्वका दर अध्ययन र सिफारिस\nआर्थिक ऐन तथा राजस्व नीतिको समीक्षा\nसम्पत्ति कर तथा राजस्व प्रशासन परामर्श\nस्थानीय तहको सफ्टवेयर तालिम तथा क्षमता विकास"
+    },
+    "taxContact": {
+      "title": "कर परामर्श लिनुहोस्",
+      "description": "परामर्शबाट स्वतन्त्र अनुमान र परीक्षण उपलब्ध हुन्छ। कर रकमको अन्तिम आधिकारिक निर्धारण सम्बन्धित स्थानीय तहबाट हुनेछ।"
     },
     "focus": {
       "title": "मुख्य कार्यक्षेत्रहरू",
@@ -159,7 +223,9 @@ window.SITE_LANGUAGE={
     "Previous photo": "अघिल्लो फोटो",
     "Next photo": "अर्को फोटो",
     "Mahesh Pokhrel": "महेश पोख्रेल",
-    "Property tax · Local government revenue consultancy": "सम्पत्ति कर · स्थानीय तहको राजस्व परामर्श"
+    "Property tax · Local government revenue consultancy": "सम्पत्ति कर · स्थानीय तहको राजस्व परामर्श",
+    "Tax Consultancy": "कर परामर्श",
+    "Get Tax Advice": "कर परामर्श लिनुहोस्"
   },
   "captions": {
     "media/lalitpur-training-composite.webp": "ललितपुर नगर सभाहलमा तालिम",
