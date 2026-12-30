@@ -244,6 +244,25 @@ window.SITE_LANGUAGE={
   },
   "legalDefaults": [
     {
+      "id": "official-it-norms-2082",
+      "category": "Act & Regulation",
+      "title": "IT Norms, 2082 – IT System Development and Consultancy Cost Estimation",
+      "description": "Government norms for estimating IT system development and consultancy costs, including expert qualifications, experience, monthly rates for FY 2082/83 and annual maintenance. Official PDF.",
+      "organization": "Ministry of Communication and Information Technology",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://giwmscdnone.gov.np/media/pdf_upload/IT%20Norms%2082-83%20_32wbf5i_bqgh2ac.pdf",
+      "files": [],
+      "ne": {
+        "title": "सूचना प्रविधि प्रणालीको विकास तथा परामर्श सेवाको लागत अनुमान सम्बन्धी नर्म्स, २०८२",
+        "description": "सूचना प्रविधि प्रणाली विकास तथा परामर्श सेवाको लागत अनुमान, जनशक्तिको योग्यता, अनुभव, आ.व. २०८२/८३ को मासिक पारिश्रमिक तथा वार्षिक मर्मतसम्भारसम्बन्धी आधिकारिक PDF।",
+        "organization": "सञ्चार तथा सूचना प्रविधि मन्त्रालय",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
       "id": "official-np-constitution",
       "category": "Act & Regulation",
       "title": "Constitution of Nepal",
@@ -644,6 +663,7 @@ window.SITE_LANGUAGE={
     }
   ],
   "legalNewIds": [
+    "official-it-norms-2082",
     "official-bagmati-economic-act-2083",
     "official-koshi-economic-act-2083",
     "official-madhesh-economic-act-2083",
