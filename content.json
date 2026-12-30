@@ -35,6 +35,177 @@
       "title": "Municipal property tax tools",
       "description": "Ongoing work focused on property valuation, land tax calculations and fiscal-year-based service fee assessments.\n\n• Property and structure valuation\n• Land revenue calculations\n• Municipal service fee comparison\n• Excel-based workflows and web applications",
       "files": []
+    },
+    {
+      "id": "official-np-constitution",
+      "category": "Act & Regulation",
+      "title": "Constitution of Nepal",
+      "description": "Constitutional basis for local taxation and revenue powers.",
+      "organization": "Nepal Law Commission",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://lawcommission.gov.np/content/13437/constitution-of-nepal/",
+      "files": [],
+      "ne": {
+        "title": "नेपालको संविधान",
+        "description": "स्थानीय तहको कर तथा राजस्व अधिकारको संवैधानिक आधार।",
+        "organization": "नेपाल कानून आयोग",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-local-government-operation-2074",
+      "category": "Act & Regulation",
+      "title": "Local Government Operation Act, 2074",
+      "description": "Legal framework for municipal property tax, land tax, business tax, service fees and revenue administration.",
+      "organization": "Nepal Law Commission",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://lawcommission.gov.np/content/12760/12760-local-government-regu-/",
+      "files": [],
+      "ne": {
+        "title": "स्थानीय सरकार सञ्चालन ऐन, २०७४",
+        "description": "सम्पत्ति कर, भूमिकर, व्यवसाय कर, सेवा शुल्क तथा स्थानीय राजस्व प्रशासनसम्बन्धी कानुनी आधार।",
+        "organization": "नेपाल कानून आयोग",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-intergovernmental-fiscal-management-2074",
+      "category": "Act & Regulation",
+      "title": "Intergovernmental Fiscal Management Act, 2074",
+      "description": "Tax and non-tax revenue powers, revenue sharing and fiscal management across levels of government.",
+      "organization": "Nepal Law Commission",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://lawcommission.gov.np/content/13411/intergovernment-finance-management-act--2074/",
+      "files": [],
+      "ne": {
+        "title": "अन्तर–सरकारी वित्त व्यवस्थापन ऐन, २०७४",
+        "description": "सरकारका विभिन्न तहको कर तथा गैरकर अधिकार, राजस्व बाँडफाँट र वित्तीय व्यवस्थापन।",
+        "organization": "नेपाल कानून आयोग",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-natural-resources-fiscal-commission-2074",
+      "category": "Act & Regulation",
+      "title": "National Natural Resources and Fiscal Commission Act, 2074",
+      "description": "Reference for intergovernmental revenue sharing and fiscal transfers.",
+      "organization": "Nepal Law Commission",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://lawcommission.gov.np/content/12872/12872-national-natural-resources-and/",
+      "files": [],
+      "ne": {
+        "title": "राष्ट्रिय प्राकृतिक स्रोत तथा वित्त आयोग ऐन, २०७४",
+        "description": "अन्तरसरकारी राजस्व बाँडफाँट तथा वित्तीय हस्तान्तरणसम्बन्धी कानुनी सन्दर्भ।",
+        "organization": "नेपाल कानून आयोग",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-kmc-economic-act-2082",
+      "category": "Act & Regulation",
+      "title": "Kathmandu Metropolitan City Economic Act, 2082",
+      "description": "Official FY 2082/83 economic act for municipal tax rates, property valuation, fees and charges.",
+      "organization": "Kathmandu Metropolitan City",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://kathmandu.gov.np/en/notices/economic-act-2082-of-kathmandu-metropolitan-city",
+      "files": [],
+      "ne": {
+        "title": "काठमाडौं महानगरपालिका आर्थिक ऐन, २०८२",
+        "description": "आ.व. २०८२/८३ को स्थानीय करका दर, सम्पत्ति मूल्याङ्कन, सेवा शुल्क तथा दस्तुरसम्बन्धी आधिकारिक ऐन।",
+        "organization": "काठमाडौं महानगरपालिका",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-lmc-economic-act-2082",
+      "category": "Act & Regulation",
+      "title": "Lalitpur Metropolitan City Economic Act, 2082",
+      "description": "Official FY 2082/83 economic act for municipal taxes, fees and charges.",
+      "organization": "Lalitpur Metropolitan City",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://lalitpurmun.gov.np/node/2100",
+      "files": [],
+      "ne": {
+        "title": "ललितपुर महानगरपालिका आर्थिक ऐन, २०८२",
+        "description": "आ.व. २०८२/८३ को स्थानीय कर, शुल्क तथा दस्तुरसम्बन्धी आधिकारिक आर्थिक ऐन।",
+        "organization": "ललितपुर महानगरपालिका",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-lmc-business-tax-2080",
+      "category": "Act & Regulation",
+      "title": "Lalitpur Business Tax Procedure, 2080",
+      "description": "Official procedure concerning business registration, renewal, classification and business tax.",
+      "organization": "Lalitpur Metropolitan City",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://www.lalitpurmun.gov.np/sites/lalitpurmun.gov.np/files/documents/%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%B8%E0%A4%BE%E0%A4%AF%20%E0%A4%95%E0%A4%B0%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BF%E0%A4%A7%E0%A4%BF%2C%20%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A6.pdf",
+      "files": [],
+      "ne": {
+        "title": "ललितपुर महानगरपालिका व्यवसाय करसम्बन्धी कार्यविधि, २०८०",
+        "description": "व्यवसाय दर्ता, नवीकरण, वर्गीकरण तथा व्यवसाय कर व्यवस्थापनसम्बन्धी आधिकारिक कार्यविधि।",
+        "organization": "ललितपुर महानगरपालिका",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-lmc-tax-fee-archive",
+      "category": "Act & Regulation",
+      "title": "Lalitpur Metropolitan City – Tax and Fees Archive",
+      "description": "Official archive for tax and service-fee schedules and previous fiscal-year documents.",
+      "organization": "Lalitpur Metropolitan City",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://lalitpurmun.gov.np/tax-and-fees",
+      "files": [],
+      "ne": {
+        "title": "ललितपुर महानगरपालिका – कर तथा शुल्क अभिलेख",
+        "description": "कर तथा सेवा शुल्कका दर र विगतका आर्थिक वर्षका कागजातको आधिकारिक अभिलेख।",
+        "organization": "ललितपुर महानगरपालिका",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-kmc-local-gazette",
+      "category": "Act & Regulation",
+      "title": "Kathmandu Metropolitan City – Local Gazette",
+      "description": "Official gazette index for municipal fiscal legislation, including the FY 2083/84 economic bill listing.",
+      "organization": "Kathmandu Metropolitan City",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://kathmandu.gov.np/np/contents/downloads/local-gazette",
+      "files": [],
+      "ne": {
+        "title": "काठमाडौं महानगरपालिका – स्थानीय राजपत्र",
+        "description": "आ.व. २०८३/८४ को आर्थिक विधेयकको सूचीसहित स्थानीय आर्थिक कानुनको आधिकारिक राजपत्र अभिलेख।",
+        "organization": "काठमाडौं महानगरपालिका",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
     }
   ],
   "heroSettings": {
@@ -42,5 +213,6 @@
     "heightPx": 640,
     "intervalSeconds": 2,
     "fit": "cover"
-  }
+  },
+  "legalResourcesInitialized": true
 }
