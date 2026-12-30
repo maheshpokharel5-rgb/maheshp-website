@@ -656,5 +656,37 @@ window.SITE_LANGUAGE={
     "official-kirtipur-economic-act-2083",
     "official-gokarneshwor-economic-act-2083",
     "official-gokarneshwor-tax-nontax-2083"
+  ],
+  "trainingPhotoDefaults": [
+    {
+      "path": "media/godawari-revenue-training-hd.webp",
+      "caption": "Revenue staff training · Godawari Municipality",
+      "captionNe": "गोदावरी नगरपालिका · राजस्वसम्बन्धी कर्मचारी तालिम"
+    },
+    {
+      "path": "media/changunarayan-training-02-hd.webp",
+      "caption": "Training program · Changunarayan Municipality",
+      "captionNe": "चाँगुनारायण नगरपालिका · तालिम कार्यक्रम"
+    },
+    {
+      "path": "media/changunarayan-training-03-hd.webp",
+      "caption": "Practical training session · Changunarayan Municipality",
+      "captionNe": "चाँगुनारायण नगरपालिका · व्यावहारिक तालिम"
+    },
+    {
+      "path": "media/madhyapur-thimi-training-01-hd.webp",
+      "caption": "Training program · Madhyapur Thimi Municipality",
+      "captionNe": "मध्यपुर थिमि नगरपालिका · तालिम कार्यक्रम"
+    },
+    {
+      "path": "media/madhyapur-thimi-training-02-hd.webp",
+      "caption": "Training workshop · Madhyapur Thimi Municipality",
+      "captionNe": "मध्यपुर थिमि नगरपालिका · तालिम कार्यशाला"
+    },
+    {
+      "path": "media/suryabinayak-training-hd.webp",
+      "caption": "Training program · Suryabinayak Municipality",
+      "captionNe": "सूर्यविनायक नगरपालिका · तालिम कार्यक्रम"
+    }
   ]
 };
