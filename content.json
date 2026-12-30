@@ -134,16 +134,16 @@
     {
       "id": "official-lmc-economic-act-2082",
       "category": "Act & Regulation",
-      "title": "Lalitpur Metropolitan City Economic Act, 2082",
-      "description": "Official FY 2082/83 economic act for municipal taxes, fees and charges.",
+      "title": "Lalitpur Metropolitan City Economic Act, 2083",
+      "description": "Official FY 2083/84 economic act for local tax rates, property tax, fees and charges.",
       "organization": "Lalitpur Metropolitan City",
       "location": "",
       "date": "",
-      "documentUrl": "https://lalitpurmun.gov.np/node/2100",
+      "documentUrl": "https://lmc.gov.np/%E0%A4%86%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%BF%E0%A4%95-%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80-%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%B5/",
       "files": [],
       "ne": {
-        "title": "ललितपुर महानगरपालिका आर्थिक ऐन, २०८२",
-        "description": "आ.व. २०८२/८३ को स्थानीय कर, शुल्क तथा दस्तुरसम्बन्धी आधिकारिक आर्थिक ऐन।",
+        "title": "ललितपुर महानगरपालिका आर्थिक ऐन, २०८३",
+        "description": "आ.व. २०८३/८४ को सम्पत्ति कर, स्थानीय कर, शुल्क तथा दस्तुरसम्बन्धी प्रकाशित आर्थिक ऐन।",
         "organization": "ललितपुर महानगरपालिका",
         "location": ""
       },
@@ -206,6 +206,234 @@
       },
       "created": "2026-12-30T00:00:00.000Z",
       "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-bagmati-economic-act-2083",
+      "category": "Act & Regulation",
+      "title": "Bagmati Province Economic Act, 2083",
+      "description": "Official FY 2083/84 provincial economic act: provincial taxes, fees and related revenue provisions.",
+      "organization": "Bagmati Province Government",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://oicsindhuli.bagamati.gov.np/content/31/state-economic-act--2083--bagamati-state-/",
+      "files": [],
+      "ne": {
+        "title": "बागमती प्रदेश आर्थिक ऐन, २०८३",
+        "description": "आ.व. २०८३/८४ को प्रदेश कर, शुल्क तथा राजस्वसम्बन्धी आधिकारिक आर्थिक ऐन।",
+        "organization": "बागमती प्रदेश सरकार",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-koshi-economic-act-2083",
+      "category": "Act & Regulation",
+      "title": "Koshi Province Economic Act, 2083",
+      "description": "Official FY 2083/84 provincial economic act: provincial taxes, fees and related revenue provisions.",
+      "organization": "Koshi Province Government",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://koshi.gov.np/storage/notice-files/moial/ain/6f71069895062d784a7a7638c44168dc42a44ff8a441f28b95225aab90c1d077.pdf",
+      "files": [],
+      "ne": {
+        "title": "कोशी प्रदेश आर्थिक ऐन, २०८३",
+        "description": "आ.व. २०८३/८४ को प्रदेश कर, शुल्क तथा राजस्वसम्बन्धी आधिकारिक आर्थिक ऐन।",
+        "organization": "कोशी प्रदेश सरकार",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-madhesh-economic-act-2083",
+      "category": "Act & Regulation",
+      "title": "Madhesh Province Economic Act, 2083",
+      "description": "Official FY 2083/84 provincial economic act: provincial taxes, fees and related revenue provisions.",
+      "organization": "Madhesh Province Government",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://oca.madhesh.gov.np/content/207/madhesh-province-economic-act--2083/",
+      "files": [],
+      "ne": {
+        "title": "मधेश प्रदेश आर्थिक ऐन, २०८३",
+        "description": "आ.व. २०८३/८४ को प्रदेश कर, शुल्क तथा राजस्वसम्बन्धी आधिकारिक आर्थिक ऐन।",
+        "organization": "मधेश प्रदेश सरकार",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-gandaki-economic-act-2083",
+      "category": "Act & Regulation",
+      "title": "Gandaki Province Economic Act, 2083",
+      "description": "Official FY 2083/84 provincial economic act: provincial taxes, fees and related revenue provisions.",
+      "organization": "Gandaki Province Government",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://rajpatra.gandaki.gov.np/rajpatra-view-pdf/Gandaki%20Province%20Financial%20Act%2C%202083",
+      "files": [],
+      "ne": {
+        "title": "गण्डकी प्रदेश आर्थिक ऐन, २०८३",
+        "description": "आ.व. २०८३/८४ को प्रदेश कर, शुल्क तथा राजस्वसम्बन्धी आधिकारिक आर्थिक ऐन।",
+        "organization": "गण्डकी प्रदेश सरकार",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-lumbini-economic-act-2083",
+      "category": "Act & Regulation",
+      "title": "Lumbini Province Economic Act, 2083",
+      "description": "Official FY 2083/84 provincial economic act: provincial taxes, fees and related revenue provisions.",
+      "organization": "Lumbini Province Government",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://moeap.lumbini.gov.np/publications/155",
+      "files": [],
+      "ne": {
+        "title": "लुम्बिनी प्रदेश आर्थिक ऐन, २०८३",
+        "description": "आ.व. २०८३/८४ को प्रदेश कर, शुल्क तथा राजस्वसम्बन्धी आधिकारिक आर्थिक ऐन।",
+        "organization": "लुम्बिनी प्रदेश सरकार",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-karnali-economic-act-2083",
+      "category": "Act & Regulation",
+      "title": "Karnali Province Economic Act, 2083",
+      "description": "Official FY 2083/84 provincial economic act: provincial taxes, fees and related revenue provisions.",
+      "organization": "Karnali Province Government",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://ocmcm.karnali.gov.np/content/737/karnali-province-economic-act--2083/",
+      "files": [],
+      "ne": {
+        "title": "कर्णाली प्रदेश आर्थिक ऐन, २०८३",
+        "description": "आ.व. २०८३/८४ को प्रदेश कर, शुल्क तथा राजस्वसम्बन्धी आधिकारिक आर्थिक ऐन।",
+        "organization": "कर्णाली प्रदेश सरकार",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-sudurpashchim-economic-act-2083",
+      "category": "Act & Regulation",
+      "title": "Sudurpashchim Province Economic Act, 2083",
+      "description": "Official provincial gazette index listing the FY 2083/84 economic act.",
+      "organization": "Sudurpashchim Province Government",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://moial.sudurpashchim.gov.np/category/rajpatra/",
+      "files": [],
+      "ne": {
+        "title": "सुदूरपश्चिम प्रदेश आर्थिक ऐन, २०८३",
+        "description": "आ.व. २०८३/८४ को आर्थिक ऐन समावेश भएको आधिकारिक प्रदेश राजपत्र सूची।",
+        "organization": "सुदूरपश्चिम प्रदेश सरकार",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-nnrfc-rules-2076",
+      "category": "Act & Regulation",
+      "title": "National Natural Resources and Fiscal Commission Regulations, 2076",
+      "description": "Regulatory reference for fiscal transfers and revenue-sharing arrangements.",
+      "organization": "Nepal Law Commission",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://lawcommission.gov.np/content/12846/12846-national-natural-resource-and/",
+      "files": [],
+      "ne": {
+        "title": "राष्ट्रिय प्राकृतिक स्रोत तथा वित्त आयोग नियमावली, २०७६",
+        "description": "वित्तीय हस्तान्तरण तथा राजस्व बाँडफाँटसम्बन्धी नियामक सन्दर्भ।",
+        "organization": "नेपाल कानून आयोग",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-bagmati-tax-nontax-2075",
+      "category": "Act & Regulation",
+      "title": "Bagmati Province Tax and Non-Tax Revenue Act, 2075",
+      "description": "Provincial tax and non-tax revenue legislation.",
+      "organization": "Bagmati Province Government",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://oldmoial.bagamati.gov.np/sites/moial/files/2023-03/%E0%A4%95%E0%A4%B0%20%E0%A4%A4%E0%A4%A5%E0%A4%BE%20%E0%A4%97%E0%A5%88%E0%A4%B0%E0%A4%95%E0%A4%B0%20%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%B8%E0%A5%8D%E0%A4%B5%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%A8%E0%A5%8D%E0%A4%A7%E0%A5%80%20%E0%A4%90%E0%A4%A8%5EJ%20%20%E0%A5%A8%E0%A5%A6%E0%A5%AD%E0%A5%AB.pdf",
+      "files": [],
+      "ne": {
+        "title": "बागमती प्रदेश कर तथा गैरकर राजस्वसम्बन्धी ऐन, २०७५",
+        "description": "प्रदेशस्तरको कर तथा गैरकर राजस्वसम्बन्धी कानुन।",
+        "organization": "बागमती प्रदेश सरकार",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-kirtipur-economic-act-2083",
+      "category": "Act & Regulation",
+      "title": "Kirtipur Municipality Economic Act, 2083",
+      "description": "Published FY 2083/84 municipal economic act.",
+      "organization": "Kirtipur Municipality",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://kirtipurmun.gov.np/storage/01M0RZM43TFRHE0WMHW138SF0N.pdf?lang=ne",
+      "files": [],
+      "ne": {
+        "title": "कीर्तिपुर नगरपालिका आर्थिक ऐन, २०८३",
+        "description": "आ.व. २०८३/८४ को प्रकाशित स्थानीय आर्थिक ऐन।",
+        "organization": "कीर्तिपुर नगरपालिका",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-gokarneshwor-economic-act-2083",
+      "category": "Act & Regulation",
+      "title": "Gokarneshwor Municipality Economic Act, 2083",
+      "description": "Published FY 2083/84 municipal economic act.",
+      "organization": "Gokarneshwor Municipality",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://www.gokarneshwormun.gov.np/en/content/%E0%A4%97%E0%A5%8B%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A3%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0-%E0%A4%A8%E0%A4%97%E0%A4%B0%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%95%E0%A5%8B-%E0%A4%86%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%BF%E0%A4%95-%E0%A4%90%E0%A4%A8-%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A9-0",
+      "files": [],
+      "ne": {
+        "title": "गोकर्णेश्वर नगरपालिका आर्थिक ऐन, २०८३",
+        "description": "आ.व. २०८३/८४ को प्रकाशित स्थानीय आर्थिक ऐन।",
+        "organization": "गोकर्णेश्वर नगरपालिका",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "id": "official-gokarneshwor-tax-nontax-2083",
+      "category": "Act & Regulation",
+      "title": "Gokarneshwor Tax and Non-Tax Revenue Act, 2083",
+      "description": "Municipal law on tax and non-tax revenue administration.",
+      "organization": "Gokarneshwor Municipality",
+      "location": "",
+      "date": "",
+      "documentUrl": "https://www.gokarneshwormun.gov.np/en/content/%E0%A4%97%E0%A5%8B%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A3%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0-%E0%A4%A8%E0%A4%97%E0%A4%B0%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%95%E0%A5%8B-%E0%A4%95%E0%A4%B0-%E0%A4%A4%E0%A4%A5%E0%A4%BE-%E0%A4%97%E0%A5%88%E0%A4%B0-%E0%A4%95%E0%A4%B0-%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%B6%E0%A5%8D%E0%A4%B5-%E0%A4%90%E0%A4%A8-%E0%A5%A8%E0%A5%A6%E0%A5%AE%E0%A5%A9",
+      "files": [],
+      "ne": {
+        "title": "गोकर्णेश्वर नगरपालिका कर तथा गैरकर राजस्व ऐन, २०८३",
+        "description": "स्थानीय कर तथा गैरकर राजस्व व्यवस्थापनसम्बन्धी ऐन।",
+        "organization": "गोकर्णेश्वर नगरपालिका",
+        "location": ""
+      },
+      "created": "2026-12-30T00:00:00.000Z",
+      "updated": "2026-12-30T00:00:00.000Z"
     }
   ],
   "heroSettings": {
@@ -214,5 +442,6 @@
     "intervalSeconds": 2,
     "fit": "cover"
   },
-  "legalResourcesInitialized": true
+  "legalResourcesInitialized": true,
+  "legalResourcesVersion": 2
 }
