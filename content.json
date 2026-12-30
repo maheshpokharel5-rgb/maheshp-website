@@ -55,8 +55,9 @@
   "social": {
     "whatsapp": "9779851240569",
     "facebook": "https://www.facebook.com/mahesh.pokhrel2/",
-    "linkedin": "",
-    "email": ""
+    "linkedin": "https://www.linkedin.com/in/mahesh-pokhrel-360415329/",
+    "email": "",
+    "phone": "9779851240569"
   },
   "items": [
     {
@@ -493,5 +494,6 @@
   },
   "legalResourcesInitialized": true,
   "legalResourcesVersion": 3,
-  "trainingPhotoVersion": 1
+  "trainingPhotoVersion": 1,
+  "contactLinksVersion": 1
 }

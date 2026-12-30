@@ -199,6 +199,7 @@ window.SITE_LANGUAGE={
     "WhatsApp": "व्हाट्सएप",
     "Email": "इमेल",
     "LinkedIn": "लिङ्क्डइन",
+    "Phone": "फोन",
     "GitHub": "GitHub",
     "No published activities in this category yet.": "यस वर्गमा हाल कुनै गतिविधि प्रकाशित भएको छैन।",
     "No published projects yet.": "हाल कुनै परियोजना प्रकाशित भएको छैन।",
