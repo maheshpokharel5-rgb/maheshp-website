@@ -16,17 +16,76 @@
 .tiles.long{display:grid;grid-template-columns:repeat(var(--tile-count),minmax(0,1fr));width:100%;gap:5px}.tiles.long .tile{min-width:0;width:100%;padding:4px 1px;font-size:clamp(19px,2.3vw,32px)}
 @media(max-width:520px){.tiles.long{gap:4px}.tiles.long .tile{font-size:clamp(17px,5vw,25px);height:45px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+[hidden]{display:none!important}.app{max-width:1240px}.top{margin-bottom:17px}.mode-nav{display:flex;gap:9px;margin-bottom:24px;flex-wrap:wrap}.mode-nav button{background:#fff;border:2px solid #e0e7fa;border-radius:15px;padding:13px 18px;font-size:17px;font-weight:850;color:#445778;box-shadow:0 3px 0 #dae5fa;min-height:50px}.mode-nav button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue);box-shadow:0 4px 0 #263fb2}.letter-badge{font-size:52px;min-width:108px}.letter-badge small{font-size:32px}.headline{font-size:clamp(46px,7vw,86px)}.key{font-size:33px;min-height:65px}.tile{font-size:clamp(26px,4vw,42px);height:64px;min-width:46px}.picture-caption{font-size:24px}.keyboard h2{font-size:23px}.spelling-label{font-size:17px}.intro h1{font-size:clamp(32px,5vw,48px)}
+.activity-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 19px}.activity-top h1{font-size:clamp(32px,4.5vw,46px);line-height:1.1;letter-spacing:-1.4px;margin:0 0 7px}.activity-top p{margin:0;color:var(--muted);font:16px system-ui,sans-serif}.quiz-score{min-width:118px;display:grid;gap:4px;text-align:center;background:#e2f6e9;border:1px solid #c9ebd6;border-radius:19px;padding:12px;color:#167b59;font-weight:850}.quiz-score b{font-size:26px;line-height:1}.quiz-score span{font-size:13px}.activity-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;background:#fff;border:1px solid #e3eaf6;border-radius:30px;box-shadow:0 8px 30px #41608813;padding:25px}.activity-image{border-radius:24px;background:#fff;display:grid;place-items:center;min-height:310px;overflow:hidden}.activity-art{width:min(100%,325px);aspect-ratio:1;display:grid;place-items:center;background:white}.activity-image .sprite{display:none}.activity-image .emoji{font-size:clamp(100px,17vw,200px)}.activity-image.is-loaded .sprite{display:block}.activity-image.is-loaded .emoji{display:none}.custom-art{width:100%;height:100%;object-fit:contain;border-radius:16px}.activity-content{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:13px;padding:8px}.activity-content h2{font-size:clamp(29px,3.8vw,44px);line-height:1.14;letter-spacing:-.7px;margin:0 0 4px;overflow-wrap:anywhere}.activity-mode{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:800}.activity-mode select,.master-editor select{border:1px solid #dbe4f4;border-radius:12px;padding:11px 12px;background:#f7f9ff;color:var(--ink);font-weight:750;font-size:16px}.read-btn{background:#e9eeff;color:var(--blue);min-height:45px;padding:11px 16px}.quiz-choices{display:flex;flex-wrap:wrap;gap:10px;width:100%;margin-top:7px}.quiz-option{flex:1 1 100px;min-height:75px;border-radius:17px;border:2px solid #dbe5fc;color:#3656d8;background:#edf2ff;box-shadow:0 4px 0 #d6e1f8;font-weight:900;font-size:clamp(23px,3vw,34px);padding:10px;overflow-wrap:anywhere}.quiz-option.right{background:#dff8e9;border-color:#9ee6b9;color:#087d53;box-shadow:0 4px 0 #afe5c4}.quiz-option.wrong{background:#fff1d9;border-color:#ffd27a;color:#a7611c;box-shadow:0 4px 0 #f6dca8}.quiz-option:disabled{opacity:1}.feedback{min-height:28px;margin:0;font-weight:800;color:var(--muted);line-height:1.4;font-size:17px;overflow-wrap:anywhere}.feedback.good{color:#138768}.feedback.try{color:#996122}.full{width:100%;flex:auto}.family-hint{border-radius:15px;background:#e8f2ff;padding:13px 16px;margin-bottom:14px;font:600 15px system-ui,sans-serif;color:#425b80}.inline-link{color:var(--blue);font-weight:800;background:none;text-decoration:underline;padding:0}.answer-form{width:100%;display:grid;gap:10px}.answer-form label,.master-editor label{font:750 15px system-ui,sans-serif;color:#415575}.answer-form input,.master-editor input:not([type=checkbox]),.master-editor textarea{width:100%;border:1px solid #d7e2f5;border-radius:13px;background:#f9fbff;color:var(--ink);font-size:19px;padding:12px;min-height:50px}.answer-buttons{display:flex;flex-wrap:wrap;gap:10px;width:100%}.answer-buttons>button{flex:1 1 135px;white-space:normal}.answer-reveal{background:#e1f6e8;border:1px solid #b9e9ca;border-radius:16px;padding:13px 17px;color:#16724e;width:100%;display:grid;gap:4px}.answer-reveal span{font-weight:750;font-size:14px}.answer-reveal strong{font-size:clamp(26px,4vw,40px);overflow-wrap:anywhere}.micro-note{font:12px/1.5 system-ui,sans-serif;color:var(--muted);margin:0}.master-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:18px}.master-list,.master-editor{background:white;border:1px solid #e2eaf6;padding:19px;border-radius:23px;min-width:0;box-shadow:0 8px 30px #41608810}.master-list{display:grid;gap:9px}.master-list button{border:1px solid #dce6f4;background:#f8fbff;padding:13px 15px;border-radius:13px;text-align:left;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:center}.master-list button[aria-pressed=true]{border:2px solid #3656d8;background:#edf1ff}.master-list button strong{font-size:16px;display:block;overflow-wrap:anywhere}.master-list small{display:block;font:13px system-ui,sans-serif;color:var(--muted);margin-top:5px}.master-list .edit-icon{color:var(--blue);font-size:14px;font-weight:800}.master-editor{display:grid;gap:10px}.master-editor h2{margin:0 0 5px;font-size:24px}.master-editor label small{font-weight:500;color:var(--muted)}.master-editor select{width:100%}.master-preview{min-height:0;border:1px solid #dde6f5;padding:8px}.master-preview .activity-art{width:150px}.master-preview .emoji{font-size:85px}.private-check{display:flex;gap:8px;align-items:center}.private-check input{width:19px;height:19px;accent-color:var(--blue)}.master-editor .feedback{font-size:14px}
+@media(max-width:780px){.mode-nav button{flex:1 1 140px;font-size:15px;padding:12px}.letter-badge{font-size:43px;min-width:90px}.letter-badge small{font-size:26px}.headline{font-size:clamp(42px,8vw,70px)}.key{font-size:29px;min-height:56px}.tile{height:55px;min-width:37px}.activity-card{padding:16px;gap:16px}.activity-image{min-height:230px}.activity-content{padding:5px}.master-layout{grid-template-columns:1fr}.master-list{max-height:315px;overflow:auto}.master-preview{min-height:0}}
+@media(max-width:520px){.mode-nav{gap:8px;margin-bottom:19px}.mode-nav button{flex:1 1 42%;font-size:14px;min-height:44px;padding:9px 6px}.letter-badge{font-size:39px;min-width:74px}.letter-badge small{font-size:24px}.headline{font-size:60px}.key{font-size:29px;min-height:50px}.tile{height:54px;min-width:35px}.picture-caption{font-size:20px}.picture{min-height:250px}.activity-card{grid-template-columns:1fr;gap:6px;border-radius:22px}.activity-image{min-height:0}.activity-art{width:195px}.activity-content{gap:12px}.activity-content h2{font-size:31px}.activity-top h1{font-size:32px}.activity-top p{font-size:13px}.quiz-score{min-width:86px;padding:10px}.quiz-score b{font-size:22px}.quiz-score span{font-size:11px}.quiz-option{font-size:23px;min-height:60px}.master-editor,.master-list{padding:15px}.master-preview .activity-art{width:125px}.master-preview .emoji{font-size:75px}}
+
 </style>
 </head>
 <body>
 <main class="app">
 <header class="top"><div class="brand"><div class="brand-icon" aria-hidden="true">Aa</div><div><strong>Little Letters</strong><small>ABC learning playground</small></div></div><div class="top-right"><button class="sound" id="sound" type="button" aria-pressed="true">🔊 Sound on</button></div></header>
+<nav class="mode-nav" aria-label="Learning activities">
+<button data-view="learn" aria-pressed="true">🔤 Learn ABC</button>
+<button data-view="quiz" aria-pressed="false">🖼️ Picture Quiz</button>
+<button data-view="questions" aria-pressed="false">💬 Question &amp; Answer</button>
+<button data-view="master" aria-pressed="false">⚙️ Master Setup</button>
+</nav>
+<div id="learnView" class="view">
 <section class="intro"><div><h1>Let's learn ABC!</h1><p>Press any letter to see a picture and hear its spelling.</p></div><div class="progress"><span><b>My learning</b><b id="progressText">0 / 26</b></span><div class="bar" role="progressbar" aria-label="Letters explored" aria-valuemin="0" aria-valuemax="26" aria-valuenow="0"><i id="progressBar"></i></div></div></section>
 <section class="lesson" aria-label="Current letter lesson">
 <div class="picture" id="picture"><div class="letter-badge"><span id="uppercase">A</span><small id="lowercase">a</small></div><div class="image-wrap" id="imageWrap"><div id="sprite" class="sprite" role="img" aria-label="Apple"></div><div id="emoji" class="emoji" role="img" aria-label="Apple">🍎</div></div><div class="picture-caption"><b id="pictureLetter">A</b> is for <span id="pictureWord">Apple</span></div></div>
 <div class="word-panel"><p class="word-caption">Say the word</p><h2 class="headline" id="word">Apple</h2><div class="spelling-label">Spell it with me!</div><div class="tiles" id="tiles" aria-label="Spelling A P P L E"></div><div class="controls"><button class="play" id="play" type="button"><span aria-hidden="true">▶</span> Hear &amp; spell</button><button class="secondary" id="listen" type="button"><span aria-hidden="true">🔊</span> Word only</button></div><label class="speed">Spelling speed <select id="speed"><option value="slow" selected>Slow</option><option value="slower">Extra slow</option><option value="normal">Normal</option></select></label><p class="status" id="status" aria-live="polite">Tap Hear &amp; spell to start.</p></div>
 </section>
 <section class="keyboard" aria-label="Alphabet keyboard"><div class="keyboard-head"><h2>Choose a letter</h2><label class="typebox">Or type here <input id="type" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="A–Z" aria-label="Type one letter A to Z"></label></div><div class="keys" id="keys"></div><div class="nav"><button id="prev" type="button">← Previous</button><span id="counter" class="counter">Letter 1 of 26</span><button id="next" type="button">Next →</button></div></section>
+</div>
+<section id="quizView" class="view" hidden>
+<div class="activity-top"><div><h1>Picture quiz</h1><p>Look at the picture and choose the correct answer.</p></div><div class="quiz-score"><b id="quizScore">0</b><span>Correct answers</span></div></div>
+<div class="activity-card">
+<div class="activity-image" id="quizPicture"><div class="activity-art"><div class="sprite" id="quizSprite" role="img" aria-label="Quiz picture"></div><div class="emoji" id="quizEmoji" role="img" aria-label="Quiz picture"></div></div></div>
+<div class="activity-content"><div class="activity-mode"><label for="quizType">Practice:</label><select id="quizType"><option value="word">Picture name</option><option value="letter">First letter</option></select></div>
+<h2 id="quizPrompt">What is this picture?</h2>
+<button class="secondary read-btn" id="quizRead">🔊 Hear question</button>
+<div class="quiz-choices" id="quizChoices"></div>
+<p class="feedback" id="quizFeedback" aria-live="polite">Choose one answer.</p>
+<button class="play full" id="quizNext">Next picture</button>
+</div>
+</div>
+</section>
+<section id="questionsView" class="view" hidden>
+<div class="activity-top"><div><h1>Question &amp; Answer</h1><p>Look, listen, and answer out loud or type your answer.</p></div><div class="quiz-score"><b id="questionCount">1 / 1</b><span>Question</span></div></div>
+<div class="family-hint" id="familyHint">A parent can set up family questions in <button type="button" class="inline-link" data-view="master">Master Setup</button>.</div>
+<div class="activity-card questions-card">
+<div class="activity-image" id="questionPicture"><div class="activity-art"><div class="sprite" id="questionSprite" role="img" aria-label="Question picture"></div><div class="emoji" id="questionEmoji" role="img" aria-label="Question picture"></div><img class="custom-art" id="questionCustom" alt="Question picture" hidden></div></div>
+<div class="activity-content">
+<h2 id="questionPrompt">What is your country?</h2>
+<button class="secondary read-btn" id="questionRead">🔊 Hear question</button>
+<form id="answerForm" class="answer-form"><label for="answerInput">Your answer</label><input id="answerInput" type="text" autocomplete="off" placeholder="Type your answer"><div class="answer-buttons"><button class="play" type="submit">Check answer</button><button class="secondary" id="mic" type="button">🎤 Speak answer</button></div></form>
+<p class="feedback" id="answerFeedback" aria-live="polite">Try saying the answer.</p>
+<div class="answer-reveal" id="answerReveal" hidden><span>Correct answer</span><strong id="answerText"></strong></div>
+<div class="answer-buttons"><button class="secondary" id="hearAnswer">🔊 Hear answer</button><button class="play" id="questionNext">Next question</button></div>
+<p class="micro-note" id="micNote">Voice answers require microphone permission and may use your browser's speech service. Typing works privately without a microphone.</p>
+</div></div>
+</section>
+<section id="masterView" class="view" hidden>
+<div class="activity-top"><div><h1>Master Setup</h1><p>Set up family details, questions, answers and related pictures.</p></div><button type="button" class="play" id="addQuestion">+ Add question</button></div>
+<div id="masterNotice" class="family-hint" role="status">Your changes and uploaded pictures are saved on this browser only, not on the public website.</div>
+<div class="master-layout">
+<div class="master-list" id="masterList" aria-label="Question master list"></div>
+<form id="masterForm" class="master-editor">
+<h2 id="editorTitle">Edit question</h2>
+<label for="editQuestion">Question</label><textarea id="editQuestion" rows="2" maxlength="180" required></textarea>
+<label for="editAnswer">Answer <small>(leave blank to hide this question)</small></label><input id="editAnswer" type="text" maxlength="150" autocomplete="off">
+<label for="editImage">Related picture</label><select id="editImage"></select>
+<div class="master-preview activity-image" id="masterPicture"><div class="activity-art"><div class="sprite" id="masterSprite" role="img" aria-label="Picture preview"></div><div class="emoji" id="masterEmoji" role="img" aria-label="Picture preview"></div><img class="custom-art" id="masterCustom" alt="Your picture" hidden></div></div>
+<label for="imageFile">Or upload your own photo (saved privately)</label><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp">
+<label class="private-check"><input id="editPrivate" type="checkbox"> Personal or family answer (use private device voice)</label>
+<div class="answer-buttons"><button type="submit" class="play">Save question</button><button type="button" class="secondary" id="deleteQuestion">Delete</button></div>
+<p class="feedback" id="editorFeedback" role="status"></p>
+</form></div>
+</section>
 <footer class="footer"><span>Learn at your own pace · made for little learners</span><button type="button" id="reset">Reset progress</button></footer>
 </main>
 <script>
@@ -34,9 +93,9 @@
 const lessons=[
 ['Apple','🍎'],['Ball','⚽'],['Cat','🐱'],['Dog','🐶'],['Elephant','🐘'],
 ['Fish','🐠'],['Grapes','🍇'],['House','🏠'],['Ice cream','🍦'],['Jam','🍯'],
-['Kite','🪁'],['Lion','🦁'],['Monkey','🐒'],['Nest','🪺'],['Orange','🍊'],
-['Penguin','🐧'],['Queen','👸'],['Rabbit','🐰'],['Sun','☀️'],['Train','🚂'],
-['Umbrella','☂️'],['Violin','🎻'],['Watermelon','🍉'],['Xylophone','🎵'],['Yo-yo','🪀'],['Zebra','🦓']
+['Kite','🪁'],['Lion','🦁'],['Monkey','🐒'],['Nose','👃'],['Orange','🍊'],
+['Parrot','🦜'],['Queen','👸'],['Rabbit','🐰'],['School','🏫'],['Tiger','🐯'],
+['Umbrella','☂️'],['Van','🚐'],['Watch','⌚'],['Xylophone','🎵'],['Yak','🐂'],['Zebra','🦓']
 ];
 const $=id=>document.getElementById(id);
 const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -45,22 +104,55 @@ let soundOn=true, current=0, runId=0, playing=false, speaking=null;
 let seen=new Set();
 try{const saved=JSON.parse(localStorage.getItem('little-letters-seen')||'[]');if(Array.isArray(saved))seen=new Set(saved.filter(x=>Number.isInteger(x)&&x>=0&&x<26));}catch{}
 const timings={slow:{rate:.68,gap:330,min:700},slower:{rate:.55,gap:600,min:1000},normal:{rate:.85,gap:150,min:400}};
-const imageTest=new Image();
-imageTest.onload=()=>$('picture').classList.add('is-loaded');
-imageTest.src='alphabet-pictures.webp';
+let activeView='learn';
+const replacementIndices={19:0,15:1,21:2,22:3,24:4,18:5,13:6};
+const sheetInfo={base:{file:'alphabet-pictures.webp',cols:5,rows:6},replacement:{file:'alphabet-replacements.webp',cols:4,rows:2},family:{file:'question-pictures.webp',cols:4,rows:2}};
+const artLoaded={};
+const genericArt=[
+['Father','👨'],['Mother','👩'],['Brother','👦'],['Child','🧒'],['Nepal','🇳🇵'],['Kathmandu','🏛️'],['Hand','✋'],['Two balls','🔴🔵']
+];
+function getArt(key){
+  if(/^abc:\d+$/.test(key)){
+    const i=Number(key.split(':')[1]);if(i<0||i>=lessons.length)return null;
+    return {sheet:Object.hasOwn(replacementIndices,i)?'replacement':'base',cell:Object.hasOwn(replacementIndices,i)?replacementIndices[i]:i,label:lessons[i][0],emoji:lessons[i][1]};
+  }
+  if(/^family:[0-7]$/.test(key)){const i=Number(key.split(':')[1]);return {sheet:'family',cell:i,label:genericArt[i][0],emoji:genericArt[i][1]};}
+  return null;
+}
+function renderArt(key,panelId,spriteId,emojiId,customId,photo='',altText=''){
+  const panel=$(panelId),sprite=$(spriteId),emoji=$(emojiId),custom=customId?$(customId):null;
+  if(custom){custom.hidden=true;custom.removeAttribute('src')}
+  sprite.style.clipPath='none';panel.classList.remove('is-loaded');emoji.hidden=false;
+  if(photo&&custom&&/^data:image\/(png|jpeg|webp);base64,/.test(photo)){sprite.style.backgroundImage='none';emoji.hidden=true;custom.src=photo;custom.hidden=false;custom.alt=altText||'Related picture';return;}
+  const art=getArt(key)||{label:'Question picture',emoji:'❓'};
+  emoji.textContent=art.emoji;emoji.setAttribute('aria-label',altText||art.label);sprite.setAttribute('aria-label',altText||art.label);
+  if(!art.sheet)return;
+  const info=sheetInfo[art.sheet];sprite.style.backgroundImage='url('+info.file+')';sprite.style.backgroundSize=(info.cols*100)+'% '+(info.rows*100)+'%';sprite.style.backgroundPosition=(art.cell%info.cols)*100/(info.cols-1)+'% '+Math.floor(art.cell/info.cols)*100/(info.rows-1)+'%';
+  if(artLoaded[art.sheet])panel.classList.add('is-loaded');
+}
+function loadArtwork(){
+  for(const [key,info] of Object.entries(sheetInfo)){const img=new Image();img.onload=()=>{artLoaded[key]=true;refreshArt()};img.src=info.file;}
+}
+function refreshArt(){
+  renderArt('abc:'+current,'picture','sprite','emoji');
+  if(activeView==='quiz')updateQuizArt();
+  if(activeView==='questions')updateQuestionArt();
+  if(activeView==='master')previewEditor();
+}
 function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
-function chooseVoice(){
+function chooseVoice(localOnly=false){
   if(!speechAvailable)return null;
-  const voices=window.speechSynthesis.getVoices();
+  const all=window.speechSynthesis.getVoices();
+  const voices=localOnly?all.filter(v=>v.localService):all;
   return voices.find(v=>/^en[-_]US$/i.test(v.lang)&&/female|samantha|zira|google us english|jenny/i.test(v.name))
       ||voices.find(v=>/^en[-_]US$/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null;
 }
-function speak(text,rate,token){
+function speak(text,rate,token,localOnly=false){
   if(token!==runId||!soundOn||!speechAvailable)return Promise.resolve();
   return new Promise(resolve=>{
     const utterance=new SpeechSynthesisUtterance(text);speaking=utterance;
     utterance.lang='en-US';utterance.rate=rate;utterance.pitch=1.06;
-    const voice=chooseVoice();if(voice)utterance.voice=voice;
+    const voice=chooseVoice(localOnly);if(localOnly&&!voice){speaking=null;resolve();return;}if(voice)utterance.voice=voice;
     let finished=false;
     const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);if(speaking===utterance)speaking=null;resolve()};
     utterance.onend=finish;utterance.onerror=finish;
@@ -81,9 +173,7 @@ function show(index,autoplay=false,remember=true){
   const [word,emoji]=lessons[current];const letter=alphabet[current];
   $('uppercase').textContent=letter;$('lowercase').textContent=letter.toLowerCase();
   $('pictureLetter').textContent=letter;$('pictureWord').textContent=word;$('word').textContent=word;
-  $('emoji').textContent=emoji;$('emoji').setAttribute('aria-label',word);$('sprite').setAttribute('aria-label',word);
-  $('sprite').style.backgroundPosition=(current%5)*25+'% '+Math.floor(current/5)*20+'%';
-  $('sprite').style.clipPath=current===22?'inset(0 6% 0 0)':current===15?'inset(5% 0 0 0)':'none';
+  renderArt('abc:'+current,'picture','sprite','emoji');
   $('tiles').replaceChildren(...Array.from(word.toUpperCase(),ch=>{const span=document.createElement('span');span.className='tile';span.textContent=ch===' '?'·':ch;if(!/[A-Z]/.test(ch))span.dataset.skip='true';return span}));
   $('tiles').setAttribute('aria-label','Spell '+word);
   $('tiles').classList.toggle('long',word.length>=8);$('tiles').style.setProperty('--tile-count',word.length);
@@ -129,10 +219,11 @@ $('play').addEventListener('click',()=>playing?(stop(),$('status').textContent='
 $('listen').addEventListener('click',wordOnly);
 $('prev').addEventListener('click',()=>show(current-1,true));
 $('next').addEventListener('click',()=>show(current+1,true));
-$('sound').addEventListener('click',()=>{soundOn=!soundOn;stop();$('sound').textContent=soundOn?'🔊 Sound on':'🔇 Sound off';$('sound').setAttribute('aria-pressed',String(soundOn));$('status').textContent=soundOn?'Sound on. Tap Hear & spell.':'Sound off. You can still watch the letters.'});
+$('sound').addEventListener('click',()=>{soundOn=!soundOn;stop();stopMic();$('sound').textContent=soundOn?'🔊 Sound on':'🔇 Sound off';$('sound').setAttribute('aria-pressed',String(soundOn));$('status').textContent=soundOn?'Sound on. Tap Hear & spell.':'Sound off. You can still watch the letters.'});
 $('type').addEventListener('input',e=>{const letters=e.target.value.toUpperCase().match(/[A-Z]/g);if(letters){const letter=letters[letters.length-1];show(alphabet.indexOf(letter),true)}e.target.value=''});
 document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.isComposing||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
+  if(activeView!=='learn')return;
   if(/^[a-z]$/i.test(e.key)){e.preventDefault();show(alphabet.indexOf(e.key.toUpperCase()),true)}
   else if(e.key==='ArrowRight'&&current<25){e.preventDefault();show(current+1,true)}
   else if(e.key==='ArrowLeft'&&current>0){e.preventDefault();show(current-1,true)}
@@ -140,7 +231,183 @@ document.addEventListener('keydown',e=>{
 });
 $('reset').addEventListener('click',()=>{if(confirm('Start your alphabet progress again?')){seen.clear();progress();show(0,false,false)}});
 if(!speechAvailable){$('sound').disabled=true;$('sound').textContent='Sound unavailable';soundOn=false;$('listen').disabled=true}
-show(0,false,false);progress();
+// Picture recognition activity
+let quizIndex=-1, quizScore=0, quizAnswered=false;
+function sayNow(text,localOnly=false){
+  stop(false);return speak(text,(timings[$('speed').value]||timings.slow).rate,runId,localOnly);
+}
+function randomOther(index){let n;do{n=Math.floor(Math.random()*26)}while(n===index);return n;}
+function questionForQuiz(){return $('quizType').value==='letter'?'Which letter does this picture start with?':'What is this picture?';}
+function updateQuizArt(){if(quizIndex>=0)renderArt('abc:'+quizIndex,'quizPicture','quizSprite','quizEmoji',null,'Mystery picture');}
+function newQuiz(announce=true){
+  stop(false);quizIndex=randomOther(quizIndex);quizAnswered=false;updateQuizArt();
+  $('quizPrompt').textContent=questionForQuiz();$('quizFeedback').textContent='Choose one answer.';$('quizFeedback').className='feedback';
+  const candidates=[quizIndex];while(candidates.length<3){const i=Math.floor(Math.random()*26);if(!candidates.includes(i))candidates.push(i)}
+  for(let i=candidates.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[candidates[i],candidates[j]]=[candidates[j],candidates[i]]}
+  $('quizChoices').replaceChildren(...candidates.map(i=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=$('quizType').value==='letter'?alphabet[i]:lessons[i][0];b.addEventListener('click',()=>checkPicture(i,b));return b}));
+  if(announce)sayNow(questionForQuiz());
+}
+function checkPicture(index,button){
+  if(quizAnswered)return;
+  if(index===quizIndex){
+    quizAnswered=true;quizScore++;$('quizScore').textContent=quizScore;
+    button.classList.add('right');[...$('quizChoices').children].forEach(b=>b.disabled=true);
+    $('quizFeedback').textContent='Great job! '+alphabet[index]+' is for '+lessons[index][0]+'.';$('quizFeedback').className='feedback good';
+    sayNow($('quizFeedback').textContent);
+  }else{button.classList.add('wrong');button.disabled=true;$('quizFeedback').textContent='Good try! Choose another answer.';$('quizFeedback').className='feedback try';sayNow('Good try. Try again.')}
+}
+$('quizType').addEventListener('change',()=>newQuiz());
+$('quizNext').addEventListener('click',()=>newQuiz());
+$('quizRead').addEventListener('click',()=>sayNow(questionForQuiz()));
+
+// Question bank and parent-editable master. No names or personal photos are in the hosted source.
+const bankKey='little-letters-question-master-v2';
+const defaultBank=[
+ {id:'father',prompt:"What is your father's name?",answer:'',image:'family:0',private:true},
+ {id:'mother',prompt:"What is your mother's name?",answer:'',image:'family:1',private:true},
+ {id:'brother',prompt:"What is your brother's name?",answer:'',image:'family:2',private:true},
+ {id:'school',prompt:'What is the name of your school?',answer:'',image:'abc:18',private:true},
+ {id:'country',prompt:'What is the name of your country?',answer:'Nepal',image:'family:4',private:false},
+ {id:'child',prompt:'What is your name?',answer:'',image:'family:3',private:true},
+ {id:'capital',prompt:'What is the capital city of Nepal?',answer:'Kathmandu',image:'family:5',private:false},
+ {id:'hand',prompt:'How many fingers are on one hand?',answer:'Five',image:'family:6',private:false},
+ {id:'balls',prompt:'How many balls can you see?',answer:'Two',image:'family:7',private:false},
+ {id:'apple',prompt:'What colour is this apple?',answer:'Red',image:'abc:0',private:false}
+];
+let bank=defaultBank.map(q=>({...q})), qIndex=0, currentQuestion=null, editedId='', editorPhoto='', recognition=null, micApproved=false;
+function loadBank(){try{const raw=JSON.parse(localStorage.getItem(bankKey)||'null');if(Array.isArray(raw))bank=raw.filter(q=>q&&typeof q.id==='string'&&typeof q.prompt==='string'&&typeof q.answer==='string'&&typeof q.image==='string').map(q=>({...q,private:!!q.private}));}catch{}}
+function saveBank(){try{localStorage.setItem(bankKey,JSON.stringify(bank));return true}catch{return false}}
+function enabledQuestions(){return bank.filter(q=>q.answer.trim()&&q.prompt.trim())}
+function setFeedback(id,message,kind=''){const el=$(id);el.textContent=message;el.className='feedback'+(kind?' '+kind:'');}
+function updateQuestionArt(){if(currentQuestion)renderArt(currentQuestion.image,'questionPicture','questionSprite','questionEmoji','questionCustom',currentQuestion.photo||'','Related question picture')}
+function showQuestion(index,announce=true){
+  stopMic();stop(false);const all=enabledQuestions();
+  $('familyHint').hidden=bank.some(q=>q.private&&q.answer.trim());
+  $('answerInput').value='';$('answerReveal').hidden=true;$('answerText').textContent='';
+  if(!all.length){currentQuestion=null;$('questionCount').textContent='0 / 0';$('questionPrompt').textContent='Add a question in Master Setup';$('questionPicture').classList.remove('is-loaded');$('questionSprite').style.backgroundImage='none';$('questionCustom').hidden=true;$('questionEmoji').hidden=false;$('questionEmoji').textContent='❓';setFeedback('answerFeedback','No active questions yet.');return}
+  qIndex=(index+all.length)%all.length;currentQuestion=all[qIndex];$('questionCount').textContent=(qIndex+1)+' / '+all.length;
+  $('questionPrompt').textContent=currentQuestion.prompt;updateQuestionArt();setFeedback('answerFeedback','Try saying or typing your answer.');
+  if(announce)sayNow(currentQuestion.prompt);
+}
+function normalize(v){return String(v).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\p{L}]+/gu,' ').trim()}
+function answerMatches(value,expected){
+  const a=normalize(value),b=normalize(expected);if(!a||!b)return false;if(a===b)return true;
+  const equivalents={two:'2',five:'5',one:'1',three:'3',four:'4',six:'6',seven:'7',eight:'8',nine:'9',ten:'10'};
+  if((equivalents[a]||a)===(equivalents[b]||b))return true;
+  return (' '+a+' ').includes(' '+b+' ');
+}
+function checkAnswer(value){
+  if(!currentQuestion)return;
+  if(!value.trim()){setFeedback('answerFeedback','Please type or speak an answer.','try');return}
+  if(answerMatches(value,currentQuestion.answer)){setFeedback('answerFeedback','Excellent! That is correct.','good');$('answerText').textContent=currentQuestion.answer;$('answerReveal').hidden=false;sayNow('Excellent! That is correct.')}
+  else{setFeedback('answerFeedback','Good try! You can try again or hear the answer.','try');sayNow('Good try! Try again.')}
+}
+$('answerForm').addEventListener('submit',e=>{e.preventDefault();stopMic();checkAnswer($('answerInput').value)});
+$('questionRead').addEventListener('click',()=>{stopMic();if(currentQuestion)sayNow(currentQuestion.prompt)});
+$('hearAnswer').addEventListener('click',()=>{stopMic();if(!currentQuestion)return;$('answerText').textContent=currentQuestion.answer;$('answerReveal').hidden=false;
+  if(currentQuestion.private&&!chooseVoice(true)){setFeedback('answerFeedback','The answer is shown. A local English voice is needed to read private names aloud.');return}
+  sayNow(currentQuestion.answer,currentQuestion.private)});
+$('questionNext').addEventListener('click',()=>showQuestion(qIndex+1));
+function stopMic(){if(recognition){const r=recognition;recognition=null;try{r.abort()}catch{}}$('mic').textContent='🎤 Speak answer';}
+const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!Recognition){$('mic').disabled=true;$('micNote').textContent='Voice input is not supported in this browser. Type your answer; you can still hear questions and answers.';}
+$('mic').addEventListener('click',()=>{
+  if(!currentQuestion||!Recognition)return;
+  if(recognition){stopMic();return}
+  if(!micApproved){micApproved=window.confirm('A parent should approve microphone use. Your browser speech service may process spoken audio online. Choose Cancel and type for private answers. Continue?');if(!micApproved)return}
+  stop(false);let r;try{r=new Recognition()}catch{setFeedback('answerFeedback','Microphone not available. Type your answer.','try');return}
+  recognition=r;r.lang='en-US';r.interimResults=false;r.continuous=false;r.maxAlternatives=3;
+  r.onstart=()=>{$('mic').textContent='■ Stop listening';setFeedback('answerFeedback','Listening… say your answer.');};
+  r.onresult=e=>{
+    if(recognition!==r)return;const results=e.results[0];const words=Array.from(results).map(x=>x.transcript.trim());const expected=currentQuestion?.answer||'';const text=words.find(x=>answerMatches(x,expected))||words[0]||'';
+    $('answerInput').value=text;recognition=null;$('mic').textContent='🎤 Speak answer';checkAnswer(text);
+  };
+  r.onerror=()=>{if(recognition===r){recognition=null;$('mic').textContent='🎤 Speak answer';setFeedback('answerFeedback','Could not hear clearly. Try again or type your answer.','try')}};
+  r.onend=()=>{if(recognition===r){recognition=null;$('mic').textContent='🎤 Speak answer';}};
+  try{r.start()}catch{recognition=null;setFeedback('answerFeedback','Microphone could not start. Type your answer.','try')}
+});
+
+// Master setup: every question, answer and picture is editable, with local-only photo uploads.
+const pictureOptions=[...genericArt.map((a,i)=>['family:'+i,a[0]]),...lessons.map((a,i)=>['abc:'+i,alphabet[i]+' – '+a[0]])];
+function previewEditor(){const selected=$('editImage').value;renderArt(selected,'masterPicture','masterSprite','masterEmoji','masterCustom',selected==='upload'?editorPhoto:'','Related picture preview')}
+function renderMaster(){
+  $('masterList').replaceChildren(...bank.map(q=>{
+    const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(q.id===editedId));
+    const text=document.createElement('span'),title=document.createElement('strong'),detail=document.createElement('small'),edit=document.createElement('span');
+    title.textContent=q.prompt;detail.textContent=q.answer||'Answer not set';edit.textContent='Edit';edit.className='edit-icon';
+    text.append(title,detail);b.append(text,edit);b.addEventListener('click',()=>editQuestion(q.id));return b;
+  }));
+}
+function editQuestion(id){
+  const q=bank.find(item=>item.id===id);editedId=id||'';editorPhoto=q?.photo||'';
+  $('editorTitle').textContent=q?'Edit question':'Add new question';$('editQuestion').value=q?.prompt||'';$('editAnswer').value=q?.answer||'';
+  $('editImage').value=q?.image||'family:3';
+  if(!$('editImage').value)$('editImage').value='family:3';
+  $('editPrivate').checked=q?.private??true;$('imageFile').value='';$('deleteQuestion').disabled=!q;setFeedback('editorFeedback','');previewEditor();renderMaster();
+}
+function showMaster(){renderMaster();if(!editedId||!bank.find(q=>q.id===editedId))editQuestion(bank[0]?.id||'');}
+$('editImage').addEventListener('change',previewEditor);
+$('addQuestion').addEventListener('click',()=>{editQuestion('');$('editQuestion').focus()});
+$('imageFile').addEventListener('change',e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>15000000){setFeedback('editorFeedback','Choose a PNG, JPEG or WebP file under 15 MB.','try');return}
+  const reader=new FileReader();reader.onerror=()=>setFeedback('editorFeedback','Could not read the picture.','try');reader.onload=()=>{
+    const img=new Image();img.onerror=()=>setFeedback('editorFeedback','Could not open the picture.','try');img.onload=()=>{
+      const scale=Math.min(1,640/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      editorPhoto=canvas.toDataURL('image/webp',.85);$('editImage').value='upload';previewEditor();setFeedback('editorFeedback','Picture ready. Save the question to keep it.','good');
+    };img.src=reader.result;
+  };reader.readAsDataURL(file);
+});
+$('masterForm').addEventListener('submit',e=>{
+  e.preventDefault();const prompt=$('editQuestion').value.trim(),answer=$('editAnswer').value.trim(),image=$('editImage').value;
+  if(!prompt)return;
+  if(image==='upload'&&!editorPhoto){setFeedback('editorFeedback','Please select a picture first.','try');return}
+  const id=editedId||('q-'+Date.now()+'-'+Math.random().toString(36).slice(2,7));
+  const q={id,prompt,answer,image,private:$('editPrivate').checked};
+  if(image==='upload')q.photo=editorPhoto;
+  const index=bank.findIndex(x=>x.id===id);if(index<0)bank.push(q);else bank[index]=q;
+  const ok=saveBank();editedId=id;editQuestion(id);setFeedback('editorFeedback',ok?'Question saved on this device.':'Updated for this session; browser storage is full or unavailable.',ok?'good':'try');
+});
+$('deleteQuestion').addEventListener('click',()=>{
+  if(!editedId||!confirm('Delete this question from your master setup?'))return;
+  bank=bank.filter(q=>q.id!==editedId);saveBank();editedId='';editQuestion(bank[0]?.id||'');
+});
+function switchView(view,announce=true){
+  if(!['learn','quiz','questions','master'].includes(view))return;
+  stopMic();stop();activeView=view;
+  for(const name of ['learn','quiz','questions','master'])$(name+'View').hidden=name!==view;
+  document.querySelectorAll('.mode-nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+  $('reset').hidden=view!=='learn';
+  if(view==='learn'){$('status').textContent='Tap Hear & spell to start.';refreshArt();}
+  if(view==='quiz')newQuiz(announce);
+  if(view==='questions')showQuestion(0,announce);
+  if(view==='master')showMaster();
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
+// Private one-time setup is provided as a URL fragment, which is not sent in HTTP requests.
+function initializeMaster(){
+  loadBank();
+  for(const [value,name] of pictureOptions){const o=document.createElement('option');o.value=value;o.textContent=name;$('editImage').append(o)}
+  const upload=document.createElement('option');upload.value='upload';upload.textContent='My uploaded picture';$('editImage').append(upload);
+  try{
+    const hash=new URLSearchParams(location.hash.slice(1)),setup=hash.get('setup');
+    if(setup){
+      const data=JSON.parse(setup);
+      for(const key of ['father','mother','brother','school','country','child']){
+        if(typeof data[key]==='string'&&data[key].trim()){
+          let q=bank.find(x=>x.id===key);if(!q){q={...defaultBank.find(x=>x.id===key)};bank.push(q)}
+          q.answer=data[key].trim().slice(0,150);
+        }
+      }
+      const saved=saveBank();history.replaceState(null,'',location.pathname+location.search);
+      switchView('master',false);$('masterNotice').textContent=saved?'Family details loaded privately on this device. You can review or edit the questions below.':'Family details loaded for this session only. Browser storage is unavailable.';
+      return;
+    }
+  }catch{try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+  showMaster();switchView('learn',false);
+}
+
+show(0,false,false);progress();loadArtwork();initializeMaster();
 </script>
 </body>
 </html>
