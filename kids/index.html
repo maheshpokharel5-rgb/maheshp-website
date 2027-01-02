@@ -13,6 +13,8 @@
 @keyframes bounce-in{0%{transform:scale(.88);opacity:.5}70%{transform:scale(1.035)}100%{transform:scale(1);opacity:1}}
 @media(max-width:780px){.app{padding:16px}.top{margin-bottom:22px}.lesson{gap:14px}.picture,.word-panel{padding:20px;min-height:330px;border-radius:23px}.letter-badge{top:12px;left:12px;font-size:29px;padding:6px 10px;min-width:68px}.letter-badge small{font-size:19px}.keys{grid-template-columns:repeat(9,minmax(0,1fr))}.headline{font-size:clamp(37px,8vw,60px)}.tiles{gap:5px}.tile{height:48px;min-width:30px;padding:4px 6px;font-size:28px}.keyboard{padding:17px 15px}.controls{gap:8px}.play,.secondary{padding:12px 13px;font-size:14px}.progress{width:130px}}
 @media(max-width:520px){.top{align-items:center}.brand strong{font-size:19px}.brand small{font-size:11px}.sound{padding:9px 10px;font-size:13px}.brand-icon{width:40px;height:40px;font-size:21px}.intro{align-items:flex-start}.intro h1{font-size:30px}.intro p{font-size:13px}.progress{width:95px;font-size:11px}.lesson{grid-template-columns:1fr;gap:12px}.picture{min-height:252px;padding:16px}.image-wrap{width:min(70%,220px);margin:0}.emoji{font-size:155px}.picture-caption{font-size:17px;margin:0}.word-panel{min-height:0;padding:20px}.word-caption{font-size:15px}.headline{font-size:53px;margin-bottom:16px}.tiles{margin-bottom:16px;min-height:49px}.tile{min-width:34px}.speed{margin-top:13px}.status{margin-top:9px}.keyboard{margin-top:14px}.keyboard-head{flex-wrap:wrap}.keyboard h2{font-size:17px}.keys{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.key{min-height:46px;font-size:23px}.footer{font-size:11px}}
+.tiles.long{display:grid;grid-template-columns:repeat(var(--tile-count),minmax(0,1fr));width:100%;gap:5px}.tiles.long .tile{min-width:0;width:100%;padding:4px 1px;font-size:clamp(19px,2.3vw,32px)}
+@media(max-width:520px){.tiles.long{gap:4px}.tiles.long .tile{font-size:clamp(17px,5vw,25px);height:45px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -81,8 +83,10 @@ function show(index,autoplay=false,remember=true){
   $('pictureLetter').textContent=letter;$('pictureWord').textContent=word;$('word').textContent=word;
   $('emoji').textContent=emoji;$('emoji').setAttribute('aria-label',word);$('sprite').setAttribute('aria-label',word);
   $('sprite').style.backgroundPosition=(current%5)*25+'% '+Math.floor(current/5)*20+'%';
+  $('sprite').style.clipPath=current===22?'inset(0 6% 0 0)':current===15?'inset(5% 0 0 0)':'none';
   $('tiles').replaceChildren(...Array.from(word.toUpperCase(),ch=>{const span=document.createElement('span');span.className='tile';span.textContent=ch===' '?'·':ch;if(!/[A-Z]/.test(ch))span.dataset.skip='true';return span}));
   $('tiles').setAttribute('aria-label','Spell '+word);
+  $('tiles').classList.toggle('long',word.length>=8);$('tiles').style.setProperty('--tile-count',word.length);
   document.querySelectorAll('.key').forEach((key,i)=>key.setAttribute('aria-pressed',String(i===current)));
   $('counter').textContent='Letter '+(current+1)+' of 26';
   $('prev').disabled=current===0;$('next').disabled=current===25;
