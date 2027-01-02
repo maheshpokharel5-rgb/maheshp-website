@@ -22,6 +22,8 @@
 @media(max-width:780px){.mode-nav button{flex:1 1 140px;font-size:15px;padding:12px}.letter-badge{font-size:43px;min-width:90px}.letter-badge small{font-size:26px}.headline{font-size:clamp(42px,8vw,70px)}.key{font-size:29px;min-height:56px}.tile{height:55px;min-width:37px}.activity-card{padding:16px;gap:16px}.activity-image{min-height:230px}.activity-content{padding:5px}.master-layout{grid-template-columns:1fr}.master-list{max-height:315px;overflow:auto}.master-preview{min-height:0}}
 @media(max-width:520px){.mode-nav{gap:8px;margin-bottom:19px}.mode-nav button{flex:1 1 42%;font-size:14px;min-height:44px;padding:9px 6px}.letter-badge{font-size:39px;min-width:74px}.letter-badge small{font-size:24px}.headline{font-size:60px}.key{font-size:29px;min-height:50px}.tile{height:54px;min-width:35px}.picture-caption{font-size:20px}.picture{min-height:250px}.activity-card{grid-template-columns:1fr;gap:6px;border-radius:22px}.activity-image{min-height:0}.activity-art{width:195px}.activity-content{gap:12px}.activity-content h2{font-size:31px}.activity-top h1{font-size:32px}.activity-top p{font-size:13px}.quiz-score{min-width:86px;padding:10px}.quiz-score b{font-size:22px}.quiz-score span{font-size:11px}.quiz-option{font-size:23px;min-height:60px}.master-editor,.master-list{padding:15px}.master-preview .activity-art{width:125px}.master-preview .emoji{font-size:75px}}
 
+.question-toolbar{display:flex;align-items:center;gap:12px;flex:0 0 auto}.question-toolbar .next-top{white-space:nowrap;flex:0 0 auto;min-height:52px}.master-list .order-badge{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#e1eaff;font-weight:900;color:var(--blue)}.master-list button .question-list-text{flex:1;min-width:0}.sentence-preview{background:#e6f7ee;color:#16724e;border:1px solid #c5e9d3;border-radius:12px;padding:10px 12px;font-weight:700;min-height:42px;overflow-wrap:anywhere}.sentence-preview:empty{display:none}.next-top:focus-visible{outline:3px solid #f6c64a;outline-offset:3px}
+@media(max-width:700px){.question-toolbar{flex-direction:column;align-items:stretch;gap:8px}.question-toolbar .next-top{font-size:13px;padding:10px;min-height:42px}.question-toolbar .quiz-score{min-width:0}}
 </style>
 </head>
 <body>
@@ -55,7 +57,7 @@
 </div>
 </section>
 <section id="questionsView" class="view" hidden>
-<div class="activity-top"><div><h1>Question &amp; Answer</h1><p>Look, listen, and answer out loud or type your answer.</p></div><div class="quiz-score"><b id="questionCount">1 / 1</b><span>Question</span></div></div>
+<div class="activity-top"><div><h1>Question &amp; Answer</h1><p>Listen and answer in a complete sentence. Use a mouse side button or Right Arrow for the next question.</p></div><div class="question-toolbar"><div class="quiz-score"><b id="questionCount">1 / 1</b><span>Question</span></div><button class="play next-top" type="button" id="questionNextTop">Next question →</button></div></div>
 <div class="family-hint" id="familyHint">A parent can set up family questions in <button type="button" class="inline-link" data-view="master">Master Setup</button>.</div>
 <div class="activity-card questions-card">
 <div class="activity-image" id="questionPicture"><div class="activity-art"><div class="sprite" id="questionSprite" role="img" aria-label="Question picture"></div><div class="emoji" id="questionEmoji" role="img" aria-label="Question picture"></div><img class="custom-art" id="questionCustom" alt="Question picture" hidden></div></div>
@@ -64,7 +66,7 @@
 <button class="secondary read-btn" id="questionRead">🔊 Hear question</button>
 <form id="answerForm" class="answer-form"><label for="answerInput">Your answer</label><input id="answerInput" type="text" autocomplete="off" placeholder="Type your answer"><div class="answer-buttons"><button class="play" type="submit">Check answer</button><button class="secondary" id="mic" type="button">🎤 Speak answer</button></div></form>
 <p class="feedback" id="answerFeedback" aria-live="polite">Try saying the answer.</p>
-<div class="answer-reveal" id="answerReveal" hidden><span>Correct answer</span><strong id="answerText"></strong></div>
+<div class="answer-reveal" id="answerReveal" hidden><span>Complete answer</span><strong id="answerText"></strong></div>
 <div class="answer-buttons"><button class="secondary" id="hearAnswer">🔊 Hear answer</button><button class="play" id="questionNext">Next question</button></div>
 <p class="micro-note" id="micNote">Voice answers require microphone permission and may use your browser's speech service. Typing works privately without a microphone.</p>
 </div></div>
@@ -76,8 +78,8 @@
 <div class="master-list" id="masterList" aria-label="Question master list"></div>
 <form id="masterForm" class="master-editor">
 <h2 id="editorTitle">Edit question</h2>
-<label for="editQuestion">Question</label><textarea id="editQuestion" rows="2" maxlength="180" required></textarea>
-<label for="editAnswer">Answer <small>(leave blank to hide this question)</small></label><input id="editAnswer" type="text" maxlength="150" autocomplete="off">
+<label for="editOrder">Question order <small>(1 = first question)</small></label><input id="editOrder" type="number" min="1" step="1" required><label for="editQuestion">Question</label><textarea id="editQuestion" rows="2" maxlength="180" required></textarea>
+<label for="editAnswer">Short answer <small>(leave blank to hide this question)</small></label><input id="editAnswer" type="text" maxlength="150" autocomplete="off"><label for="editFullAnswer">Complete spoken answer <small>(optional — automatically generated if blank)</small></label><textarea id="editFullAnswer" rows="2" maxlength="250" placeholder="e.g. My name is …"></textarea><div class="sentence-preview" id="sentencePreview" aria-live="polite"></div>
 <label for="editImage">Related picture</label><select id="editImage"></select>
 <div class="master-preview activity-image" id="masterPicture"><div class="activity-art"><div class="sprite" id="masterSprite" role="img" aria-label="Picture preview"></div><div class="emoji" id="masterEmoji" role="img" aria-label="Picture preview"></div><img class="custom-art" id="masterCustom" alt="Your picture" hidden></div></div>
 <label for="imageFile">Or upload your own photo (saved privately)</label><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp">
@@ -263,19 +265,57 @@ $('quizRead').addEventListener('click',()=>sayNow(questionForQuiz()));
 // Question bank and parent-editable master. No names or personal photos are in the hosted source.
 const bankKey='little-letters-question-master-v2';
 const defaultBank=[
+ {id:'child',prompt:'What is your name?',answer:'',image:'family:3',private:true},
  {id:'father',prompt:"What is your father's name?",answer:'',image:'family:0',private:true},
  {id:'mother',prompt:"What is your mother's name?",answer:'',image:'family:1',private:true},
  {id:'brother',prompt:"What is your brother's name?",answer:'',image:'family:2',private:true},
  {id:'school',prompt:'What is the name of your school?',answer:'',image:'abc:18',private:true},
  {id:'country',prompt:'What is the name of your country?',answer:'Nepal',image:'family:4',private:false},
- {id:'child',prompt:'What is your name?',answer:'',image:'family:3',private:true},
  {id:'capital',prompt:'What is the capital city of Nepal?',answer:'Kathmandu',image:'family:5',private:false},
  {id:'hand',prompt:'How many fingers are on one hand?',answer:'Five',image:'family:6',private:false},
  {id:'balls',prompt:'How many balls can you see?',answer:'Two',image:'family:7',private:false},
  {id:'apple',prompt:'What colour is this apple?',answer:'Red',image:'abc:0',private:false}
 ];
 let bank=defaultBank.map(q=>({...q})), qIndex=0, currentQuestion=null, editedId='', editorPhoto='', recognition=null, micApproved=false;
-function loadBank(){try{const raw=JSON.parse(localStorage.getItem(bankKey)||'null');if(Array.isArray(raw))bank=raw.filter(q=>q&&typeof q.id==='string'&&typeof q.prompt==='string'&&typeof q.answer==='string'&&typeof q.image==='string').map(q=>({...q,private:!!q.private}));}catch{}}
+function loadBank(){try{
+  const raw=JSON.parse(localStorage.getItem(bankKey)||'null');
+  if(Array.isArray(raw))bank=raw.filter(q=>q&&typeof q.id==='string'&&typeof q.prompt==='string'&&typeof q.answer==='string'&&typeof q.image==='string').map(q=>({...q,private:!!q.private}));
+  if(!localStorage.getItem('little-letters-question-order-v1')){const child=bank.findIndex(q=>q.id==='child');if(child>0)bank.unshift(bank.splice(child,1)[0]);saveBank();localStorage.setItem('little-letters-question-order-v1','1');}
+}catch{}}
+function sentenceEnd(text){text=String(text||'').trim();return text&& !/[.!?]$/.test(text)?text+'.':text;}
+function modelAnswer(q){
+  if(!q||!q.answer.trim())return '';
+  if(typeof q.fullAnswer==='string'&&q.fullAnswer.trim())return sentenceEnd(q.fullAnswer);
+  const answer=q.answer.trim(), prompt=q.prompt.toLowerCase().trim();
+  const formats=[
+    [/^what is your name[?]?$/,"My name is "],
+    [/father.*name|name.*father/,"My father's name is "],
+    [/mother.*name|name.*mother/,"My mother's name is "],
+    [/brother.*name|name.*brother/,"My brother's name is "],
+    [/school.*name|name.*school/,"The name of my school is "],
+    [/country.*name|name.*country/,"My country is "],
+    [/capital.*nepal/,"The capital city of Nepal is "],
+    [/fingers.*one hand/,"There are "," fingers on one hand."],
+    [/how many balls/,"I can see "," balls."],
+    [/colo[u]?r.*apple/,"This apple is "]
+  ];
+  const format=formats.find(rule=>rule[0].test(prompt));
+  if(!format){
+    if(/^(my |i |it |this |that |the |there |yes[, ]|no[, ])/i.test(answer))return sentenceEnd(answer);
+    return sentenceEnd('The answer is '+answer);
+  }
+  const prefix=format[1],suffix=format[2]||'';
+  if(answer.toLowerCase().startsWith(prefix.toLowerCase()))return sentenceEnd(answer);
+  const short=answer.replace(/[.!?]+$/,'');
+  const lower=/fingers|how many balls|colo[u]?r.*apple/.test(prompt);
+  return sentenceEnd(prefix+(lower?short.toLowerCase():short)+suffix);
+}
+function matchesQuestion(value,q){return !!q&&(answerMatches(value,q.answer)||answerMatches(value,modelAnswer(q)));}
+function moveQuestion(id,desiredPosition){
+  const oldIndex=bank.findIndex(q=>q.id===id);if(oldIndex<0)return;
+  const position=Math.min(bank.length,Math.max(1,Math.round(Number(desiredPosition)||1)))-1;
+  const item=bank.splice(oldIndex,1)[0];bank.splice(position,0,item);
+}
 function saveBank(){try{localStorage.setItem(bankKey,JSON.stringify(bank));return true}catch{return false}}
 function enabledQuestions(){return bank.filter(q=>q.answer.trim()&&q.prompt.trim())}
 function setFeedback(id,message,kind=''){const el=$(id);el.textContent=message;el.className='feedback'+(kind?' '+kind:'');}
@@ -291,23 +331,42 @@ function showQuestion(index,announce=true){
 }
 function normalize(v){return String(v).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\p{L}]+/gu,' ').trim()}
 function answerMatches(value,expected){
-  const a=normalize(value),b=normalize(expected);if(!a||!b)return false;if(a===b)return true;
   const equivalents={two:'2',five:'5',one:'1',three:'3',four:'4',six:'6',seven:'7',eight:'8',nine:'9',ten:'10'};
-  if((equivalents[a]||a)===(equivalents[b]||b))return true;
-  return (' '+a+' ').includes(' '+b+' ');
+  const canonical=v=>normalize(v).split(' ').map(w=>equivalents[w]||w).join(' ');
+  const a=canonical(value),b=canonical(expected);if(!a||!b)return false;
+  return a===b||(' '+a+' ').includes(' '+b+' ');
+}
+function revealSentence(q,correct=false){
+  const sentence=modelAnswer(q);$('answerText').textContent=sentence;$('answerReveal').hidden=false;
+  if(q.private&&!chooseVoice(true)){
+    setFeedback('answerFeedback',correct?'Excellent! Practice saying the complete answer below.':'The complete answer is shown. A local English voice is needed to read private names aloud.',correct?'good':'');
+    if(correct)sayNow('Excellent! That is correct.');
+    return;
+  }
+  sayNow((correct?'Excellent! ': '')+sentence,q.private);
 }
 function checkAnswer(value){
   if(!currentQuestion)return;
   if(!value.trim()){setFeedback('answerFeedback','Please type or speak an answer.','try');return}
-  if(answerMatches(value,currentQuestion.answer)){setFeedback('answerFeedback','Excellent! That is correct.','good');$('answerText').textContent=currentQuestion.answer;$('answerReveal').hidden=false;sayNow('Excellent! That is correct.')}
+  if(matchesQuestion(value,currentQuestion)){setFeedback('answerFeedback','Excellent! That is correct. Say the whole sentence.','good');revealSentence(currentQuestion,true)}
   else{setFeedback('answerFeedback','Good try! You can try again or hear the answer.','try');sayNow('Good try! Try again.')}
 }
 $('answerForm').addEventListener('submit',e=>{e.preventDefault();stopMic();checkAnswer($('answerInput').value)});
 $('questionRead').addEventListener('click',()=>{stopMic();if(currentQuestion)sayNow(currentQuestion.prompt)});
-$('hearAnswer').addEventListener('click',()=>{stopMic();if(!currentQuestion)return;$('answerText').textContent=currentQuestion.answer;$('answerReveal').hidden=false;
-  if(currentQuestion.private&&!chooseVoice(true)){setFeedback('answerFeedback','The answer is shown. A local English voice is needed to read private names aloud.');return}
-  sayNow(currentQuestion.answer,currentQuestion.private)});
-$('questionNext').addEventListener('click',()=>showQuestion(qIndex+1));
+$('hearAnswer').addEventListener('click',()=>{stopMic();if(currentQuestion)revealSentence(currentQuestion)});
+function nextQuestion(){if(activeView==='questions'&&enabledQuestions().length)showQuestion(qIndex+1)}
+$('questionNext').addEventListener('click',nextQuestion);
+$('questionNextTop').addEventListener('click',nextQuestion);
+// Mouse fourth/fifth buttons are Back/Forward on most mice. Middle scroll-button click is also supported.
+const questionMouseButton=e=>activeView==='questions'&&[1,3,4].includes(e.button);
+document.addEventListener('mousedown',e=>{if(questionMouseButton(e)){e.preventDefault();e.stopPropagation();nextQuestion()}},true);
+for(const event of ['mouseup','auxclick'])document.addEventListener(event,e=>{if(questionMouseButton(e)){e.preventDefault();e.stopPropagation()}},true);
+document.addEventListener('keydown',e=>{
+  if(activeView!=='questions'||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(['BrowserForward','BrowserBack','GoForward','GoBack'].includes(e.key)){e.preventDefault();nextQuestion();return}
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;
+  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();nextQuestion()}
+},true);
 function stopMic(){if(recognition){const r=recognition;recognition=null;try{r.abort()}catch{}}$('mic').textContent='🎤 Speak answer';}
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!Recognition){$('mic').disabled=true;$('micNote').textContent='Voice input is not supported in this browser. Type your answer; you can still hear questions and answers.';}
@@ -319,7 +378,7 @@ $('mic').addEventListener('click',()=>{
   recognition=r;r.lang='en-US';r.interimResults=false;r.continuous=false;r.maxAlternatives=3;
   r.onstart=()=>{$('mic').textContent='■ Stop listening';setFeedback('answerFeedback','Listening… say your answer.');};
   r.onresult=e=>{
-    if(recognition!==r)return;const results=e.results[0];const words=Array.from(results).map(x=>x.transcript.trim());const expected=currentQuestion?.answer||'';const text=words.find(x=>answerMatches(x,expected))||words[0]||'';
+    if(recognition!==r)return;const results=e.results[0];const words=Array.from(results).map(x=>x.transcript.trim());const text=words.find(x=>matchesQuestion(x,currentQuestion))||words[0]||'';
     $('answerInput').value=text;recognition=null;$('mic').textContent='🎤 Speak answer';checkAnswer(text);
   };
   r.onerror=()=>{if(recognition===r){recognition=null;$('mic').textContent='🎤 Speak answer';setFeedback('answerFeedback','Could not hear clearly. Try again or type your answer.','try')}};
@@ -331,16 +390,23 @@ $('mic').addEventListener('click',()=>{
 const pictureOptions=[...genericArt.map((a,i)=>['family:'+i,a[0]]),...lessons.map((a,i)=>['abc:'+i,alphabet[i]+' – '+a[0]])];
 function previewEditor(){const selected=$('editImage').value;renderArt(selected,'masterPicture','masterSprite','masterEmoji','masterCustom',selected==='upload'?editorPhoto:'','Related picture preview')}
 function renderMaster(){
-  $('masterList').replaceChildren(...bank.map(q=>{
+  $('masterList').replaceChildren(...bank.map((q,index)=>{
     const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',String(q.id===editedId));
-    const text=document.createElement('span'),title=document.createElement('strong'),detail=document.createElement('small'),edit=document.createElement('span');
-    title.textContent=q.prompt;detail.textContent=q.answer||'Answer not set';edit.textContent='Edit';edit.className='edit-icon';
-    text.append(title,detail);b.append(text,edit);b.addEventListener('click',()=>editQuestion(q.id));return b;
+    const order=document.createElement('span'),text=document.createElement('span'),title=document.createElement('strong'),detail=document.createElement('small'),edit=document.createElement('span');
+    order.textContent=String(index+1);order.className='order-badge';text.className='question-list-text';
+    title.textContent=q.prompt;detail.textContent=q.answer?modelAnswer(q):'Answer not set';edit.textContent='Edit';edit.className='edit-icon';
+    text.append(title,detail);b.append(order,text,edit);b.addEventListener('click',()=>editQuestion(q.id));return b;
   }));
 }
+function previewSentence(){
+  const q={id:editedId,prompt:$('editQuestion').value,answer:$('editAnswer').value,fullAnswer:$('editFullAnswer').value};
+  const sentence=modelAnswer(q);$('sentencePreview').textContent=sentence?'Will say: '+sentence:'';
+}
+for(const id of ['editQuestion','editAnswer','editFullAnswer'])$(id).addEventListener('input',previewSentence);
 function editQuestion(id){
   const q=bank.find(item=>item.id===id);editedId=id||'';editorPhoto=q?.photo||'';
   $('editorTitle').textContent=q?'Edit question':'Add new question';$('editQuestion').value=q?.prompt||'';$('editAnswer').value=q?.answer||'';
+  $('editFullAnswer').value=q?.fullAnswer||'';$('editOrder').max=String(bank.length+(q?0:1));$('editOrder').value=String(q?bank.findIndex(item=>item.id===id)+1:bank.length+1);previewSentence();
   $('editImage').value=q?.image||'family:3';
   if(!$('editImage').value)$('editImage').value='family:3';
   $('editPrivate').checked=q?.private??true;$('imageFile').value='';$('deleteQuestion').disabled=!q;setFeedback('editorFeedback','');previewEditor();renderMaster();
@@ -363,10 +429,10 @@ $('masterForm').addEventListener('submit',e=>{
   if(!prompt)return;
   if(image==='upload'&&!editorPhoto){setFeedback('editorFeedback','Please select a picture first.','try');return}
   const id=editedId||('q-'+Date.now()+'-'+Math.random().toString(36).slice(2,7));
-  const q={id,prompt,answer,image,private:$('editPrivate').checked};
+  const q={id,prompt,answer,image,private:$('editPrivate').checked,fullAnswer:$('editFullAnswer').value.trim()};
   if(image==='upload')q.photo=editorPhoto;
   const index=bank.findIndex(x=>x.id===id);if(index<0)bank.push(q);else bank[index]=q;
-  const ok=saveBank();editedId=id;editQuestion(id);setFeedback('editorFeedback',ok?'Question saved on this device.':'Updated for this session; browser storage is full or unavailable.',ok?'good':'try');
+  moveQuestion(id,$('editOrder').value);const ok=saveBank();editedId=id;editQuestion(id);setFeedback('editorFeedback',ok?'Question saved on this device.':'Updated for this session; browser storage is full or unavailable.',ok?'good':'try');
 });
 $('deleteQuestion').addEventListener('click',()=>{
   if(!editedId||!confirm('Delete this question from your master setup?'))return;
@@ -393,12 +459,12 @@ function applyPrivateSetup(){
     for(const key of ['father','mother','brother','school','country','child']){
       if(typeof data[key]==='string'&&data[key].trim()){
         let q=bank.find(x=>x.id===key);
-        if(!q){q={...defaultBank.find(x=>x.id===key)};bank.push(q)}
-        q.answer=data[key].trim().slice(0,150);
+        if(!q){q={...defaultBank.find(x=>x.id===key)};if(key==='child')bank.unshift(q);else bank.push(q)}
+        const next=data[key].trim().slice(0,150);if(q.answer!==next)delete q.fullAnswer;q.answer=next;
       }
     }
     const saved=saveBank();history.replaceState(null,'',location.pathname+location.search);
-    switchView('master',false);editQuestion(bank.find(q=>q.id==='father')?.id||bank[0]?.id||'');
+    switchView('master',false);editQuestion(bank.find(q=>q.id==='child')?.id||bank[0]?.id||'');
     $('masterNotice').textContent=saved?'Family details loaded privately on this device. You can review or edit the questions below.':'Family details loaded for this session only. Browser storage is unavailable.';
     return true;
   }catch{
