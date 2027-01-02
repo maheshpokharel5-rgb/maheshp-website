@@ -111,7 +111,8 @@ jobs:
           PY
           python3 -m http.server 8000 --bind 127.0.0.1 > "$work/server.log" 2>&1 &
           export TEST_CHROME="$(command -v google-chrome || command -v chromium)"
-          export TEST_WAV="$work/sample.wav"
+          ffmpeg -hide_banner -loglevel error -i "$work/sample.wav" -ar 48000 -ac 1 "$work/sample-48.wav"
+          export TEST_WAV="$work/sample-48.wav"
           export NODE_PATH="$work/node_modules"
           node <<'JS'
           const { chromium } = require('playwright-core');
@@ -136,7 +137,7 @@ jobs:
               console.log('Real ASR sample:',sample);
               assert.match(sample,/test passed/);
               await page.locator('#autoListen').click();
-              await page.waitForFunction(()=>document.querySelector('#answerFeedback').textContent.includes('Great job, Test!') && !document.querySelector('#answerReveal').hidden,{},{timeout:35000});
+              try{await page.waitForFunction(()=>document.querySelector('#answerFeedback').textContent.includes('Great job, Test!') && !document.querySelector('#answerReveal').hidden,{},{timeout:32000});}catch(e){console.log('Synthetic test state:',await page.evaluate(()=>({status:document.querySelector('#voiceStageText').textContent,heard:document.querySelector('#heardNote').textContent,feedback:document.querySelector('#answerFeedback').textContent,answer:document.querySelector('#answerInput').value})));throw e;}
               assert.equal(await page.locator('#answerText').innerText(),'My country is red apple.');
               console.log('Synthetic microphone answer recognised and praised automatically: PASS');
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
