@@ -25,6 +25,7 @@
 .question-toolbar{display:flex;align-items:center;gap:12px;flex:0 0 auto}.question-toolbar .next-top{white-space:nowrap;flex:0 0 auto;min-height:52px}.master-list .order-badge{flex:0 0 34px;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#e1eaff;font-weight:900;color:var(--blue)}.master-list button .question-list-text{flex:1;min-width:0}.sentence-preview{background:#e6f7ee;color:#16724e;border:1px solid #c5e9d3;border-radius:12px;padding:10px 12px;font-weight:700;min-height:42px;overflow-wrap:anywhere}.sentence-preview:empty{display:none}.next-top:focus-visible{outline:3px solid #f6c64a;outline-offset:3px}
 @media(max-width:700px){.question-toolbar{flex-direction:column;align-items:stretch;gap:8px}.question-toolbar .next-top{font-size:13px;padding:10px;min-height:42px}.question-toolbar .quiz-score{min-width:0}}
 .question-listen-controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px;width:100%}.question-listen-controls button{flex:0 1 auto}.auto-listen[aria-pressed=true]{background:#def6e7;color:#0f8054;border-color:#ace4bf;box-shadow:0 3px 0 #bee9cd}.auto-listen[aria-pressed=false]{background:#fff5dd;color:#835e13;border:1px solid #f1d394}.question-listen-controls button:disabled{opacity:.6}.answer-reveal strong{font-size:clamp(26px,3.8vw,42px)}
+.voice-bar{display:flex;align-items:center;gap:10px;min-height:48px;padding:11px 14px;background:#edf3ff;border:1px solid #dce6fb;border-radius:15px;color:#3656a8;font-weight:850;line-height:1.2}.voice-bar[data-stage="listening"]{background:#e2f7e9;color:#11784e;border-color:#aee6c1}.voice-bar[data-stage="speaking"]{background:#fff2da;color:#825c13;border-color:#f6d69b}.voice-bar[data-stage="success"]{background:#e2f7e9;color:#11784e}.voice-bar[data-stage="error"]{background:#fff0ea;color:#974526}.voice-dot{width:13px;height:13px;border-radius:50%;background:currentColor;flex:0 0 auto}.voice-bar[data-stage="listening"] .voice-dot{animation:voice-pulse 1.15s infinite}@keyframes voice-pulse{50%{box-shadow:0 0 0 8px #18a86b28}}.voice-setup{background:#f7f9ff;border:1px solid #e0e7f5;border-radius:16px;padding:12px 14px;line-height:1.45}.voice-setup summary{cursor:pointer;font-weight:850;color:#405b9e}.voice-setup p{margin:9px 0;color:#536782;font-size:14px}.voice-actions{display:flex;gap:9px;flex-wrap:wrap}.voice-actions button{min-height:44px}.parent-controls{border-top:1px solid #e0e7f5;padding-top:10px;margin-top:10px}.parent-controls button{font-size:14px;min-height:44px}.auto-check-label{display:flex;align-items:center;gap:8px;font-size:14px;color:#526483;font-weight:700}.auto-check-label input{width:18px;height:18px;accent-color:#3656d8}.heard-note{font-size:14px;color:#4d6388;margin:0;overflow-wrap:anywhere}.questions-card #mic{min-height:52px;font-size:17px}.questions-card #mic[data-listening=true]{color:#fff;background:#16825b;box-shadow:0 3px 0 #0d6243}.voice-stage-text{overflow-wrap:anywhere}@media(max-width:520px){.questions-card #answerInput{font-size:18px;min-height:50px}.question-listen-controls button,.questions-card .answer-buttons button{min-height:48px;flex:1 1 125px}.voice-bar{font-size:15px}.voice-setup{padding:11px}.voice-actions button{flex:1 1 auto}}@media(prefers-reduced-motion:reduce){.voice-dot{animation:none!important}}
 </style>
 </head>
 <body>
@@ -65,11 +66,13 @@
 <div class="activity-content">
 <h2 id="questionPrompt">What is your country?</h2>
 <div class="question-listen-controls"><button class="secondary read-btn" id="questionRead">🔊 Hear question</button><button class="secondary auto-listen" type="button" id="autoListen" aria-pressed="false">🎤 Auto listen: Off</button></div>
-<form id="answerForm" class="answer-form"><label for="answerInput">Your answer</label><input id="answerInput" type="text" autocomplete="off" placeholder="Type your answer"><div class="answer-buttons"><button class="play" type="submit">Check answer</button><button class="secondary" id="mic" type="button">🎤 Speak answer</button></div></form>
+<div class="voice-bar" id="voiceState" data-stage="idle" role="status"><span class="voice-dot" aria-hidden="true"></span><span class="voice-stage-text" id="voiceStageText">Your turn!</span></div>
+<form id="answerForm" class="answer-form"><label for="answerInput">Your answer</label><input id="answerInput" type="text" autocomplete="off" spellcheck="false" placeholder="Speak or type your answer"><div class="answer-buttons"><button class="play" type="submit">Check answer</button><button class="secondary" id="mic" type="button">🎤 Speak answer</button></div><label class="auto-check-label"><input type="checkbox" id="autoCheck" checked> Automatically check a matching text answer</label></form>
+<p class="heard-note" id="heardNote" hidden></p>
 <p class="feedback" id="answerFeedback" aria-live="polite">Try saying the answer.</p>
 <div class="answer-reveal" id="answerReveal" hidden><span>Complete answer</span><strong id="answerText"></strong></div>
 <div class="answer-buttons"><button class="secondary" id="hearAnswer">🔊 Hear answer</button><button class="play" id="questionNext">Next question</button></div>
-<p class="micro-note" id="micNote">Checking private on-device voice recognition. Typing works without a microphone.</p><button class="secondary" type="button" id="prepareVoice" hidden>Prepare on-device English voice</button>
+<details class="voice-setup" id="voiceSetup" open><summary>🎙 Voice setup &amp; microphone help</summary><p id="micNote" role="status">Checking private on-device voice recognition…</p><div class="voice-actions"><button class="secondary" type="button" id="prepareVoice" hidden>Download English voice pack</button><button class="secondary" type="button" id="checkVoice">Check device again</button></div><p id="offlineKeyboard" hidden>On a phone without private browser voice recognition, type the answer or use your own keyboard's offline speech-to-text only if you have verified it works with Wi-Fi and mobile data off. Matching text is checked automatically.</p><div class="parent-controls"><p>If automatic recognition is unavailable, an adult can listen to the child's spoken answer and mark it correct.</p><button class="secondary" type="button" id="parentCorrect">Parent: mark answer correct</button></div></details>
 </div></div>
 </section>
 <section id="masterView" class="view" hidden>
@@ -81,7 +84,7 @@
 <h2 id="editorTitle">Edit question</h2>
 <label for="editOrder">Question order <small>(1 = first question)</small></label><input id="editOrder" type="number" min="1" step="1" required><label for="editQuestion">Question</label><textarea id="editQuestion" rows="2" maxlength="180" required></textarea>
 <label for="editAnswer">Short answer <small>(leave blank to hide this question)</small></label><input id="editAnswer" type="text" maxlength="150" autocomplete="off"><label for="editFullAnswer">Complete spoken answer <small>(optional — automatically generated if blank)</small></label><textarea id="editFullAnswer" rows="2" maxlength="250" placeholder="e.g. My name is …"></textarea><div class="sentence-preview" id="sentencePreview" aria-live="polite"></div>
-<label for="editImage">Related picture</label><select id="editImage"></select>
+<label for="editAliases">Other accepted answers <small>(optional; one alternative per line)</small></label><textarea id="editAliases" rows="2" maxlength="500" placeholder="Alternative spellings or short answers"></textarea><label for="editImage">Related picture</label><select id="editImage"></select>
 <div class="master-preview activity-image" id="masterPicture"><div class="activity-art"><div class="sprite" id="masterSprite" role="img" aria-label="Picture preview"></div><div class="emoji" id="masterEmoji" role="img" aria-label="Picture preview"></div><img class="custom-art" id="masterCustom" alt="Your picture" hidden></div></div>
 <label for="imageFile">Or upload your own photo (saved privately)</label><input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp">
 <label class="private-check"><input id="editPrivate" type="checkbox"> Personal or family answer (use private device voice)</label>
@@ -160,7 +163,7 @@ function speak(text,rate,token,localOnly=false){
     const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);if(speaking===utterance)speaking=null;resolve()};
     utterance.onend=finish;utterance.onerror=finish;
     const timer=setTimeout(()=>{if(speaking===utterance&&token===runId)window.speechSynthesis.cancel();finish()},Math.max(2200,text.length*180+900));
-    try{window.speechSynthesis.speak(utterance)}catch{finish()}
+    try{window.speechSynthesis.resume();window.speechSynthesis.speak(utterance)}catch{finish()}
   });
 }
 function clearTiles(){document.querySelectorAll('.tile').forEach(tile=>tile.classList.remove('active','done'))}
@@ -277,7 +280,7 @@ const defaultBank=[
  {id:'balls',prompt:'How many balls can you see?',answer:'Two',image:'family:7',private:false},
  {id:'apple',prompt:'What colour is this apple?',answer:'Red',image:'abc:0',private:false}
 ];
-let bank=defaultBank.map(q=>({...q})), qIndex=0, currentQuestion=null, editedId='', editorPhoto='', recognition=null, micApproved=false, autoListenEnabled=false, localVoiceReady=false;
+let bank=defaultBank.map(q=>({...q})), qIndex=0, currentQuestion=null, editedId='', editorPhoto='', recognition=null, micApproved=false, autoListenEnabled=false, localVoiceReady=false, questionCorrect=false, textCheckTimer=0, voiceEpoch=0, recognitionTimer=0, retryTimer=0, silentRetries=0;
 function loadBank(){try{
   const raw=JSON.parse(localStorage.getItem(bankKey)||'null');
   if(Array.isArray(raw))bank=raw.filter(q=>q&&typeof q.id==='string'&&typeof q.prompt==='string'&&typeof q.answer==='string'&&typeof q.image==='string').map(q=>({...q,private:!!q.private}));
@@ -311,7 +314,10 @@ function modelAnswer(q){
   const lower=/fingers|how many balls|colo[u]?r.*apple/.test(prompt);
   return sentenceEnd(prefix+(lower?short.toLowerCase():short)+suffix);
 }
-function matchesQuestion(value,q){return !!q&&(answerMatches(value,q.answer)||answerMatches(value,modelAnswer(q)));}
+function matchesQuestion(value,q){
+  if(!q)return false;
+  return [q.answer,modelAnswer(q),...(Array.isArray(q.aliases)?q.aliases:[])].some(expected=>answerMatches(value,expected));
+}
 function moveQuestion(id,desiredPosition){
   const oldIndex=bank.findIndex(q=>q.id===id);if(oldIndex<0)return;
   const position=Math.min(bank.length,Math.max(1,Math.round(Number(desiredPosition)||1)))-1;
@@ -324,7 +330,7 @@ function updateQuestionArt(){if(currentQuestion)renderArt(currentQuestion.image,
 function showQuestion(index,announce=true){
   stopMic();stop(false);const all=enabledQuestions();
   $('familyHint').hidden=bank.some(q=>q.private&&q.answer.trim());
-  $('answerInput').value='';$('answerReveal').hidden=true;$('answerText').textContent='';
+  questionCorrect=false;silentRetries=0;clearTimeout(textCheckTimer);$('answerInput').value='';$('answerReveal').hidden=true;$('answerText').textContent='';$('heardNote').hidden=true;setVoiceStage('idle','Your turn!');
   if(!all.length){currentQuestion=null;$('questionCount').textContent='0 / 0';$('questionPrompt').textContent='Add a question in Master Setup';$('questionPicture').classList.remove('is-loaded');$('questionSprite').style.backgroundImage='none';$('questionCustom').hidden=true;$('questionEmoji').hidden=false;$('questionEmoji').textContent='❓';setFeedback('answerFeedback','No active questions yet.');return}
   qIndex=(index+all.length)%all.length;currentQuestion=all[qIndex];$('questionCount').textContent=(qIndex+1)+' / '+all.length;
   $('questionPrompt').textContent=currentQuestion.prompt;updateQuestionArt();setFeedback('answerFeedback','Try saying or typing your answer.');
@@ -335,26 +341,57 @@ function answerMatches(value,expected){
   const equivalents={two:'2',five:'5',one:'1',three:'3',four:'4',six:'6',seven:'7',eight:'8',nine:'9',ten:'10'};
   const canonical=v=>normalize(v).split(' ').map(w=>equivalents[w]||w).join(' ');
   const a=canonical(value),b=canonical(expected);if(!a||!b)return false;
-  return a===b||(' '+a+' ').includes(' '+b+' ');
+  if(a===b)return true;
+  // Accept a complete answer or a natural phrase containing the expected answer,
+  // but not a negated answer or a list containing an unrelated alternative.
+  if(/\b(not|no|wrong|or|instead|isn t|aren t|don t)\b/.test(a))return false;
+  const wrappers=['my name is ','i am ','my father s name is ','my mother s name is ','my brother s name is ','the name of my school is ','my school is ','my country is ','the name of my country is ','the capital city of nepal is ','the capital of nepal is ','the answer is ','this apple is ','it is ','it s ','i can see ','there are '];
+  const suffixes=['',' fingers',' fingers on 1 hand',' balls'];
+  return wrappers.some(prefix=>suffixes.some(suffix=>a===prefix+b+suffix));
 }
-function revealSentence(q,correct=false){
+async function revealSentence(q,correct=false){
   const sentence=modelAnswer(q);$('answerText').textContent=sentence;$('answerReveal').hidden=false;
+  const question=q;
+  stopMic();stop(false);const token=runId;
+  setVoiceStage('speaking',correct?'⭐ Good job! Listen to the answer.':'Listen to the complete answer.');
+  if(correct)await speak('Good job! That is correct.',.88,token);
+  if(currentQuestion!==question||token!==runId)return;
   if(q.private&&!chooseVoice(true)){
-    setFeedback('answerFeedback',correct?'Good job! Practice saying the complete answer below.':'The complete answer is shown. A local English voice is needed to read private names aloud.',correct?'good':'');
-    if(correct)sayNow('Good job! That is correct.');
-    return;
-  }
-  sayNow((correct?'Good job! ': '')+sentence,q.private);
+    setFeedback('answerFeedback',correct?'Good job! Read the complete answer below. A local English speaking voice is needed to read private names aloud.':'A local English voice is needed to read private names aloud.',correct?'good':'');
+  }else await speak(sentence,.79,token,q.private);
+  if(currentQuestion===question&&token===runId)setVoiceStage(correct?'success':'idle',correct?'⭐ Correct! Great work.':'Your turn!');
 }
 function checkAnswer(value,fromVoice=false){
-  if(!currentQuestion)return;
+  if(!currentQuestion||questionCorrect)return;
+  clearTimeout(textCheckTimer);
   if(!value.trim()){setFeedback('answerFeedback','Please type or speak an answer.','try');return}
-  if(matchesQuestion(value,currentQuestion)){setFeedback('answerFeedback','Good job! That is correct. Say the whole sentence.','good');revealSentence(currentQuestion,true)}
-  else{setFeedback('answerFeedback','Good try! You can try again or hear the answer.','try');if(fromVoice&&autoListenEnabled)speakAndAutoListen('Good try! Try again.');else sayNow('Good try! Try again.')}
+  if(matchesQuestion(value,currentQuestion)){
+    questionCorrect=true;setFeedback('answerFeedback','Good job! That is correct. Say the whole sentence.','good');revealSentence(currentQuestion,true);
+  }else{
+    setFeedback('answerFeedback','Good try! You can try again or hear the answer.','try');
+    setVoiceStage('error','Try again!');
+    if(fromVoice&&autoListenEnabled){silentRetries=0;speakAndAutoListen('Good try! Try again.');}
+    else sayNow('Good try! Try again.');
+  }
 }
-$('answerForm').addEventListener('submit',e=>{e.preventDefault();stopMic();checkAnswer($('answerInput').value)});
+$('answerForm').addEventListener('submit',e=>{e.preventDefault();stopMic();if(questionCorrect){revealSentence(currentQuestion,true);return}checkAnswer($('answerInput').value)});
+$('answerInput').addEventListener('input',e=>{
+  clearTimeout(textCheckTimer);
+  stopMic();
+  if(e.isComposing||questionCorrect||!$('autoCheck').checked)return;
+  const q=currentQuestion,value=e.target.value;
+  if(matchesQuestion(value,q))textCheckTimer=setTimeout(()=>{
+    if(activeView==='questions'&&q===currentQuestion&&value===$('answerInput').value&&!questionCorrect){stopMic();checkAnswer(value);}
+  },1100);
+});
+$('answerInput').addEventListener('compositionend',e=>$('answerInput').dispatchEvent(new Event('input')));
 $('questionRead').addEventListener('click',()=>{if(currentQuestion)askCurrentQuestion()});
 $('hearAnswer').addEventListener('click',()=>{stopMic();if(currentQuestion)revealSentence(currentQuestion)});
+$('parentCorrect').addEventListener('click',()=>{
+  if(!currentQuestion||questionCorrect)return;
+  if(!confirm('Parent: Did you hear the child say the correct answer?'))return;
+  stopMic();questionCorrect=true;setFeedback('answerFeedback','Good job! Your parent checked the answer.','good');revealSentence(currentQuestion,true);
+});
 function nextQuestion(){if(activeView==='questions'&&enabledQuestions().length)showQuestion(qIndex+1)}
 $('questionNext').addEventListener('click',nextQuestion);
 $('questionNextTop').addEventListener('click',nextQuestion);
@@ -368,42 +405,67 @@ document.addEventListener('keydown',e=>{
   if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;
   if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();nextQuestion()}
 },true);
-function stopMic(){if(recognition){const r=recognition;recognition=null;try{r.abort()}catch{}}$('mic').textContent='🎤 Speak answer';}
-const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+function setVoiceStage(stage,message){$('voiceState').dataset.stage=stage;$('voiceStageText').textContent=message;}
+function micButton(listening=false){$('mic').textContent=listening?'■ Stop listening':'🎤 Speak answer';$('mic').dataset.listening=String(listening);}
+function stopMic(){
+  voiceEpoch++;clearTimeout(recognitionTimer);clearTimeout(retryTimer);retryTimer=0;
+  if(recognition){const r=recognition;recognition=null;try{r.abort()}catch{}}
+  micButton();
+}
+const Recognition=[window.SpeechRecognition,window.webkitSpeechRecognition].find(C=>{
+  try{return C&&typeof C.available==='function'&&'processLocally' in new C();}catch{return false}
+});
 const localSpeechOptions={langs:['en-US'],processLocally:true};
-let localVoiceSupported=false;
-try{localVoiceSupported=!!Recognition&&typeof Recognition.available==='function'&&('processLocally' in new Recognition());}catch{}
+let localVoiceSupported=!!Recognition, voiceChecking=false;
 function updateLocalVoiceStatus(message,canPrepare=false){
-  $('mic').disabled=!localVoiceReady;$('autoListen').disabled=!localVoiceReady;
-  $('prepareVoice').hidden=!canPrepare;$('prepareVoice').disabled=false;
+  // Keep the microphone button actionable even without a pack: it explains setup.
+  $('mic').disabled=voiceChecking;
+  $('autoListen').disabled=voiceChecking;
+  $('prepareVoice').hidden=!canPrepare;$('prepareVoice').disabled=voiceChecking;
+  $('checkVoice').disabled=voiceChecking;
+  $('offlineKeyboard').hidden=localVoiceReady;
   $('micNote').textContent=message;
+  if(!localVoiceReady)$('voiceSetup').open=true;
 }
 async function checkLocalVoice(){
-  localVoiceReady=false;
-  if(!localVoiceSupported){
-    updateLocalVoiceStatus('This browser does not support private on-device voice recognition. Type your answer; question and answer reading still work.');
-    return;
-  }
-  updateLocalVoiceStatus('Checking whether an on-device English voice recognition pack is installed…');
+  if(voiceChecking)return;
+  localVoiceReady=false;voiceChecking=true;
+  updateLocalVoiceStatus('Checking your device for private English speech recognition…');
+  let message='',canPrepare=false;
   try{
-    const status=await Recognition.available(localSpeechOptions);
-    if(status==='available'){
-      localVoiceReady=true;updateLocalVoiceStatus('Auto listen uses on-device recognition only. A parent must allow microphone access. Your spoken answers are not sent to an online recognition service.');
-    }else if(status==='downloadable'||status==='downloading'){
-      updateLocalVoiceStatus('Prepare the English language pack first to use private voice answers. You can still type.',typeof Recognition.install==='function');
-    }else updateLocalVoiceStatus('Private English voice recognition is not available on this device. Type your answer; question and answer reading still work.');
-  }catch{updateLocalVoiceStatus('Unable to check private voice recognition. Type your answer.')}
+    if(!localVoiceSupported)message='This browser cannot recognise speech privately yet. On Windows, update Chrome or Edge and try again. On Android, use text or parent-assisted practice below.';
+    else if(!window.isSecureContext)message='Voice needs the secure HTTPS website.';
+    else{
+      const status=await Recognition.available(localSpeechOptions);
+      if(status==='available'){
+        localVoiceReady=true;message='English speech recognition is ready on this device. Tap Auto listen or Speak answer and allow the microphone.';
+      }else if(status==='downloadable'||status==='downloading'){
+        canPrepare=typeof Recognition.install==='function';
+        message=status==='downloading'?'English voice pack is downloading. Check again when ready.':'Download the English voice pack once to enable private voice answers.';
+      }else message='The English recognition pack is not available on this browser/device. Try the latest desktop Chrome or type your answer.';
+    }
+  }catch{message='The browser could not check private speech recognition. Update the browser and check again.'}
+  finally{
+    voiceChecking=false;
+    if(!localVoiceReady){autoListenEnabled=false;updateAutoListen();stopMic();}
+    updateLocalVoiceStatus(message,canPrepare);
+  }
 }
+$('checkVoice').addEventListener('click',()=>{stopMic();checkLocalVoice()});
 $('prepareVoice').addEventListener('click',async()=>{
-  if(!localVoiceSupported||typeof Recognition.install!=='function')return;
-  if(!confirm('Download the browser’s English recognition language pack? It will allow private on-device recognition. No spoken answer is sent during this download.'))return;
-  $('prepareVoice').disabled=true;$('micNote').textContent='Preparing the on-device language pack…';
-  try{const ok=await Recognition.install(localSpeechOptions);if(!ok){updateLocalVoiceStatus('Could not prepare the language pack. Try again or type your answer.',true);return}}catch{updateLocalVoiceStatus('Language pack could not be installed. Try again or type your answer.',true);return}
-  await checkLocalVoice();
+  if(!localVoiceSupported||typeof Recognition.install!=='function'||voiceChecking)return;
+  if(!confirm('Download the browser’s English recognition language pack? It allows private on-device recognition. No spoken answer is sent during the download.'))return;
+  voiceChecking=true;updateLocalVoiceStatus('Downloading the on-device English speech pack… Please wait.',true);
+  try{
+    const ok=await Recognition.install(localSpeechOptions);
+    if(!ok){voiceChecking=false;updateLocalVoiceStatus('Could not install the pack. Try again or type the answer.',true);return;}
+  }catch{voiceChecking=false;updateLocalVoiceStatus('Voice pack installation failed. Try again or type the answer.',true);return;}
+  voiceChecking=false;await checkLocalVoice();
+  if(localVoiceReady)setVoiceStage('idle','Voice ready! Tap Auto listen or Speak answer.');
 });
 function requestMicApproval(){
-  if(!localVoiceReady)return false;
-  if(!micApproved)micApproved=window.confirm('A parent should approve microphone use. This app requires on-device voice recognition and will not send spoken answers to an online recognition service. Continue?');
+  if(!localVoiceReady){$('voiceSetup').open=true;setVoiceStage('error','Voice setup needed. See the instructions below.');return false}
+  if(!micApproved)micApproved=window.confirm('Parent approval: allow the microphone for on-device speech recognition? The website does not send spoken answers to an online recognition service.');
   return micApproved;
 }
 function updateAutoListen(){
@@ -411,56 +473,121 @@ function updateAutoListen(){
   $('autoListen').textContent=autoListenEnabled?'🎤 Auto listen: On':'🎤 Auto listen: Off';
 }
 async function speakAndAutoListen(text){
-  stopMic();
-  const question=currentQuestion;
+  stopMic();clearTimeout(textCheckTimer);$('heardNote').hidden=true;
+  const question=currentQuestion,epoch=voiceEpoch;
+  setVoiceStage('speaking','🔊 Listen to the question…');
   const reading=sayNow(text),spokenRun=runId;
-  await reading;
-  // Wait briefly so the microphone doesn't pick up the last syllable of the question.
-  await new Promise(resolve=>setTimeout(resolve,350));
-  if(autoListenEnabled&&micApproved&&currentQuestion===question&&activeView==='questions'&&runId===spokenRun&&!recognition)startListening();
+  await reading;await delay(500);
+  if(autoListenEnabled&&micApproved&&currentQuestion===question&&activeView==='questions'&&runId===spokenRun&&voiceEpoch===epoch&&!recognition&&!questionCorrect)startListening();
 }
 function askCurrentQuestion(){
   if(!currentQuestion)return;
+  questionCorrect=false;silentRetries=0;$('answerReveal').hidden=true;$('heardNote').hidden=true;
   if(autoListenEnabled)speakAndAutoListen(currentQuestion.prompt);
-  else{stopMic();sayNow(currentQuestion.prompt)}
+  else{
+    stopMic();setVoiceStage('speaking','🔊 Listen to the question…');
+    const q=currentQuestion,p=sayNow(q.prompt),token=runId;
+    p.then(()=>{if(currentQuestion===q&&runId===token&&!recognition)setVoiceStage('idle','Your turn! Speak or type the answer.');});
+  }
+}
+function retryAfterSilence(epoch,q){
+  if(!autoListenEnabled||!micApproved||silentRetries>=1||questionCorrect)return;
+  silentRetries++;
+  retryTimer=setTimeout(()=>{retryTimer=0;if(voiceEpoch===epoch&&currentQuestion===q&&activeView==='questions'&&!document.hidden&&!recognition)startListening();},950);
 }
 function startListening(){
-  if(!currentQuestion||!localVoiceReady||!micApproved||!localVoiceSupported)return;
+  if(!currentQuestion||!localVoiceReady||!micApproved||!localVoiceSupported||activeView!=='questions'||document.hidden)return;
   if(recognition)return;
+  clearTimeout(textCheckTimer);clearTimeout(retryTimer);retryTimer=0;
   stop(false);let r;
   try{
     r=new Recognition();
     if(!('processLocally' in r))throw new Error('Local speech unsupported');
     r.processLocally=true;
     if(r.processLocally!==true)throw new Error('Local speech unavailable');
-  }catch{setFeedback('answerFeedback','Private microphone recognition is not available. Type your answer.','try');return}
-  recognition=r;r.lang='en-US';r.interimResults=false;r.continuous=false;r.maxAlternatives=3;
-  r.onstart=()=>{$('mic').textContent='■ Stop listening';setFeedback('answerFeedback','Listening… say your complete answer.');};
-  r.onresult=e=>{
-    if(recognition!==r)return;const results=e.results[0];const words=Array.from(results).map(x=>x.transcript.trim());const text=words.find(x=>matchesQuestion(x,currentQuestion))||words[0]||'';
-    $('answerInput').value=text;recognition=null;$('mic').textContent='🎤 Speak answer';checkAnswer(text,true);
+  }catch{
+    setVoiceStage('error','Private voice unavailable. Type your answer.');return;
+  }
+  const q=currentQuestion,epoch=voiceEpoch;
+  // No network recognition fallback. All spoken input stays in the browser's local engine.
+  recognition=r;r.lang='en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;
+  // Local contextual hints can improve pronunciation of names and uncommon words.
+  try{
+    if('phrases' in r&&typeof window.SpeechRecognitionPhrase==='function'){
+      r.phrases=[q.answer,...(Array.isArray(q.aliases)?q.aliases:[])].filter(Boolean).slice(0,8).map(v=>new SpeechRecognitionPhrase(v,2.5));
+    }
+  }catch{}
+  let finalText='',partialText='',errorCode='',finished=false;
+  questionCorrect=false;
+  $('heardNote').hidden=true;setVoiceStage('idle','Starting microphone…');micButton(true);
+  const valid=()=>recognition===r&&voiceEpoch===epoch&&currentQuestion===q&&activeView==='questions';
+  const finish=()=>{
+    if(finished||!valid())return;finished=true;
+    clearTimeout(recognitionTimer);recognition=null;micButton();
+    if(finalText){
+      $('answerInput').value=finalText;$('heardNote').hidden=false;$('heardNote').textContent='Heard: '+finalText;
+      silentRetries=0;checkAnswer(finalText,true);return;
+    }
+    if(errorCode==='not-allowed'||errorCode==='service-not-allowed'){
+      micApproved=false;autoListenEnabled=false;updateAutoListen();$('voiceSetup').open=true;
+      setVoiceStage('error','Microphone access blocked.');
+      setFeedback('answerFeedback','Allow microphone access for this website in Chrome settings and your device privacy settings, then tap Speak answer.','try');return;
+    }
+    if(errorCode==='audio-capture'){
+      autoListenEnabled=false;updateAutoListen();setVoiceStage('error','No microphone detected.');
+      setFeedback('answerFeedback','Check the microphone is connected and not muted. Then tap Speak answer.','try');return;
+    }
+    if(errorCode==='language-not-supported'||errorCode==='network'){
+      autoListenEnabled=false;updateAutoListen();setVoiceStage('error','Local voice is unavailable.');
+      setFeedback('answerFeedback','Check the English voice pack. The app will not use online recognition.','try');$('voiceSetup').open=true;checkLocalVoice();return;
+    }
+    setVoiceStage('error',autoListenEnabled&&silentRetries<1?'Did not hear you. Listening again shortly…':'Did not hear you. Tap Speak answer.');
+    setFeedback('answerFeedback','Speak clearly near the microphone. You can try again or type your answer.','try');
+    retryAfterSilence(epoch,q);
   };
-  r.onerror=e=>{if(recognition===r){
-    recognition=null;$('mic').textContent='🎤 Speak answer';
-    if(e.error==='not-allowed'||e.error==='service-not-allowed'){autoListenEnabled=false;updateAutoListen();setFeedback('answerFeedback','Microphone permission is unavailable. Please allow it or type your answer.','try')}
-    else setFeedback('answerFeedback','Could not hear clearly. Tap Speak answer to try again or type your answer.','try');
-  }};
-  r.onend=()=>{if(recognition===r){recognition=null;$('mic').textContent='🎤 Speak answer';setFeedback('answerFeedback','Tap Speak answer if you want to try again.');}};
-  try{r.start()}catch{recognition=null;setFeedback('answerFeedback','Microphone could not start automatically. Tap Speak answer or type your answer.','try')}
+  r.onstart=()=>{if(valid()){setVoiceStage('listening','🎤 Listening… speak now!');setFeedback('answerFeedback','Say your complete answer.');}};
+  r.onaudiostart=()=>{if(valid())setVoiceStage('listening','🎤 Listening… speak now!')};
+  r.onspeechstart=()=>{if(valid())setVoiceStage('listening','🎤 I can hear you! Keep speaking.')};
+  r.onresult=e=>{
+    if(!valid())return;
+    let finals=[],interims=[];
+    for(let i=0;i<e.results.length;i++){
+      const result=e.results[i],alternates=Array.from(result).map(x=>String(x.transcript||'').trim()).filter(Boolean);
+      if(!alternates.length)continue;
+      if(result.isFinal)finals.push(alternates);else interims.push(alternates[0]);
+    }
+    partialText=[...finals.map(a=>a[0]),...interims].join(' ').trim();
+    if(partialText){$('heardNote').hidden=false;$('heardNote').textContent='Heard: '+partialText;setVoiceStage('listening','🎤 Hearing your answer…');}
+    if(!finals.length)return;
+    const candidates=[finals.map(a=>a[0]).join(' '),...(finals.length===1?finals[0]:[])];
+    finalText=candidates.find(x=>matchesQuestion(x,q))||candidates[0]||'';
+    // Wait until the microphone has actually ended before playing praise.
+    if(finalText){try{r.stop()}catch{};clearTimeout(recognitionTimer);recognitionTimer=setTimeout(()=>{if(valid()){try{r.abort()}catch{}finish()}},2500);}
+  };
+  r.onerror=e=>{if(valid()){errorCode=e.error||'unknown';clearTimeout(recognitionTimer);recognitionTimer=setTimeout(finish,800);}};
+  r.onend=finish;
+  try{
+    r.start();recognitionTimer=setTimeout(()=>{if(valid()){errorCode='no-speech';try{r.abort()}catch{}finish()}},23000);
+  }catch{
+    recognition=null;micButton();setVoiceStage('error','Microphone could not start.');setFeedback('answerFeedback','Tap Speak answer again and grant microphone access if asked.','try');
+  }
 }
 checkLocalVoice();
 $('mic').addEventListener('click',()=>{
-  if(!currentQuestion||!localVoiceReady)return;
-  if(recognition){stopMic();setFeedback('answerFeedback','Listening stopped.');return}
-  if(requestMicApproval())startListening();
+  if(!currentQuestion)return;
+  if(recognition){stopMic();setVoiceStage('idle','Listening stopped.');return}
+  if(requestMicApproval()){silentRetries=0;questionCorrect=false;startListening();}
 });
 $('autoListen').addEventListener('click',()=>{
-  if(autoListenEnabled){autoListenEnabled=false;updateAutoListen();stopMic();setFeedback('answerFeedback','Auto listen is off. Tap Speak answer or type your answer.');return}
+  if(autoListenEnabled){autoListenEnabled=false;updateAutoListen();stopMic();stop(false);setVoiceStage('idle','Auto listen is off.');return}
   if(!requestMicApproval())return;
   autoListenEnabled=true;updateAutoListen();
-  if(currentQuestion)askCurrentQuestion();
+  // Open the microphone immediately from this parent gesture on the first use.
+  // Later questions will automatically listen after playback.
+  $('voiceSetup').open=false;silentRetries=0;questionCorrect=false;startListening();
 });
-
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic();stop(false);setVoiceStage('idle','Paused. Tap Hear question to continue.');}});
+window.addEventListener('pagehide',stopMic);
 // Master setup: every question, answer and picture is editable, with local-only photo uploads.
 const pictureOptions=[...genericArt.map((a,i)=>['family:'+i,a[0]]),...lessons.map((a,i)=>['abc:'+i,alphabet[i]+' – '+a[0]])];
 function previewEditor(){const selected=$('editImage').value;renderArt(selected,'masterPicture','masterSprite','masterEmoji','masterCustom',selected==='upload'?editorPhoto:'','Related picture preview')}
@@ -481,7 +608,7 @@ for(const id of ['editQuestion','editAnswer','editFullAnswer'])$(id).addEventLis
 function editQuestion(id){
   const q=bank.find(item=>item.id===id);editedId=id||'';editorPhoto=q?.photo||'';
   $('editorTitle').textContent=q?'Edit question':'Add new question';$('editQuestion').value=q?.prompt||'';$('editAnswer').value=q?.answer||'';
-  $('editFullAnswer').value=q?.fullAnswer||'';$('editOrder').max=String(bank.length+(q?0:1));$('editOrder').value=String(q?bank.findIndex(item=>item.id===id)+1:bank.length+1);previewSentence();
+  $('editAliases').value=Array.isArray(q?.aliases)?q.aliases.join('\n'):'';$('editFullAnswer').value=q?.fullAnswer||'';$('editOrder').max=String(bank.length+(q?0:1));$('editOrder').value=String(q?bank.findIndex(item=>item.id===id)+1:bank.length+1);previewSentence();
   $('editImage').value=q?.image||'family:3';
   if(!$('editImage').value)$('editImage').value='family:3';
   $('editPrivate').checked=q?.private??true;$('imageFile').value='';$('deleteQuestion').disabled=!q;setFeedback('editorFeedback','');previewEditor();renderMaster();
@@ -504,7 +631,7 @@ $('masterForm').addEventListener('submit',e=>{
   if(!prompt)return;
   if(image==='upload'&&!editorPhoto){setFeedback('editorFeedback','Please select a picture first.','try');return}
   const id=editedId||('q-'+Date.now()+'-'+Math.random().toString(36).slice(2,7));
-  const q={id,prompt,answer,image,private:$('editPrivate').checked,fullAnswer:$('editFullAnswer').value.trim()};
+  const q={id,prompt,answer,image,private:$('editPrivate').checked,fullAnswer:$('editFullAnswer').value.trim(),aliases:$('editAliases').value.split(/\n/).map(v=>v.trim()).filter(Boolean).slice(0,12)};
   if(image==='upload')q.photo=editorPhoto;
   const index=bank.findIndex(x=>x.id===id);if(index<0)bank.push(q);else bank[index]=q;
   moveQuestion(id,$('editOrder').value);const ok=saveBank();editedId=id;editQuestion(id);setFeedback('editorFeedback',ok?'Question saved on this device.':'Updated for this session; browser storage is full or unavailable.',ok?'good':'try');
@@ -535,7 +662,7 @@ function applyPrivateSetup(){
       if(typeof data[key]==='string'&&data[key].trim()){
         let q=bank.find(x=>x.id===key);
         if(!q){q={...defaultBank.find(x=>x.id===key)};if(key==='child')bank.unshift(q);else bank.push(q)}
-        const next=data[key].trim().slice(0,150);if(q.answer!==next)delete q.fullAnswer;q.answer=next;
+        const next=data[key].trim().slice(0,150);if(q.answer!==next){delete q.fullAnswer;delete q.aliases;}q.answer=next;
       }
     }
     const saved=saveBank();history.replaceState(null,'',location.pathname+location.search);
