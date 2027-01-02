@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f1f8ff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Learn the English alphabet with colorful pictures, spoken words and slow, highlighted spelling.">
 <title>Little Letters · Learn ABC</title>
 <style>
@@ -26,6 +27,7 @@
 @media(max-width:700px){.question-toolbar{flex-direction:column;align-items:stretch;gap:8px}.question-toolbar .next-top{font-size:13px;padding:10px;min-height:42px}.question-toolbar .quiz-score{min-width:0}}
 .question-listen-controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px;width:100%}.question-listen-controls button{flex:0 1 auto}.auto-listen[aria-pressed=true]{background:#def6e7;color:#0f8054;border-color:#ace4bf;box-shadow:0 3px 0 #bee9cd}.auto-listen[aria-pressed=false]{background:#fff5dd;color:#835e13;border:1px solid #f1d394}.question-listen-controls button:disabled{opacity:.6}.answer-reveal strong{font-size:clamp(26px,3.8vw,42px)}
 .voice-bar{display:flex;align-items:center;gap:10px;min-height:48px;padding:11px 14px;background:#edf3ff;border:1px solid #dce6fb;border-radius:15px;color:#3656a8;font-weight:850;line-height:1.2}.voice-bar[data-stage="listening"]{background:#e2f7e9;color:#11784e;border-color:#aee6c1}.voice-bar[data-stage="speaking"]{background:#fff2da;color:#825c13;border-color:#f6d69b}.voice-bar[data-stage="success"]{background:#e2f7e9;color:#11784e}.voice-bar[data-stage="error"]{background:#fff0ea;color:#974526}.voice-dot{width:13px;height:13px;border-radius:50%;background:currentColor;flex:0 0 auto}.voice-bar[data-stage="listening"] .voice-dot{animation:voice-pulse 1.15s infinite}@keyframes voice-pulse{50%{box-shadow:0 0 0 8px #18a86b28}}.voice-setup{background:#f7f9ff;border:1px solid #e0e7f5;border-radius:16px;padding:12px 14px;line-height:1.45}.voice-setup summary{cursor:pointer;font-weight:850;color:#405b9e}.voice-setup p{margin:9px 0;color:#536782;font-size:14px}.voice-actions{display:flex;gap:9px;flex-wrap:wrap}.voice-actions button{min-height:44px}.parent-controls{border-top:1px solid #e0e7f5;padding-top:10px;margin-top:10px}.parent-controls button{font-size:14px;min-height:44px}.auto-check-label{display:flex;align-items:center;gap:8px;font-size:14px;color:#526483;font-weight:700}.auto-check-label input{width:18px;height:18px;accent-color:#3656d8}.heard-note{font-size:14px;color:#4d6388;margin:0;overflow-wrap:anywhere}.questions-card #mic{min-height:52px;font-size:17px}.questions-card #mic[data-listening=true]{color:#fff;background:#16825b;box-shadow:0 3px 0 #0d6243}.voice-stage-text{overflow-wrap:anywhere}@media(max-width:520px){.questions-card #answerInput{font-size:18px;min-height:50px}.question-listen-controls button,.questions-card .answer-buttons button{min-height:48px;flex:1 1 125px}.voice-bar{font-size:15px}.voice-setup{padding:11px}.voice-actions button{flex:1 1 auto}}@media(prefers-reduced-motion:reduce){.voice-dot{animation:none!important}}
+.profile-card{background:#fff;border:1px solid #dce6f7;border-radius:20px;padding:17px 19px;margin:0 0 18px;display:grid;gap:11px;box-shadow:0 5px 18px #4160880c}.profile-card h2{font-size:19px;margin:0}.profile-row{display:grid;grid-template-columns:1.4fr 1fr auto;align-items:end;gap:12px}.profile-field{display:grid;gap:6px;min-width:0}.profile-field label{font-weight:800;color:#506482;font-size:14px}.profile-field input{min-width:0;border:1px solid #cedbf1;border-radius:12px;min-height:46px;padding:10px 12px;font:17px system-ui,sans-serif;color:#243654}.profile-card p{margin:0;font-size:14px;color:#5b6c87}.profile-preview{font-weight:850;color:#16825b!important}.voice-actions #offlinePrepare{background:#e6f7ec;border:1px solid #b6e5c8;color:#1d704b;font-weight:850}.voice-download{font-variant-numeric:tabular-nums}.child-greeting{margin:0 0 14px;color:#4164ba;font-weight:850;font-size:20px}.child-greeting:empty{display:none}@media(max-width:650px){.profile-row{grid-template-columns:1fr}.profile-row button{width:100%}.profile-card{padding:14px}.profile-card h2{font-size:17px}}
 </style>
 </head>
 <body>
@@ -60,7 +62,7 @@
 </section>
 <section id="questionsView" class="view" hidden>
 <div class="activity-top"><div><h1>Question &amp; Answer</h1><p>Listen and answer in a complete sentence. Use a mouse side button or Right Arrow for the next question.</p></div><div class="question-toolbar"><div class="quiz-score"><b id="questionCount">1 / 1</b><span>Question</span></div><button class="play next-top" type="button" id="questionNextTop">Next question →</button></div></div>
-<div class="family-hint" id="familyHint">A parent can set up family questions in <button type="button" class="inline-link" data-view="master">Master Setup</button>.</div>
+<p class="child-greeting" id="childGreeting"></p><div class="family-hint" id="familyHint">A parent can set up family questions in <button type="button" class="inline-link" data-view="master">Master Setup</button>.</div>
 <div class="activity-card questions-card">
 <div class="activity-image" id="questionPicture"><div class="activity-art"><div class="sprite" id="questionSprite" role="img" aria-label="Question picture"></div><div class="emoji" id="questionEmoji" role="img" aria-label="Question picture"></div><img class="custom-art" id="questionCustom" alt="Question picture" hidden></div></div>
 <div class="activity-content">
@@ -72,12 +74,15 @@
 <p class="feedback" id="answerFeedback" aria-live="polite">Try saying the answer.</p>
 <div class="answer-reveal" id="answerReveal" hidden><span>Complete answer</span><strong id="answerText"></strong></div>
 <div class="answer-buttons"><button class="secondary" id="hearAnswer">🔊 Hear answer</button><button class="play" id="questionNext">Next question</button></div>
-<details class="voice-setup" id="voiceSetup" open><summary>🎙 Voice setup &amp; microphone help</summary><p id="micNote" role="status">Checking private on-device voice recognition…</p><div class="voice-actions"><button class="secondary" type="button" id="prepareVoice" hidden>Download English voice pack</button><button class="secondary" type="button" id="checkVoice">Check device again</button></div><p id="offlineKeyboard" hidden>On a phone without private browser voice recognition, type the answer or use your own keyboard's offline speech-to-text only if you have verified it works with Wi-Fi and mobile data off. Matching text is checked automatically.</p><div class="parent-controls"><p>If automatic recognition is unavailable, an adult can listen to the child's spoken answer and mark it correct.</p><button class="secondary" type="button" id="parentCorrect">Parent: mark answer correct</button></div></details>
+<details class="voice-setup" id="voiceSetup" open><summary>🎙 Voice setup &amp; microphone help</summary><p id="micNote" role="status">Checking private on-device voice recognition…</p><div class="voice-actions"><button class="secondary" type="button" id="offlinePrepare" hidden>Set up Android / offline voice (≈47 MB)</button><button class="secondary" type="button" id="prepareVoice" hidden>Download browser English voice pack</button><button class="secondary" type="button" id="checkVoice">Check device again</button><button class="secondary" type="button" id="testOffline" hidden>Test offline speech model</button></div><p id="offlineKeyboard" hidden>Android / offline voice downloads an English recognition model once, then recognises speech on this device. Model files may be downloaded again if browser storage is cleared. Your microphone audio and recognised answers are not uploaded. You may also type an answer.</p><div class="parent-controls"><p>If automatic recognition is unavailable, an adult can listen to the child's spoken answer and mark it correct.</p><button class="secondary" type="button" id="parentCorrect">Parent: mark answer correct</button></div></details>
 </div></div>
 </section>
 <section id="masterView" class="view" hidden>
 <div class="activity-top"><div><h1>Master Setup</h1><p>Set up family details, questions, answers and related pictures.</p></div><button type="button" class="play" id="addQuestion">+ Add question</button></div>
 <div id="masterNotice" class="family-hint" role="status">Your changes and uploaded pictures are saved on this browser only, not on the public website.</div>
+<form id="profileForm" class="profile-card">
+<h2>👋 Kid's name &amp; encouragement</h2><div class="profile-row"><div class="profile-field"><label for="kidFullName">Full name</label><input id="kidFullName" autocomplete="off" maxlength="150" placeholder="Child's full name"></div><div class="profile-field"><label for="kidPraiseName">Name for praise</label><input id="kidPraiseName" autocomplete="off" maxlength="65" placeholder="First name or nickname"></div><button class="play" type="submit">Save name</button></div><p id="praisePreview" class="profile-preview">Great job!</p><p>Saved privately in this browser. Full name is also used for “What is your name?”.</p><p id="profileStatus" role="status" aria-live="polite"></p>
+</form>
 <div class="master-layout">
 <div class="master-list" id="masterList" aria-label="Question master list"></div>
 <form id="masterForm" class="master-editor">
@@ -258,8 +263,9 @@ function checkPicture(index,button){
   if(index===quizIndex){
     quizAnswered=true;quizScore++;$('quizScore').textContent=quizScore;
     button.classList.add('right');[...$('quizChoices').children].forEach(b=>b.disabled=true);
-    $('quizFeedback').textContent='Great job! '+alphabet[index]+' is for '+lessons[index][0]+'.';$('quizFeedback').className='feedback good';
-    sayNow($('quizFeedback').textContent);
+    const message=alphabet[index]+' is for '+lessons[index][0]+'.';
+    $('quizFeedback').textContent=praiseText()+' '+message;$('quizFeedback').className='feedback good';
+    if(praiseName()&&chooseVoice(true))sayNow($('quizFeedback').textContent,true);else sayNow('Great job! '+message);
   }else{button.classList.add('wrong');button.disabled=true;$('quizFeedback').textContent='Good try! Choose another answer.';$('quizFeedback').className='feedback try';sayNow('Good try. Try again.')}
 }
 $('quizType').addEventListener('change',()=>newQuiz());
@@ -280,12 +286,34 @@ const defaultBank=[
  {id:'balls',prompt:'How many balls can you see?',answer:'Two',image:'family:7',private:false},
  {id:'apple',prompt:'What colour is this apple?',answer:'Red',image:'abc:0',private:false}
 ];
+let praiseNickname='';const profileKey='little-letters-praise-name-v1';
 let bank=defaultBank.map(q=>({...q})), qIndex=0, currentQuestion=null, editedId='', editorPhoto='', recognition=null, micApproved=false, autoListenEnabled=false, localVoiceReady=false, questionCorrect=false, textCheckTimer=0, voiceEpoch=0, recognitionTimer=0, retryTimer=0, silentRetries=0;
 function loadBank(){try{
+  praiseNickname=(localStorage.getItem(profileKey)||'').slice(0,65);
   const raw=JSON.parse(localStorage.getItem(bankKey)||'null');
   if(Array.isArray(raw))bank=raw.filter(q=>q&&typeof q.id==='string'&&typeof q.prompt==='string'&&typeof q.answer==='string'&&typeof q.image==='string').map(q=>({...q,private:!!q.private}));
   if(!localStorage.getItem('little-letters-question-order-v1')){const child=bank.findIndex(q=>q.id==='child');if(child>0)bank.unshift(bank.splice(child,1)[0]);saveBank();localStorage.setItem('little-letters-question-order-v1','1');}
 }catch{}}
+function childName(){return (bank.find(q=>q.id==='child')?.answer||'').trim();}
+function praiseName(){return praiseNickname.trim()||childName().split(/\s+/)[0]||'';}
+function praiseText(){const name=praiseName();return name?'Great job, '+name+'!':'Great job!';}
+function updateGreeting(){$('childGreeting').textContent=praiseName()?'Hello, '+praiseName()+'!':'';}
+function renderProfile(){
+  $('kidFullName').value=childName();$('kidPraiseName').value=praiseNickname||childName().split(/\s+/)[0]||'';
+  previewPraise();updateGreeting();
+}
+function previewPraise(){const name=$('kidPraiseName').value.trim()||$('kidFullName').value.trim().split(/\s+/)[0]||'';$('praisePreview').textContent=name?'Great job, '+name+'!':'Great job!';}
+for(const id of ['kidFullName','kidPraiseName'])$(id).addEventListener('input',previewPraise);
+$('profileForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=$('kidFullName').value.trim().slice(0,150);praiseNickname=$('kidPraiseName').value.trim().slice(0,65);
+  let q=bank.find(x=>x.id==='child');
+  if(!q){q={...defaultBank.find(x=>x.id==='child')};bank.unshift(q);}
+  if(q.answer!==name){q.answer=name;delete q.fullAnswer;delete q.aliases;}
+  q.private=true;
+  let ok=saveBank();try{localStorage.setItem(profileKey,praiseNickname)}catch{ok=false;}
+  renderProfile();editQuestion('child');$('profileStatus').textContent=ok?'Name saved on this device.':'Name saved for this session only.';
+});
 function sentenceEnd(text){text=String(text||'').trim();return text&& !/[.!?]$/.test(text)?text+'.':text;}
 function modelAnswer(q){
   if(!q||!q.answer.trim())return '';
@@ -334,7 +362,7 @@ function showQuestion(index,announce=true){
   if(!all.length){currentQuestion=null;$('questionCount').textContent='0 / 0';$('questionPrompt').textContent='Add a question in Master Setup';$('questionPicture').classList.remove('is-loaded');$('questionSprite').style.backgroundImage='none';$('questionCustom').hidden=true;$('questionEmoji').hidden=false;$('questionEmoji').textContent='❓';setFeedback('answerFeedback','No active questions yet.');return}
   qIndex=(index+all.length)%all.length;currentQuestion=all[qIndex];$('questionCount').textContent=(qIndex+1)+' / '+all.length;
   $('questionPrompt').textContent=currentQuestion.prompt;updateQuestionArt();setFeedback('answerFeedback','Try saying or typing your answer.');
-  if(announce)askCurrentQuestion();
+  updateGreeting();if(announce)askCurrentQuestion();
 }
 function normalize(v){return String(v).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\p{L}]+/gu,' ').trim()}
 function answerMatches(value,expected){
@@ -353,20 +381,24 @@ async function revealSentence(q,correct=false){
   const sentence=modelAnswer(q);$('answerText').textContent=sentence;$('answerReveal').hidden=false;
   const question=q;
   stopMic();stop(false);const token=runId;
-  setVoiceStage('speaking',correct?'⭐ Good job! Listen to the answer.':'Listen to the complete answer.');
-  if(correct)await speak('Good job! That is correct.',.88,token);
+  setVoiceStage('speaking',correct?'⭐ '+praiseText()+' Listen to the answer.':'Listen to the complete answer.');
+  if(correct){
+    const name=praiseName(),local=!!chooseVoice(true);
+    // Never pass a child's name to a remote speech synthesis voice.
+    await speak(name&&local?praiseText()+' That is correct.':'Great job! That is correct.',.88,token,name&&local);
+  }
   if(currentQuestion!==question||token!==runId)return;
   if(q.private&&!chooseVoice(true)){
-    setFeedback('answerFeedback',correct?'Good job! Read the complete answer below. A local English speaking voice is needed to read private names aloud.':'A local English voice is needed to read private names aloud.',correct?'good':'');
+    setFeedback('answerFeedback',correct?praiseText()+' Read the complete answer below. A local English speaking voice is needed to read private names aloud.':'A local English voice is needed to read private names aloud.',correct?'good':'');
   }else await speak(sentence,.79,token,q.private);
-  if(currentQuestion===question&&token===runId)setVoiceStage(correct?'success':'idle',correct?'⭐ Correct! Great work.':'Your turn!');
+  if(currentQuestion===question&&token===runId)setVoiceStage(correct?'success':'idle',correct?'⭐ '+praiseText()+' Correct!':'Your turn!');
 }
 function checkAnswer(value,fromVoice=false){
   if(!currentQuestion||questionCorrect)return;
   clearTimeout(textCheckTimer);
   if(!value.trim()){setFeedback('answerFeedback','Please type or speak an answer.','try');return}
   if(matchesQuestion(value,currentQuestion)){
-    questionCorrect=true;setFeedback('answerFeedback','Good job! That is correct. Say the whole sentence.','good');revealSentence(currentQuestion,true);
+    questionCorrect=true;setFeedback('answerFeedback',praiseText()+' That is correct. Say the whole sentence.','good');revealSentence(currentQuestion,true);
   }else{
     setFeedback('answerFeedback','Good try! You can try again or hear the answer.','try');
     setVoiceStage('error','Try again!');
@@ -390,7 +422,7 @@ $('hearAnswer').addEventListener('click',()=>{stopMic();if(currentQuestion)revea
 $('parentCorrect').addEventListener('click',()=>{
   if(!currentQuestion||questionCorrect)return;
   if(!confirm('Parent: Did you hear the child say the correct answer?'))return;
-  stopMic();questionCorrect=true;setFeedback('answerFeedback','Good job! Your parent checked the answer.','good');revealSentence(currentQuestion,true);
+  stopMic();questionCorrect=true;setFeedback('answerFeedback',praiseText()+' Your parent checked the answer.','good');revealSentence(currentQuestion,true);
 });
 function nextQuestion(){if(activeView==='questions'&&enabledQuestions().length)showQuestion(qIndex+1)}
 $('questionNext').addEventListener('click',nextQuestion);
@@ -416,29 +448,169 @@ const Recognition=[window.SpeechRecognition,window.webkitSpeechRecognition].find
   try{return C&&typeof C.available==='function'&&'processLocally' in new C();}catch{return false}
 });
 const localSpeechOptions={langs:['en-US'],processLocally:true};
-let localVoiceSupported=!!Recognition, voiceChecking=false;
+let localVoiceSupported=!!Recognition, voiceChecking=false, voiceEngine='none';
+const offlinePreferenceKey='little-letters-offline-voice-v1';
+const offlineSupported=!!(window.isSecureContext&&window.WebAssembly&&window.Worker&&navigator.mediaDevices?.getUserMedia&&(window.AudioContext||window.webkitAudioContext));
+let offlineModel=null,offlineLoading=null,offlineContext=null;
+function loadOfflineScript(){
+  if(window.Vosk?.Model)return Promise.resolve();
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');script.src=new URL('voice/vosk.js',location.href).href;script.async=true;script.integrity='sha256-KVBFFVJul09MsFPPCIEcTeX7KnQAfApalX21DqqNXQw=';
+    script.onload=()=>window.Vosk?.Model?resolve():reject(new Error('Voice engine could not load.'));
+    script.onerror=()=>{script.remove();reject(new Error('Voice engine files unavailable.'))};document.head.appendChild(script);
+  });
+}
+function prepareOfflineModel(){
+  if(offlineModel?.ready)return Promise.resolve(offlineModel);
+  if(offlineLoading)return offlineLoading;
+  offlineLoading=(async()=>{
+    await loadOfflineScript();
+    const url=new URL('voice/model-en-us-0.15.tar.gz',location.href).href;
+    const model=new window.Vosk.Model(url,-2);
+    return await new Promise((resolve,reject)=>{
+      let settled=false;
+      const timer=setTimeout(()=>fail(new Error('Model download timed out.')),240000);
+      function fail(error){if(settled)return;settled=true;clearTimeout(timer);try{model.terminate()}catch{}reject(error);}
+      model.on('load',event=>{if(settled)return;if(event.result&&model.ready){settled=true;clearTimeout(timer);offlineModel=model;resolve(model);}else fail(new Error('Model could not load.'));});
+      model.on('error',()=>fail(new Error('Model could not load.')));
+    });
+  })().finally(()=>offlineLoading=null);
+  return offlineLoading;
+}
+function getOfflineContext(){
+  const C=window.AudioContext||window.webkitAudioContext;
+  if(!offlineContext||offlineContext.state==='closed'){
+    try{offlineContext=new C({sampleRate:16000})}catch{offlineContext=new C()}
+  }
+  return offlineContext;
+}
+// The microphone's audio buffers are passed only to the bundled Vosk WebAssembly worker.
+// No fetch, MediaRecorder upload, cloud speech API, or server receives audio or transcripts.
+class OfflineRecognition{
+  constructor(){this.processLocally=true;this.ended=false;this.started=false;this.stream=null;this.recognizer=null;}
+  start(){
+    if(!offlineModel?.ready||this.processLocally!==true)throw new Error('Offline model not ready');
+    this.started=true;
+    let ctx;
+    try{ctx=getOfflineContext();}catch{this.fail('audio-capture');return;}
+    // Resume audio and request the microphone from the parent's click on first use.
+    const resume=Promise.race([ctx.resume(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Audio is paused')),3000))]);
+    const pending=navigator.mediaDevices.getUserMedia({video:false,audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(stream=>{
+      if(this.ended)stream.getTracks().forEach(track=>track.stop());else this.stream=stream;
+      return stream;
+    });
+    Promise.allSettled([resume,pending]).then(results=>{
+      const media=results[1];
+      if(media.status!=='fulfilled'){if(!this.ended)this.fail(media.reason?.name==='NotAllowedError'?'not-allowed':'audio-capture');return;}
+      const stream=media.value;
+      if(this.ended){stream.getTracks().forEach(t=>t.stop());return;}
+      if(results[0].status==='rejected'||ctx.state!=='running'){stream.getTracks().forEach(t=>t.stop());this.fail('audio-capture');return;}
+      this.stream=stream;
+      try{
+        this.recognizer=new offlineModel.KaldiRecognizer(ctx.sampleRate);
+        // Use an open vocabulary, not a grammar containing only the correct answer.
+        // No correct answer is guessed from silence or forced into the transcript.
+        this.recognizer.setWords(true);
+        this.recognizer.on('partialresult',m=>{if(this.ended)return;const t=String(m.result?.partial||'').trim();if(t){this.onspeechstart?.();this.emit(t,false);}});
+        this.recognizer.on('result',m=>{if(this.ended)return;const t=String(m.result?.text||'').trim();if(!t)return;this.emit(t,true);});
+        this.recognizer.on('error',()=>this.fail('language-not-supported'));
+        this.source=ctx.createMediaStreamSource(stream);this.node=ctx.createScriptProcessor(4096,1,1);this.gain=ctx.createGain();this.gain.gain.value=0;
+        this.node.onaudioprocess=e=>{if(!this.ended&&this.recognizer){try{this.recognizer.acceptWaveform(e.inputBuffer)}catch{this.fail('audio-capture')}}};
+        this.source.connect(this.node);this.node.connect(this.gain);this.gain.connect(ctx.destination);
+        this.onstart?.();this.onaudiostart?.();
+      }catch{this.fail('audio-capture');}
+    }).catch(()=>this.fail('audio-capture'));
+  }
+  emit(text,final){
+    if(this.ended)return;const result=[{transcript:text}];result.isFinal=final;this.onresult?.({results:[result],resultIndex:0});
+  }
+  cleanup(){
+    if(this.node){this.node.onaudioprocess=null;try{this.node.disconnect()}catch{}}
+    try{this.source?.disconnect()}catch{}try{this.gain?.disconnect()}catch{}
+    this.stream?.getTracks().forEach(track=>track.stop());this.stream=null;
+    try{this.recognizer?.remove()}catch{}this.recognizer=null;
+  }
+  fail(code){if(this.ended)return;this.ended=true;this.cleanup();this.onerror?.({error:code});setTimeout(()=>this.onend?.(),0);}
+  stop(){if(this.ended)return;this.ended=true;this.cleanup();setTimeout(()=>this.onend?.(),0);}
+  abort(){this.stop();}
+}
+async function testOfflineSpeech(){
+  if(!offlineModel?.ready||voiceChecking)return;
+  stopMic();stop(false);$('testOffline').disabled=true;
+  setVoiceStage('idle','Testing the offline model with a built-in sample…');
+  let rec=null,timer=0;
+  try{
+    const response=await fetch(new URL('voice/test-sample-pcm.txt',location.href));
+    if(!response.ok)throw Error('Sample unavailable');
+    const bytes=Uint8Array.from(atob((await response.text()).trim()),c=>c.charCodeAt(0));
+    const view=new DataView(bytes.buffer),samples=new Float32Array(bytes.byteLength/2);
+    for(let i=0;i<samples.length;i++)samples[i]=view.getInt16(i*2,true)/32768;
+    rec=new offlineModel.KaldiRecognizer(16000);
+    const transcript=await new Promise((resolve,reject)=>{
+      const parts=[];let done=false;
+      const finish=()=>{if(done)return;done=true;resolve(parts.join(' ').trim());};
+      rec.on('result',event=>{const t=String(event.result?.text||'').trim();if(t)parts.push(t);if(parts.length)finish();});
+      rec.on('error',()=>reject(new Error('Model processing failed')));
+      timer=setTimeout(finish,12000);
+      for(let offset=0;offset<samples.length;offset+=4096)rec.acceptWaveformFloat(samples.slice(offset,offset+4096),16000);
+      rec.retrieveFinalResult();
+    });
+    if(transcript&&normalize(transcript).includes('red apple'))setVoiceStage('success','Offline model test passed: heard “'+transcript+'”.');
+    else if(transcript)setVoiceStage('idle','Offline model processed the sample: “'+transcript+'”. Expected: red apple.');
+    else setVoiceStage('error','Offline model did not recognise the sample. Try again.');
+  }catch{setVoiceStage('error','Offline model test could not finish.');}
+  finally{clearTimeout(timer);try{rec?.remove()}catch{}$('testOffline').disabled=false;}
+}
+$('testOffline').addEventListener('click',testOfflineSpeech);
+async function prepareOffline(confirmation=true){
+  if(!offlineSupported||voiceChecking)return;
+  if(confirmation&&!confirm('Set up offline English voice? About 47 MB of model and engine files will download from this website. Your microphone audio and answers will stay on this device.'))return;
+  stopMic();voiceChecking=true;
+  updateLocalVoiceStatus('Preparing offline English voice… First-time setup may take a few minutes. Please keep this page open.');
+  try{
+    await prepareOfflineModel();
+    localVoiceReady=true;voiceEngine='offline';
+    try{localStorage.setItem(offlinePreferenceKey,'ready')}catch{}
+    voiceChecking=false;updateLocalVoiceStatus('Offline English voice is ready! Tap Auto listen and allow the microphone. Recognition runs on this device.');
+    setVoiceStage('idle','Voice ready! Tap Auto listen or Speak answer.');
+  }catch{
+    voiceChecking=false;localVoiceReady=false;voiceEngine='none';autoListenEnabled=false;updateAutoListen();
+    updateLocalVoiceStatus('Offline model could not load. Check internet/storage and try Set up Android / offline voice again.');
+    setVoiceStage('error','Voice setup not finished.');
+  }
+}
+function resumeOfflinePreference(){
+  try{if(!localVoiceReady&&!voiceChecking&&offlineSupported&&localStorage.getItem(offlinePreferenceKey)==='ready')prepareOffline(false);}catch{}
+}
+$('offlinePrepare').addEventListener('click',()=>prepareOffline(true));
 function updateLocalVoiceStatus(message,canPrepare=false){
   // Keep the microphone button actionable even without a pack: it explains setup.
   $('mic').disabled=voiceChecking;
   $('autoListen').disabled=voiceChecking;
   $('prepareVoice').hidden=!canPrepare;$('prepareVoice').disabled=voiceChecking;
   $('checkVoice').disabled=voiceChecking;
+  $('offlinePrepare').hidden=!offlineSupported||voiceEngine==='offline'&&localVoiceReady;
+  $('offlinePrepare').disabled=voiceChecking;
+  $('testOffline').hidden=voiceEngine!=='offline'||!localVoiceReady;
+  $('testOffline').disabled=voiceChecking;
+  $('offlinePrepare').textContent=voiceChecking?'Preparing voice…':'Set up Android / offline voice (≈47 MB)';
   $('offlineKeyboard').hidden=localVoiceReady;
   $('micNote').textContent=message;
   if(!localVoiceReady)$('voiceSetup').open=true;
 }
 async function checkLocalVoice(){
   if(voiceChecking)return;
-  localVoiceReady=false;voiceChecking=true;
+  if(offlineModel?.ready){localVoiceReady=true;voiceEngine='offline';updateLocalVoiceStatus('Offline English voice is ready on this device. Tap Auto listen.');return}
+  localVoiceReady=false;voiceEngine='none';voiceChecking=true;
   updateLocalVoiceStatus('Checking your device for private English speech recognition…');
   let message='',canPrepare=false;
   try{
-    if(!localVoiceSupported)message='This browser cannot recognise speech privately yet. On Windows, update Chrome or Edge and try again. On Android, use text or parent-assisted practice below.';
+    if(!localVoiceSupported)message=offlineSupported?'Android / mobile browser: set up offline English voice below for automatic spoken answers.':'This device cannot run private voice recognition. Type an answer or ask a parent to check it.';
     else if(!window.isSecureContext)message='Voice needs the secure HTTPS website.';
     else{
       const status=await Recognition.available(localSpeechOptions);
       if(status==='available'){
-        localVoiceReady=true;message='English speech recognition is ready on this device. Tap Auto listen or Speak answer and allow the microphone.';
+        localVoiceReady=true;voiceEngine='native';message='English speech recognition is ready on this device. Tap Auto listen or Speak answer and allow the microphone.';
       }else if(status==='downloadable'||status==='downloading'){
         canPrepare=typeof Recognition.install==='function';
         message=status==='downloading'?'English voice pack is downloading. Check again when ready.':'Download the English voice pack once to enable private voice answers.';
@@ -449,6 +621,7 @@ async function checkLocalVoice(){
     voiceChecking=false;
     if(!localVoiceReady){autoListenEnabled=false;updateAutoListen();stopMic();}
     updateLocalVoiceStatus(message,canPrepare);
+    if(activeView==='questions')resumeOfflinePreference();
   }
 }
 $('checkVoice').addEventListener('click',()=>{stopMic();checkLocalVoice()});
@@ -476,7 +649,7 @@ async function speakAndAutoListen(text){
   stopMic();clearTimeout(textCheckTimer);$('heardNote').hidden=true;
   const question=currentQuestion,epoch=voiceEpoch;
   setVoiceStage('speaking','🔊 Listen to the question…');
-  const reading=sayNow(text),spokenRun=runId;
+  const reading=sayNow(text,text===question?.prompt&&question.private&&!defaultBank.some(d=>d.prompt===text)),spokenRun=runId;
   await reading;await delay(500);
   if(autoListenEnabled&&micApproved&&currentQuestion===question&&activeView==='questions'&&runId===spokenRun&&voiceEpoch===epoch&&!recognition&&!questionCorrect)startListening();
 }
@@ -486,7 +659,7 @@ function askCurrentQuestion(){
   if(autoListenEnabled)speakAndAutoListen(currentQuestion.prompt);
   else{
     stopMic();setVoiceStage('speaking','🔊 Listen to the question…');
-    const q=currentQuestion,p=sayNow(q.prompt),token=runId;
+    const q=currentQuestion,p=sayNow(q.prompt,q.private&&!defaultBank.some(d=>d.prompt===q.prompt)),token=runId;
     p.then(()=>{if(currentQuestion===q&&runId===token&&!recognition)setVoiceStage('idle','Your turn! Speak or type the answer.');});
   }
 }
@@ -496,12 +669,12 @@ function retryAfterSilence(epoch,q){
   retryTimer=setTimeout(()=>{retryTimer=0;if(voiceEpoch===epoch&&currentQuestion===q&&activeView==='questions'&&!document.hidden&&!recognition)startListening();},950);
 }
 function startListening(){
-  if(!currentQuestion||!localVoiceReady||!micApproved||!localVoiceSupported||activeView!=='questions'||document.hidden)return;
+  if(!currentQuestion||!localVoiceReady||!micApproved||(voiceEngine!=='offline'&&!localVoiceSupported)||activeView!=='questions'||document.hidden)return;
   if(recognition)return;
   clearTimeout(textCheckTimer);clearTimeout(retryTimer);retryTimer=0;
   stop(false);let r;
   try{
-    r=new Recognition();
+    r=voiceEngine==='offline'?new OfflineRecognition():new Recognition();
     if(!('processLocally' in r))throw new Error('Local speech unsupported');
     r.processLocally=true;
     if(r.processLocally!==true)throw new Error('Local speech unavailable');
@@ -587,7 +760,7 @@ $('autoListen').addEventListener('click',()=>{
   $('voiceSetup').open=false;silentRetries=0;questionCorrect=false;startListening();
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopMic();stop(false);setVoiceStage('idle','Paused. Tap Hear question to continue.');}});
-window.addEventListener('pagehide',stopMic);
+window.addEventListener('pagehide',()=>{stopMic();try{offlineContext?.close()}catch{}});
 // Master setup: every question, answer and picture is editable, with local-only photo uploads.
 const pictureOptions=[...genericArt.map((a,i)=>['family:'+i,a[0]]),...lessons.map((a,i)=>['abc:'+i,alphabet[i]+' – '+a[0]])];
 function previewEditor(){const selected=$('editImage').value;renderArt(selected,'masterPicture','masterSprite','masterEmoji','masterCustom',selected==='upload'?editorPhoto:'','Related picture preview')}
@@ -613,7 +786,7 @@ function editQuestion(id){
   if(!$('editImage').value)$('editImage').value='family:3';
   $('editPrivate').checked=q?.private??true;$('imageFile').value='';$('deleteQuestion').disabled=!q;setFeedback('editorFeedback','');previewEditor();renderMaster();
 }
-function showMaster(){renderMaster();if(!editedId||!bank.find(q=>q.id===editedId))editQuestion(bank[0]?.id||'');else previewEditor();}
+function showMaster(){renderProfile();renderMaster();if(!editedId||!bank.find(q=>q.id===editedId))editQuestion(bank[0]?.id||'');else previewEditor();}
 $('editImage').addEventListener('change',previewEditor);
 $('addQuestion').addEventListener('click',()=>{editQuestion('');$('editQuestion').focus()});
 $('imageFile').addEventListener('change',e=>{
@@ -634,11 +807,11 @@ $('masterForm').addEventListener('submit',e=>{
   const q={id,prompt,answer,image,private:$('editPrivate').checked,fullAnswer:$('editFullAnswer').value.trim(),aliases:$('editAliases').value.split(/\n/).map(v=>v.trim()).filter(Boolean).slice(0,12)};
   if(image==='upload')q.photo=editorPhoto;
   const index=bank.findIndex(x=>x.id===id);if(index<0)bank.push(q);else bank[index]=q;
-  moveQuestion(id,$('editOrder').value);const ok=saveBank();editedId=id;editQuestion(id);setFeedback('editorFeedback',ok?'Question saved on this device.':'Updated for this session; browser storage is full or unavailable.',ok?'good':'try');
+  moveQuestion(id,$('editOrder').value);const ok=saveBank();editedId=id;editQuestion(id);if(id==='child')renderProfile();setFeedback('editorFeedback',ok?'Question saved on this device.':'Updated for this session; browser storage is full or unavailable.',ok?'good':'try');
 });
 $('deleteQuestion').addEventListener('click',()=>{
   if(!editedId||!confirm('Delete this question from your master setup?'))return;
-  bank=bank.filter(q=>q.id!==editedId);saveBank();editedId='';editQuestion(bank[0]?.id||'');
+  bank=bank.filter(q=>q.id!==editedId);saveBank();editedId='';editQuestion(bank[0]?.id||'');renderProfile();
 });
 function switchView(view,announce=true){
   if(!['learn','quiz','questions','master'].includes(view))return;
@@ -648,7 +821,7 @@ function switchView(view,announce=true){
   $('reset').hidden=view!=='learn';
   if(view==='learn'){$('status').textContent='Tap Hear & spell to start.';refreshArt();}
   if(view==='quiz')newQuiz(announce);
-  if(view==='questions')showQuestion(0,announce);
+  if(view==='questions'){showQuestion(0,announce);resumeOfflinePreference();}
   if(view==='master')showMaster();
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
@@ -665,6 +838,7 @@ function applyPrivateSetup(){
         const next=data[key].trim().slice(0,150);if(q.answer!==next){delete q.fullAnswer;delete q.aliases;}q.answer=next;
       }
     }
+    if(typeof data.praise==='string'){praiseNickname=data.praise.trim().slice(0,65);try{localStorage.setItem(profileKey,praiseNickname)}catch{}}
     const saved=saveBank();history.replaceState(null,'',location.pathname+location.search);
     switchView('master',false);editQuestion(bank.find(q=>q.id==='child')?.id||bank[0]?.id||'');
     $('masterNotice').textContent=saved?'Family details loaded privately on this device. You can review or edit the questions below.':'Family details loaded for this session only. Browser storage is unavailable.';
