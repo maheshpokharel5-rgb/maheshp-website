@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f1f8ff">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oOpPbbY4K/hJAFYBgSj1yaeY7XJeUPSoB2qgrn9mdZo=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Cc0D9mvj/ULeD7g0xk9//STQZBmssAwKQDVqYR2j4W8=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Learn the English alphabet with colorful pictures, spoken words and slow, highlighted spelling.">
 <title>Little Letters · Learn ABC</title>
 <style>
@@ -452,7 +452,7 @@ const localSpeechOptions={langs:['en-US'],processLocally:true};
 let localVoiceSupported=!!Recognition, voiceChecking=false, voiceEngine='none';
 const offlinePreferenceKey='little-letters-offline-voice-v1';
 const offlineSupported=!!(window.isSecureContext&&window.WebAssembly&&window.Worker&&navigator.mediaDevices?.getUserMedia&&(window.AudioContext||window.webkitAudioContext));
-let offlineModel=null,offlineLoading=null,offlineContext=null;
+let offlineModel=null,offlineLoading=null,offlineContext=null,offlineWorkletContext=null;
 function loadOfflineScript(){
   if(window.Vosk?.Model)return Promise.resolve();
   return new Promise((resolve,reject)=>{
@@ -481,14 +481,42 @@ function prepareOfflineModel(){
 function getOfflineContext(){
   const C=window.AudioContext||window.webkitAudioContext;
   if(!offlineContext||offlineContext.state==='closed'){
-    try{offlineContext=new C({sampleRate:16000})}catch{offlineContext=new C()}
+    offlineContext=new C();
   }
   return offlineContext;
 }
 // The microphone's audio buffers are passed only to the bundled Vosk WebAssembly worker.
 // No fetch, MediaRecorder upload, cloud speech API, or server receives audio or transcripts.
 class OfflineRecognition{
-  constructor(){this.processLocally=true;this.ended=false;this.started=false;this.stream=null;this.recognizer=null;}
+  constructor(){this.processLocally=true;this.ended=false;this.started=false;this.stream=null;this.recognizer=null;this.resampleFill=0;this.resampleSum=0;this.speechFrames=0;this.quietFrames=0;this.partial='';this.flushing=false;}
+  // Resample the device's usual native 44.1/48 kHz clock to the model's 16 kHz.
+  // A weighted averaging filter preserves timing and avoids mismatched audio contexts.
+  to16k(input,rate){
+    if(rate===16000)return new Float32Array(input);
+    const ratio=rate/16000,out=[];
+    for(let i=0;i<input.length;i++){
+      let left=1;
+      while(left>1e-7){
+        const weight=Math.min(left,ratio-this.resampleFill);
+        this.resampleSum+=input[i]*weight;this.resampleFill+=weight;left-=weight;
+        if(this.resampleFill>=ratio-1e-7){out.push(this.resampleSum/ratio);this.resampleFill=0;this.resampleSum=0;}
+      }
+    }
+    return Float32Array.from(out);
+  }
+  acceptChunk(samples,rate){
+    if(this.ended||this.flushing||!this.recognizer||!samples.length)return;
+    const data=this.to16k(samples,rate);if(!data.length)return;
+    let total=0;for(const value of data)total+=value*value;
+    const rms=Math.sqrt(total/data.length);
+    if(rms>.008){this.speechFrames+=data.length;this.quietFrames=0;}else if(this.speechFrames>0)this.quietFrames+=data.length;
+    try{
+      this.recognizer.acceptWaveformFloat(data,16000);
+      if(this.speechFrames>2400&&this.quietFrames>22400){
+        this.flushing=true;this.recognizer.retrieveFinalResult();
+      }
+    }catch{this.fail('audio-capture')}
+  }
   start(){
     if(!offlineModel?.ready||this.processLocally!==true)throw new Error('Offline model not ready');
     this.started=true;
@@ -496,11 +524,11 @@ class OfflineRecognition{
     try{ctx=getOfflineContext();}catch{this.fail('audio-capture');return;}
     // Resume audio and request the microphone from the parent's click on first use.
     const resume=Promise.race([ctx.resume(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Audio is paused')),3000))]);
-    const pending=navigator.mediaDevices.getUserMedia({video:false,audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(stream=>{
+    const pending=navigator.mediaDevices.getUserMedia({video:false,audio:{channelCount:1,echoCancellation:false,noiseSuppression:true,autoGainControl:true}}).then(stream=>{
       if(this.ended)stream.getTracks().forEach(track=>track.stop());else this.stream=stream;
       return stream;
     });
-    Promise.allSettled([resume,pending]).then(results=>{
+    Promise.allSettled([resume,pending]).then(async results=>{
       const media=results[1];
       if(media.status!=='fulfilled'){if(!this.ended)this.fail(media.reason?.name==='NotAllowedError'?'not-allowed':'audio-capture');return;}
       const stream=media.value;
@@ -508,16 +536,29 @@ class OfflineRecognition{
       if(results[0].status==='rejected'||ctx.state!=='running'){stream.getTracks().forEach(t=>t.stop());this.fail('audio-capture');return;}
       this.stream=stream;
       try{
-        this.recognizer=new offlineModel.KaldiRecognizer(ctx.sampleRate);
+        this.recognizer=new offlineModel.KaldiRecognizer(16000);
         // Use an open vocabulary, not a grammar containing only the correct answer.
         // No correct answer is guessed from silence or forced into the transcript.
         this.recognizer.setWords(true);
-        this.recognizer.on('partialresult',m=>{if(this.ended)return;const t=String(m.result?.partial||'').trim();if(t){this.onspeechstart?.();this.emit(t,false);}});
-        this.recognizer.on('result',m=>{if(this.ended)return;const t=String(m.result?.text||'').trim();if(!t)return;this.emit(t,true);});
+        this.recognizer.on('partialresult',m=>{if(this.ended)return;const t=String(m.result?.partial||'').trim();if(t){this.partial=t;this.onspeechstart?.();this.emit(t,false);}});
+        this.recognizer.on('result',m=>{if(this.ended)return;const t=String(m.result?.text||'').trim();if(!t){this.flushing=false;this.speechFrames=0;this.quietFrames=0;return;}this.emit(t,true);});
         this.recognizer.on('error',()=>this.fail('language-not-supported'));
-        this.source=ctx.createMediaStreamSource(stream);this.node=ctx.createScriptProcessor(4096,1,1);this.gain=ctx.createGain();this.gain.gain.value=0;
-        this.node.onaudioprocess=e=>{if(!this.ended&&this.recognizer){try{this.recognizer.acceptWaveform(e.inputBuffer)}catch{this.fail('audio-capture')}}};
-        this.source.connect(this.node);this.node.connect(this.gain);this.gain.connect(ctx.destination);
+        this.source=ctx.createMediaStreamSource(stream);
+        // Modern Android Chrome uses AudioWorklet; keep a local ScriptProcessor fallback for older browsers.
+        if(ctx.audioWorklet&&window.AudioWorkletNode){
+          try{
+            if(offlineWorkletContext!==ctx){await ctx.audioWorklet.addModule(new URL('voice/pcm-worklet.js',location.href).href);offlineWorkletContext=ctx;}
+            if(this.ended)return;
+            this.node=new window.AudioWorkletNode(ctx,'kids-pcm',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1],channelCount:1});
+            this.node.port.onmessage=e=>this.acceptChunk(e.data,ctx.sampleRate);
+            this.source.connect(this.node);this.node.connect(ctx.destination);
+          }catch{if(this.ended)return;try{this.node?.disconnect()}catch{}this.node=null;}
+        }
+        if(!this.node){
+          this.node=ctx.createScriptProcessor(4096,1,1);
+          this.node.onaudioprocess=e=>{this.acceptChunk(e.inputBuffer.getChannelData(0),e.inputBuffer.sampleRate);e.outputBuffer.getChannelData(0).fill(0);};
+          this.source.connect(this.node);this.node.connect(ctx.destination);
+        }
         this.onstart?.();this.onaudiostart?.();
       }catch{this.fail('audio-capture');}
     }).catch(()=>this.fail('audio-capture'));
@@ -526,7 +567,7 @@ class OfflineRecognition{
     if(this.ended)return;const result=[{transcript:text}];result.isFinal=final;this.onresult?.({results:[result],resultIndex:0});
   }
   cleanup(){
-    if(this.node){this.node.onaudioprocess=null;try{this.node.disconnect()}catch{}}
+    if(this.node){this.node.onaudioprocess=null;if(this.node.port){this.node.port.onmessage=null;try{this.node.port.close()}catch{}}try{this.node.disconnect()}catch{}}
     try{this.source?.disconnect()}catch{}try{this.gain?.disconnect()}catch{}
     this.stream?.getTracks().forEach(track=>track.stop());this.stream=null;
     try{this.recognizer?.remove()}catch{}this.recognizer=null;
