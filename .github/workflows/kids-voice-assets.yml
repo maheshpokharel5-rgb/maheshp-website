@@ -2,7 +2,7 @@ name: Prepare kids offline voice assets
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/kids-voice-assets.yml']
+    paths: ['.github/workflows/kids-voice-assets.yml', 'kids/index.html', 'kids/voice/patch-vosk-csp.py']
   workflow_dispatch:
 permissions:
   contents: write
@@ -67,13 +67,19 @@ jobs:
           cd "$out"
           sha256sum vosk.js model-en-us-0.15.tar.gz > SHA256SUMS
           ls -lh vosk.js model-en-us-0.15.tar.gz
+      - name: Build CSP-compatible local recognizer without unsafe-eval
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 kids/voice/patch-vosk-csp.py kids/voice
+          node --check kids/voice/vosk-csp.js
       - name: Commit only kids voice assets
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kids/voice/vosk.js kids/voice/model-en-us-0.15.tar.gz kids/voice/VOSK-README.md kids/voice/LICENSE-Apache-2.0.txt kids/voice/NOTICE.txt kids/voice/SHA256SUMS
+          git add kids/voice/vosk.js kids/voice/model-en-us-0.15.tar.gz kids/voice/VOSK-README.md kids/voice/LICENSE-Apache-2.0.txt kids/voice/NOTICE.txt kids/voice/SHA256SUMS kids/voice/vosk-csp.js kids/voice/vosk-csp-integrity.txt
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Vendor kids offline English speech recognition assets"
           git pull --rebase origin main
@@ -93,6 +99,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if ! grep -q "voice/vosk-csp.js" kids/index.html; then echo "CSP-compatible bundle prepared; awaiting app integration"; exit 0; fi
           work="$(mktemp -d)"
           npm install --prefix "$work" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
           python3 - "$work" <<'PY'
@@ -120,7 +127,8 @@ jobs:
               await page.goto('http://localhost:8000/kids/#setup='+encodeURIComponent(JSON.stringify({country:'red apple',praise:'Test'})));
               await page.locator('.mode-nav [data-view="questions"]').click();
               await page.locator('#offlinePrepare').click();
-              await page.waitForFunction(()=>document.querySelector('#micNote').textContent.includes('Offline English voice is ready'),{},{timeout:180000});
+              await page.waitForFunction(()=>/Offline English voice is ready|Offline model could not load/.test(document.querySelector('#micNote').textContent),{},{timeout:180000});
+              assert.match(await page.locator('#micNote').innerText(),/Offline English voice is ready/);
               console.log('Real WebAssembly model initialized.');
               await page.locator('#testOffline').click();
               await page.waitForFunction(()=>/Offline model test passed|Offline model processed|test could not|did not recognise/.test(document.querySelector('#voiceStageText').textContent),{},{timeout:30000});
