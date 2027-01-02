@@ -1,0 +1,79 @@
+name: Prepare kids offline voice assets
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/kids-voice-assets.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kids-voice-assets
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download pinned browser recognizer and official model
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          out="$GITHUB_WORKSPACE/kids/voice"
+          mkdir -p "$out"
+          cd "$work"
+          npm pack vosk-browser@0.0.8 --ignore-scripts --registry=https://registry.npmjs.org
+          tar -xOf vosk-browser-0.0.8.tgz package/dist/vosk.js > "$out/vosk.js"
+          tar -xOf vosk-browser-0.0.8.tgz package/README.md > "$out/VOSK-README.md"
+          node --check "$out/vosk.js"
+          curl --fail --location --retry 3 --max-time 240 -o model.zip https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+          python - "$out" <<'PY'
+          import pathlib, zipfile, tarfile, sys, shutil
+          root = pathlib.Path(sys.argv[1])
+          base = pathlib.Path("unpack/model")
+          base.mkdir(parents=True)
+          with zipfile.ZipFile("model.zip") as z:
+              for info in z.infolist():
+                  name = pathlib.PurePosixPath(info.filename)
+                  if name.is_absolute() or ".." in name.parts or not name.parts or name.parts[0] != "vosk-model-small-en-us-0.15":
+                      raise ValueError("Unexpected ZIP path")
+                  if info.is_dir() or len(name.parts) < 2:
+                      continue
+                  target = base.joinpath(*name.parts[1:])
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(info) as src, target.open("wb") as dst:
+                      shutil.copyfileobj(src, dst)
+          for required in ("am/final.mdl", "conf/model.conf", "conf/mfcc.conf", "graph/HCLr.fst", "graph/Gr.fst"):
+              if not (base / required).is_file():
+                  raise ValueError("Invalid model archive: " + required)
+          with tarfile.open(root / "model-en-us-0.15.tar.gz", "w:gz", format=tarfile.PAX_FORMAT) as tar:
+              tar.add(base, arcname="model")
+          assert 30_000_000 < (root / "model-en-us-0.15.tar.gz").stat().st_size < 70_000_000
+          PY
+          curl --fail --location --retry 3 -o "$out/LICENSE-Apache-2.0.txt" https://www.apache.org/licenses/LICENSE-2.0.txt
+          cat > "$out/NOTICE.txt" <<'NOTICE'
+          Vosk Browser 0.0.8 — Ciaran O'Reilly and contributors, Apache-2.0.
+          https://github.com/ccoreilly/vosk-browser
+          Official English model vosk-model-small-en-us-0.15 — Alpha Cephei, Apache-2.0.
+          https://alphacephei.com/vosk/models
+          Original model files are unchanged; only the archive format is repackaged.
+          NOTICE
+          cd "$out"
+          sha256sum vosk.js model-en-us-0.15.tar.gz > SHA256SUMS
+          ls -lh vosk.js model-en-us-0.15.tar.gz
+      - name: Commit only kids voice assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kids/voice/vosk.js kids/voice/model-en-us-0.15.tar.gz kids/voice/VOSK-README.md kids/voice/LICENSE-Apache-2.0.txt kids/voice/NOTICE.txt kids/voice/SHA256SUMS
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Vendor kids offline English speech recognition assets"
+          git pull --rebase origin main
+          git push origin HEAD:main
