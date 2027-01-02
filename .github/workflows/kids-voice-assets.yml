@@ -26,6 +26,7 @@ jobs:
           work="$(mktemp -d)"
           out="$GITHUB_WORKSPACE/kids/voice"
           mkdir -p "$out"
+          if [ -f "$out/SHA256SUMS" ] && (cd "$out" && sha256sum -c SHA256SUMS); then echo "Pinned offline assets already prepared"; exit 0; fi
           cd "$work"
           npm pack vosk-browser@0.0.8 --ignore-scripts --registry=https://registry.npmjs.org
           tar -xOf vosk-browser-0.0.8.tgz package/dist/vosk.js > "$out/vosk.js"
@@ -77,3 +78,61 @@ jobs:
           git commit -m "Vendor kids offline English speech recognition assets"
           git pull --rebase origin main
           git push origin HEAD:main
+  smoke:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout prepared kids software
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Test real offline speech sample and synthetic microphone
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          npm install --prefix "$work" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          python3 - "$work" <<'PY'
+          import base64, wave, pathlib, sys
+          pcm = base64.b64decode(pathlib.Path('kids/voice/test-sample-pcm.txt').read_text())
+          with wave.open(str(pathlib.Path(sys.argv[1]) / 'sample.wav'), 'wb') as f:
+              f.setnchannels(1); f.setsampwidth(2); f.setframerate(16000)
+              f.writeframes(b'\x00' * 32000 + pcm + b'\x00' * 64000)
+          PY
+          python3 -m http.server 8000 --bind 127.0.0.1 > "$work/server.log" 2>&1 &
+          export TEST_CHROME="$(command -v google-chrome || command -v chromium)"
+          export TEST_WAV="$work/sample.wav"
+          export NODE_PATH="$work/node_modules"
+          node <<'JS'
+          const { chromium } = require('playwright-core');
+          const assert = require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.TEST_CHROME,headless:true,args:['--no-sandbox','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-audio-capture='+process.env.TEST_WAV]});
+            try{
+              const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,permissions:['microphone']});
+              const page=await context.newPage();
+              page.on('console',m=>{if(m.type()==='error')console.log('Browser error:',m.text().slice(0,400))});
+              page.on('pageerror',e=>console.log('Page error:',e.message));
+              page.on('dialog',d=>d.accept());
+              await page.goto('http://localhost:8000/kids/#setup='+encodeURIComponent(JSON.stringify({country:'red apple',praise:'Test'})));
+              await page.locator('.mode-nav [data-view="questions"]').click();
+              await page.locator('#offlinePrepare').click();
+              await page.waitForFunction(()=>document.querySelector('#micNote').textContent.includes('Offline English voice is ready'),{},{timeout:180000});
+              console.log('Real WebAssembly model initialized.');
+              await page.locator('#testOffline').click();
+              await page.waitForFunction(()=>/Offline model test passed|Offline model processed|test could not|did not recognise/.test(document.querySelector('#voiceStageText').textContent),{},{timeout:30000});
+              const sample=await page.locator('#voiceStageText').innerText();
+              console.log('Real ASR sample:',sample);
+              assert.match(sample,/test passed/);
+              await page.locator('#autoListen').click();
+              await page.waitForFunction(()=>document.querySelector('#answerFeedback').textContent.includes('Great job, Test!') && !document.querySelector('#answerReveal').hidden,{},{timeout:35000});
+              assert.equal(await page.locator('#answerText').innerText(),'My country is red apple.');
+              console.log('Synthetic microphone answer recognised and praised automatically: PASS');
+              assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+              console.log('Mobile viewport layout: PASS');
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
