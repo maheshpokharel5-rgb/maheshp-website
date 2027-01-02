@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f1f8ff">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-oOpPbbY4K/hJAFYBgSj1yaeY7XJeUPSoB2qgrn9mdZo=' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Learn the English alphabet with colorful pictures, spoken words and slow, highlighted spelling.">
 <title>Little Letters · Learn ABC</title>
 <style>
@@ -274,6 +274,7 @@ $('quizRead').addEventListener('click',()=>sayNow(questionForQuiz()));
 
 // Question bank and parent-editable master. No names or personal photos are in the hosted source.
 const bankKey='little-letters-question-master-v2';
+const privateFamilyIds=new Set(['child','father','mother','brother','school']);
 const defaultBank=[
  {id:'child',prompt:'What is your name?',answer:'',image:'family:3',private:true},
  {id:'father',prompt:"What is your father's name?",answer:'',image:'family:0',private:true},
@@ -291,7 +292,7 @@ let bank=defaultBank.map(q=>({...q})), qIndex=0, currentQuestion=null, editedId=
 function loadBank(){try{
   praiseNickname=(localStorage.getItem(profileKey)||'').slice(0,65);
   const raw=JSON.parse(localStorage.getItem(bankKey)||'null');
-  if(Array.isArray(raw))bank=raw.filter(q=>q&&typeof q.id==='string'&&typeof q.prompt==='string'&&typeof q.answer==='string'&&typeof q.image==='string').map(q=>({...q,private:!!q.private}));
+  if(Array.isArray(raw))bank=raw.filter(q=>q&&typeof q.id==='string'&&typeof q.prompt==='string'&&typeof q.answer==='string'&&typeof q.image==='string').map(q=>({...q,private:privateFamilyIds.has(q.id)||!!q.private}));
   if(!localStorage.getItem('little-letters-question-order-v1')){const child=bank.findIndex(q=>q.id==='child');if(child>0)bank.unshift(bank.splice(child,1)[0]);saveBank();localStorage.setItem('little-letters-question-order-v1','1');}
 }catch{}}
 function childName(){return (bank.find(q=>q.id==='child')?.answer||'').trim();}
@@ -455,7 +456,7 @@ let offlineModel=null,offlineLoading=null,offlineContext=null;
 function loadOfflineScript(){
   if(window.Vosk?.Model)return Promise.resolve();
   return new Promise((resolve,reject)=>{
-    const script=document.createElement('script');script.src=new URL('voice/vosk.js',location.href).href;script.async=true;script.integrity='sha256-KVBFFVJul09MsFPPCIEcTeX7KnQAfApalX21DqqNXQw=';
+    const script=document.createElement('script');script.src=new URL('voice/vosk-csp.js',location.href).href;script.async=true;script.integrity='sha256-8I2uz5kDInBYpbp1ZFFXwK3MwzRLrEdBcg2YZgc2iW4=';
     script.onload=()=>window.Vosk?.Model?resolve():reject(new Error('Voice engine could not load.'));
     script.onerror=()=>{script.remove();reject(new Error('Voice engine files unavailable.'))};document.head.appendChild(script);
   });
@@ -470,7 +471,7 @@ function prepareOfflineModel(){
     return await new Promise((resolve,reject)=>{
       let settled=false;
       const timer=setTimeout(()=>fail(new Error('Model download timed out.')),240000);
-      function fail(error){if(settled)return;settled=true;clearTimeout(timer);try{model.terminate()}catch{}reject(error);}
+      function fail(error){if(settled)return;settled=true;clearTimeout(timer);try{if(model.ready)model.terminate()}catch{}reject(error);}
       model.on('load',event=>{if(settled)return;if(event.result&&model.ready){settled=true;clearTimeout(timer);offlineModel=model;resolve(model);}else fail(new Error('Model could not load.'));});
       model.on('error',()=>fail(new Error('Model could not load.')));
     });
@@ -804,7 +805,7 @@ $('masterForm').addEventListener('submit',e=>{
   if(!prompt)return;
   if(image==='upload'&&!editorPhoto){setFeedback('editorFeedback','Please select a picture first.','try');return}
   const id=editedId||('q-'+Date.now()+'-'+Math.random().toString(36).slice(2,7));
-  const q={id,prompt,answer,image,private:$('editPrivate').checked,fullAnswer:$('editFullAnswer').value.trim(),aliases:$('editAliases').value.split(/\n/).map(v=>v.trim()).filter(Boolean).slice(0,12)};
+  const q={id,prompt,answer,image,private:privateFamilyIds.has(id)||$('editPrivate').checked,fullAnswer:$('editFullAnswer').value.trim(),aliases:$('editAliases').value.split(/\n/).map(v=>v.trim()).filter(Boolean).slice(0,12)};
   if(image==='upload')q.photo=editorPhoto;
   const index=bank.findIndex(x=>x.id===id);if(index<0)bank.push(q);else bank[index]=q;
   moveQuestion(id,$('editOrder').value);const ok=saveBank();editedId=id;editQuestion(id);if(id==='child')renderProfile();setFeedback('editorFeedback',ok?'Question saved on this device.':'Updated for this session; browser storage is full or unavailable.',ok?'good':'try');
@@ -835,7 +836,7 @@ function applyPrivateSetup(){
       if(typeof data[key]==='string'&&data[key].trim()){
         let q=bank.find(x=>x.id===key);
         if(!q){q={...defaultBank.find(x=>x.id===key)};if(key==='child')bank.unshift(q);else bank.push(q)}
-        const next=data[key].trim().slice(0,150);if(q.answer!==next){delete q.fullAnswer;delete q.aliases;}q.answer=next;
+        const next=data[key].trim().slice(0,150);if(q.answer!==next){delete q.fullAnswer;delete q.aliases;}q.answer=next;if(privateFamilyIds.has(q.id))q.private=true;
       }
     }
     if(typeof data.praise==='string'){praiseNickname=data.praise.trim().slice(0,65);try{localStorage.setItem(profileKey,praiseNickname)}catch{}}
