@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1f8ff">
+<meta name="description" content="Learn the English alphabet with colorful pictures, spoken words and slow, highlighted spelling.">
+<title>Little Letters · Learn ABC</title>
+<style>
+:root{--ink:#243654;--muted:#62738d;--blue:#3656d8;--pink:#fce3ec;--paper:#f1f8ff;--green:#138768;--line:#d9e4f3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 6% 0%,#e2f4ff 0%,transparent 42%),radial-gradient(ellipse at 96% 95%,#fce7ef 0%,transparent 40%),var(--paper);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid #f8b945;outline-offset:4px}button{border:0}button:disabled{opacity:.45;cursor:default}.app{max-width:1120px;margin:auto;padding:24px 30px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:27px}.brand{display:flex;align-items:center;gap:12px}.brand-icon{width:47px;height:47px;border-radius:15px;background:#ffcf57;display:grid;place-items:center;box-shadow:0 4px 0 #e9b134;font-size:25px;font-weight:900;color:#30405d;transform:rotate(-6deg)}.brand strong{display:block;font-size:22px;font-weight:850;letter-spacing:-.6px}.brand small{font-size:13px;color:var(--muted);font-family:system-ui,sans-serif}.top-right{display:flex;align-items:center;gap:10px}.sound{background:white;color:var(--blue);border:1px solid var(--line);border-radius:14px;padding:11px 14px;font-weight:800}.intro{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 19px}.intro h1{font-size:clamp(29px,4vw,46px);line-height:1.12;letter-spacing:-1.65px;margin:0 0 7px;font-weight:900}.intro p{font-size:17px;color:var(--muted);margin:0;font-family:system-ui,sans-serif}.progress{width:170px;flex-shrink:0;display:flex;flex-direction:column;gap:6px;font-family:system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--muted)}.progress span{display:flex;justify-content:space-between}.bar{height:9px;background:#dce7f4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#67cc98;width:0;border-radius:99px;transition:width .35s}
+.lesson{display:grid;grid-template-columns:1.03fr 1fr;gap:22px}.picture,.word-panel{min-width:0;border-radius:30px;padding:27px;box-shadow:0 8px 30px #41608813;border:1px solid #ffffff;background:white;min-height:405px}.picture{position:relative;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}.letter-badge{position:absolute;top:20px;left:22px;border-radius:20px;background:#e8eeff;color:#3656d8;min-width:84px;padding:9px 15px;display:flex;align-items:baseline;justify-content:center;gap:6px;font-size:37px;font-weight:900;z-index:1}.letter-badge small{font-size:23px}.image-wrap{width:min(85%,310px);aspect-ratio:1;display:grid;place-items:center;margin:4px 0 0;background:#fff;position:relative}.sprite{width:100%;height:100%;background-image:url('alphabet-pictures.webp');background-size:500% 600%;background-repeat:no-repeat;display:none}.emoji{font-size:clamp(130px,19vw,225px);line-height:1.1;display:grid;place-items:center;filter:drop-shadow(0 14px 13px #37536c16)}.picture.is-loaded .sprite{display:block}.picture.is-loaded .emoji{display:none}.picture.animate .image-wrap{animation:bounce-in .42s ease-out}.picture-caption{font-size:20px;font-weight:850;margin:12px 0 0}.picture-caption b{color:#3656d8}.word-panel{display:flex;flex-direction:column;justify-content:center;align-items:start;background:linear-gradient(145deg,#fff,#fbfdff)}.word-caption{font-size:17px;color:var(--muted);font-weight:700;margin:0 0 5px}.headline{font-size:clamp(42px,6.2vw,76px);font-weight:950;letter-spacing:-2.7px;line-height:1;margin:0 0 24px;overflow-wrap:anywhere;max-width:100%}.headline::first-letter{color:var(--blue)}.spelling-label{font-size:14px;color:var(--muted);font-weight:700;margin-bottom:10px}.tiles{display:flex;gap:7px;flex-wrap:wrap;min-height:57px;align-items:center;max-width:100%;margin-bottom:25px}.tile{display:grid;place-items:center;min-width:39px;height:56px;padding:5px 9px;background:#edf2ff;border:2px solid #e0e7fb;border-radius:13px;color:#3d5079;font-size:clamp(23px,3.3vw,37px);font-weight:900;transition:transform .18s,background .18s,color .18s;box-shadow:0 3px 0 #dce5fa;line-height:1}.tile.done{background:#dff8e9;border-color:#bdebcf;color:#167d5d;box-shadow:0 3px 0 #c2e9d1}.tile.active{background:#ffcf57;border-color:#f4b83e;color:#3e3555;box-shadow:0 5px 0 #e9b134;transform:translateY(-4px) scale(1.06)}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px;width:100%}.play,.secondary{font-weight:850;border-radius:15px;min-height:52px;padding:14px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.play{background:var(--blue);color:white;box-shadow:0 4px 0 #243eb3;flex:1}.play:hover{background:#304dce}.secondary{color:var(--ink);background:#f1f5fb;border:1px solid #dce6f1;box-shadow:0 3px 0 #dce6f1}.secondary:hover{background:#e8effa}.speed{display:flex;align-items:center;gap:9px;margin-top:18px;color:var(--muted);font:700 14px system-ui,sans-serif}.speed select{background:#fff;border:1px solid var(--line);color:var(--ink);font-size:14px;border-radius:9px;padding:8px;max-width:150px}.status{font:600 13px system-ui,sans-serif;color:var(--muted);min-height:1.3em;margin:12px 0 0}.keyboard{margin:22px 0 0;background:#fff;border:1px solid #e3ebf6;border-radius:27px;padding:21px 24px;box-shadow:0 8px 30px #4160880f}.keyboard-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.keyboard h2{font-weight:900;font-size:19px;margin:0}.typebox{display:flex;align-items:center;gap:8px;color:var(--muted);font:600 13px system-ui,sans-serif}.typebox input{width:91px;border:1px solid #d4e0f1;background:#f3f7ff;padding:10px;border-radius:9px;font-weight:900;letter-spacing:1px;color:#3656d8;text-align:center;font-size:16px}.keys{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:8px}.key{border-radius:13px;min-height:56px;color:#334563;background:#edf3ff;border:1px solid #dce6fd;box-shadow:0 4px 0 #d5e1fa;font-size:25px;font-weight:900;position:relative;transition:transform .15s,background .15s}.key:hover{background:#dce8ff;transform:translateY(-2px)}.key[aria-pressed=true]{background:#3656d8;color:white;border-color:#3656d8;box-shadow:0 4px 0 #253cac}.key.visited:not([aria-pressed=true])::after{content:'';position:absolute;width:6px;height:6px;background:#38a97e;border-radius:50%;top:7px;right:7px}.key:nth-child(4n+2):not([aria-pressed=true]){background:#fff2dd;border-color:#f9e4bd;box-shadow:0 4px 0 #f3dfbc}.key:nth-child(4n+3):not([aria-pressed=true]){background:#e0f6eb;border-color:#d2ecdf;box-shadow:0 4px 0 #c9e5d7}.key:nth-child(4n):not([aria-pressed=true]){background:#fbe8f0;border-color:#f5dce8;box-shadow:0 4px 0 #edd4e3}.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:17px}.nav button{border:1px solid var(--line);background:#fff;border-radius:12px;color:var(--ink);padding:10px 15px;font-weight:800;min-height:44px}.nav .counter{font:600 14px system-ui,sans-serif;color:var(--muted)}.footer{display:flex;justify-content:space-between;gap:15px;align-items:center;color:#70809a;font:13px system-ui,sans-serif;padding:19px 4px 5px}.footer button{color:#657493;background:none;text-decoration:underline;padding:8px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@keyframes bounce-in{0%{transform:scale(.88);opacity:.5}70%{transform:scale(1.035)}100%{transform:scale(1);opacity:1}}
+@media(max-width:780px){.app{padding:16px}.top{margin-bottom:22px}.lesson{gap:14px}.picture,.word-panel{padding:20px;min-height:330px;border-radius:23px}.letter-badge{top:12px;left:12px;font-size:29px;padding:6px 10px;min-width:68px}.letter-badge small{font-size:19px}.keys{grid-template-columns:repeat(9,minmax(0,1fr))}.headline{font-size:clamp(37px,8vw,60px)}.tiles{gap:5px}.tile{height:48px;min-width:30px;padding:4px 6px;font-size:28px}.keyboard{padding:17px 15px}.controls{gap:8px}.play,.secondary{padding:12px 13px;font-size:14px}.progress{width:130px}}
+@media(max-width:520px){.top{align-items:center}.brand strong{font-size:19px}.brand small{font-size:11px}.sound{padding:9px 10px;font-size:13px}.brand-icon{width:40px;height:40px;font-size:21px}.intro{align-items:flex-start}.intro h1{font-size:30px}.intro p{font-size:13px}.progress{width:95px;font-size:11px}.lesson{grid-template-columns:1fr;gap:12px}.picture{min-height:252px;padding:16px}.image-wrap{width:min(70%,220px);margin:0}.emoji{font-size:155px}.picture-caption{font-size:17px;margin:0}.word-panel{min-height:0;padding:20px}.word-caption{font-size:15px}.headline{font-size:53px;margin-bottom:16px}.tiles{margin-bottom:16px;min-height:49px}.tile{min-width:34px}.speed{margin-top:13px}.status{margin-top:9px}.keyboard{margin-top:14px}.keyboard-head{flex-wrap:wrap}.keyboard h2{font-size:17px}.keys{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.key{min-height:46px;font-size:23px}.footer{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="brand"><div class="brand-icon" aria-hidden="true">Aa</div><div><strong>Little Letters</strong><small>ABC learning playground</small></div></div><div class="top-right"><button class="sound" id="sound" type="button" aria-pressed="true">🔊 Sound on</button></div></header>
+<section class="intro"><div><h1>Let's learn ABC!</h1><p>Press any letter to see a picture and hear its spelling.</p></div><div class="progress"><span><b>My learning</b><b id="progressText">0 / 26</b></span><div class="bar" role="progressbar" aria-label="Letters explored" aria-valuemin="0" aria-valuemax="26" aria-valuenow="0"><i id="progressBar"></i></div></div></section>
+<section class="lesson" aria-label="Current letter lesson">
+<div class="picture" id="picture"><div class="letter-badge"><span id="uppercase">A</span><small id="lowercase">a</small></div><div class="image-wrap" id="imageWrap"><div id="sprite" class="sprite" role="img" aria-label="Apple"></div><div id="emoji" class="emoji" role="img" aria-label="Apple">🍎</div></div><div class="picture-caption"><b id="pictureLetter">A</b> is for <span id="pictureWord">Apple</span></div></div>
+<div class="word-panel"><p class="word-caption">Say the word</p><h2 class="headline" id="word">Apple</h2><div class="spelling-label">Spell it with me!</div><div class="tiles" id="tiles" aria-label="Spelling A P P L E"></div><div class="controls"><button class="play" id="play" type="button"><span aria-hidden="true">▶</span> Hear &amp; spell</button><button class="secondary" id="listen" type="button"><span aria-hidden="true">🔊</span> Word only</button></div><label class="speed">Spelling speed <select id="speed"><option value="slow" selected>Slow</option><option value="slower">Extra slow</option><option value="normal">Normal</option></select></label><p class="status" id="status" aria-live="polite">Tap Hear &amp; spell to start.</p></div>
+</section>
+<section class="keyboard" aria-label="Alphabet keyboard"><div class="keyboard-head"><h2>Choose a letter</h2><label class="typebox">Or type here <input id="type" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="A–Z" aria-label="Type one letter A to Z"></label></div><div class="keys" id="keys"></div><div class="nav"><button id="prev" type="button">← Previous</button><span id="counter" class="counter">Letter 1 of 26</span><button id="next" type="button">Next →</button></div></section>
+<footer class="footer"><span>Learn at your own pace · made for little learners</span><button type="button" id="reset">Reset progress</button></footer>
+</main>
+<script>
+'use strict';
+const lessons=[
+['Apple','🍎'],['Ball','⚽'],['Cat','🐱'],['Dog','🐶'],['Elephant','🐘'],
+['Fish','🐠'],['Grapes','🍇'],['House','🏠'],['Ice cream','🍦'],['Jam','🍯'],
+['Kite','🪁'],['Lion','🦁'],['Monkey','🐒'],['Nest','🪺'],['Orange','🍊'],
+['Penguin','🐧'],['Queen','👸'],['Rabbit','🐰'],['Sun','☀️'],['Train','🚂'],
+['Umbrella','☂️'],['Violin','🎻'],['Watermelon','🍉'],['Xylophone','🎵'],['Yo-yo','🪀'],['Zebra','🦓']
+];
+const $=id=>document.getElementById(id);
+const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const speechAvailable='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let soundOn=true, current=0, runId=0, playing=false, speaking=null;
+let seen=new Set();
+try{const saved=JSON.parse(localStorage.getItem('little-letters-seen')||'[]');if(Array.isArray(saved))seen=new Set(saved.filter(x=>Number.isInteger(x)&&x>=0&&x<26));}catch{}
+const timings={slow:{rate:.68,gap:330,min:700},slower:{rate:.55,gap:600,min:1000},normal:{rate:.85,gap:150,min:400}};
+const imageTest=new Image();
+imageTest.onload=()=>$('picture').classList.add('is-loaded');
+imageTest.src='alphabet-pictures.webp';
+function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+function chooseVoice(){
+  if(!speechAvailable)return null;
+  const voices=window.speechSynthesis.getVoices();
+  return voices.find(v=>/^en[-_]US$/i.test(v.lang)&&/female|samantha|zira|google us english|jenny/i.test(v.name))
+      ||voices.find(v=>/^en[-_]US$/i.test(v.lang))||voices.find(v=>/^en/i.test(v.lang))||null;
+}
+function speak(text,rate,token){
+  if(token!==runId||!soundOn||!speechAvailable)return Promise.resolve();
+  return new Promise(resolve=>{
+    const utterance=new SpeechSynthesisUtterance(text);speaking=utterance;
+    utterance.lang='en-US';utterance.rate=rate;utterance.pitch=1.06;
+    const voice=chooseVoice();if(voice)utterance.voice=voice;
+    let finished=false;
+    const finish=()=>{if(finished)return;finished=true;clearTimeout(timer);if(speaking===utterance)speaking=null;resolve()};
+    utterance.onend=finish;utterance.onerror=finish;
+    const timer=setTimeout(()=>{if(speaking===utterance&&token===runId)window.speechSynthesis.cancel();finish()},Math.max(2200,text.length*180+900));
+    try{window.speechSynthesis.speak(utterance)}catch{finish()}
+  });
+}
+function clearTiles(){document.querySelectorAll('.tile').forEach(tile=>tile.classList.remove('active','done'))}
+function stop(clear=true){runId++;if(speechAvailable)window.speechSynthesis.cancel();speaking=null;playing=false;$('play').innerHTML='<span aria-hidden="true">▶</span> Hear &amp; spell';if(clear)clearTiles()}
+function progress(){
+  $('progressText').textContent=seen.size+' / 26';$('progressBar').style.width=(seen.size/26*100)+'%';
+  document.querySelector('.bar').setAttribute('aria-valuenow',String(seen.size));
+  document.querySelectorAll('.key').forEach((key,i)=>key.classList.toggle('visited',seen.has(i)));
+  try{localStorage.setItem('little-letters-seen',JSON.stringify([...seen]))}catch{}
+}
+function show(index,autoplay=false,remember=true){
+  stop();current=(index+26)%26;
+  const [word,emoji]=lessons[current];const letter=alphabet[current];
+  $('uppercase').textContent=letter;$('lowercase').textContent=letter.toLowerCase();
+  $('pictureLetter').textContent=letter;$('pictureWord').textContent=word;$('word').textContent=word;
+  $('emoji').textContent=emoji;$('emoji').setAttribute('aria-label',word);$('sprite').setAttribute('aria-label',word);
+  $('sprite').style.backgroundPosition=(current%5)*25+'% '+Math.floor(current/5)*20+'%';
+  $('tiles').replaceChildren(...Array.from(word.toUpperCase(),ch=>{const span=document.createElement('span');span.className='tile';span.textContent=ch===' '?'·':ch;if(!/[A-Z]/.test(ch))span.dataset.skip='true';return span}));
+  $('tiles').setAttribute('aria-label','Spell '+word);
+  document.querySelectorAll('.key').forEach((key,i)=>key.setAttribute('aria-pressed',String(i===current)));
+  $('counter').textContent='Letter '+(current+1)+' of 26';
+  $('prev').disabled=current===0;$('next').disabled=current===25;
+  $('picture').classList.remove('animate');void $('picture').offsetWidth;$('picture').classList.add('animate');
+  if(remember){seen.add(current);progress()}
+  $('status').textContent=soundOn&&speechAvailable?'Tap Hear & spell to start.':'Follow the highlighted letters.';
+  if(autoplay)playSpelling();
+}
+async function playSpelling(){
+  stop();const token=runId;playing=true;seen.add(current);progress();
+  $('play').innerHTML='<span aria-hidden="true">■</span> Stop';
+  const speed=timings[$('speed').value]||timings.slow;
+  const letter=alphabet[current];const word=lessons[current][0];
+  $('status').textContent=letter+' is for '+word+'. Listen!';
+  await speak(letter+' is for '+word,speed.rate,token);await delay(350);
+  if(token!==runId)return;
+  const tiles=[...document.querySelectorAll('.tile')];
+  for(const tile of tiles){
+    if(token!==runId)return;if(tile.dataset.skip){tile.classList.add('done');await delay(220);continue}
+    tile.classList.add('active');$('status').textContent='Say: '+tile.textContent;
+    await Promise.all([speak(tile.textContent,speed.rate,token),delay(speed.min)]);
+    if(token!==runId)return;
+    tile.classList.remove('active');tile.classList.add('done');await delay(speed.gap);
+  }
+  if(token!==runId)return;
+  $('status').textContent='Great! '+word+'.';
+  await speak(word,speed.rate,token);
+  if(token!==runId)return;
+  playing=false;$('play').innerHTML='<span aria-hidden="true">▶</span> Hear &amp; spell';
+}
+async function wordOnly(){
+  stop();const token=runId;const speed=timings[$('speed').value]||timings.slow;
+  $('status').textContent='Listen: '+lessons[current][0];
+  await speak(lessons[current][0],speed.rate,token);if(token===runId)$('status').textContent='Your turn: '+lessons[current][0]+'!';
+}
+for(let i=0;i<26;i++){
+  const b=document.createElement('button');b.className='key';b.type='button';b.textContent=alphabet[i];b.setAttribute('aria-label',alphabet[i]+' for '+lessons[i][0]);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>show(i,true));$('keys').append(b);
+}
+$('play').addEventListener('click',()=>playing?(stop(),$('status').textContent='Paused. Tap Hear & spell to start again.'):playSpelling());
+$('listen').addEventListener('click',wordOnly);
+$('prev').addEventListener('click',()=>show(current-1,true));
+$('next').addEventListener('click',()=>show(current+1,true));
+$('sound').addEventListener('click',()=>{soundOn=!soundOn;stop();$('sound').textContent=soundOn?'🔊 Sound on':'🔇 Sound off';$('sound').setAttribute('aria-pressed',String(soundOn));$('status').textContent=soundOn?'Sound on. Tap Hear & spell.':'Sound off. You can still watch the letters.'});
+$('type').addEventListener('input',e=>{const letters=e.target.value.toUpperCase().match(/[A-Z]/g);if(letters){const letter=letters[letters.length-1];show(alphabet.indexOf(letter),true)}e.target.value=''});
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.isComposing||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;
+  if(/^[a-z]$/i.test(e.key)){e.preventDefault();show(alphabet.indexOf(e.key.toUpperCase()),true)}
+  else if(e.key==='ArrowRight'&&current<25){e.preventDefault();show(current+1,true)}
+  else if(e.key==='ArrowLeft'&&current>0){e.preventDefault();show(current-1,true)}
+  else if(e.key==='Escape'){stop();$('status').textContent='Stopped.'}
+});
+$('reset').addEventListener('click',()=>{if(confirm('Start your alphabet progress again?')){seen.clear();progress();show(0,false,false)}});
+if(!speechAvailable){$('sound').disabled=true;$('sound').textContent='Sound unavailable';soundOn=false;$('listen').disabled=true}
+show(0,false,false);progress();
+</script>
+</body>
+</html>
