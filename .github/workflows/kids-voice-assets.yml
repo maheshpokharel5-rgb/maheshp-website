@@ -103,15 +103,17 @@ jobs:
           work="$(mktemp -d)"
           npm install --prefix "$work" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
           python3 - "$work" <<'PY'
-          import base64, wave, pathlib, sys
+          import base64, wave, pathlib, sys, struct
           pcm = base64.b64decode(pathlib.Path('kids/voice/test-sample-pcm.txt').read_text())
           with wave.open(str(pathlib.Path(sys.argv[1]) / 'sample.wav'), 'wb') as f:
               f.setnchannels(1); f.setsampwidth(2); f.setframerate(16000)
               f.writeframes(b'\x00' * 32000 + pcm + b'\x00' * 64000)
+          with wave.open(str(pathlib.Path(sys.argv[1]) / 'sample-48.wav'), 'wb') as f:
+              f.setnchannels(1); f.setsampwidth(2); f.setframerate(48000)
+              f.writeframes(b'\x00' * 96000 + b''.join(pcm[i:i+2] * 3 for i in range(0,len(pcm),2)) + b'\x00' * 192000)
           PY
           python3 -m http.server 8000 --bind 127.0.0.1 > "$work/server.log" 2>&1 &
           export TEST_CHROME="$(command -v google-chrome || command -v chromium)"
-          ffmpeg -hide_banner -loglevel error -i "$work/sample.wav" -ar 48000 -ac 1 "$work/sample-48.wav"
           export TEST_WAV="$work/sample-48.wav"
           export NODE_PATH="$work/node_modules"
           node <<'JS'
